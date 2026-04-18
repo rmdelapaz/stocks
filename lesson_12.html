@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 12: Understand how options are priced — intrinsic vs extrinsic value, the Black-Scholes model explained simply, time decay curves, and IV crush demystified.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 12: How Options Are Priced | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 3: Options Fundamentals</a></li>
+            <li aria-current="page">Lesson 12: How Options Are Priced</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 3 · Lesson 12 of 23</p>
+                <h1>📈 How Options Are Priced (Intrinsic vs Extrinsic Value)</h1>
+                <p class="lead">Why does a call option on a $100 stock cost $6.50? Why does it lose value every day even when the stock doesn't move? This lesson pulls back the curtain on options pricing — the components that make up a premium, the model behind it all, and the forces that make options gain or lose value in real time.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 3: Options Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#price-components">The Two Components of an Option's Price</a></li>
+                    <li><a href="#intrinsic-value">Intrinsic Value: The "Real" Value</a></li>
+                    <li><a href="#extrinsic-value">Extrinsic Value: The "Possibility" Value</a></li>
+                    <li><a href="#pricing-inputs">The Five Inputs That Drive Option Prices</a></li>
+                    <li><a href="#black-scholes">The Black-Scholes Model (Conceptual)</a></li>
+                    <li><a href="#time-decay-curve">The Time Decay Curve</a></li>
+                    <li><a href="#volatility-and-price">Volatility's Effect on Price</a></li>
+                    <li><a href="#iv-crush">IV Crush: When Premiums Collapse</a></li>
+                    <li><a href="#skew-smile">Volatility Skew &amp; the Smile</a></li>
+                    <li><a href="#fair-value">Is This Option Fairly Priced?</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Price Components -->
+            <section id="price-components" class="card">
+                <h2>🧮 The Two Components of an Option's Price</h2>
+
+                <p>Every option premium can be broken down into exactly two parts. Understanding this split is the foundation of options pricing — and once you see it, you'll never look at an options chain the same way again.</p>
+
+                <!-- Mermaid: Premium Breakdown -->
+                <div class="mermaid">
+                    graph LR
+                        A["💲 Option Premium<br/>(what you pay)"] --> B["📐 Intrinsic Value<br/>'Real' value<br/>Would profit if exercised now"]
+                        A --> C["⏳ Extrinsic Value<br/>'Time' value<br/>Possibility of future profit"]
+                        B --> D["Only ITM options<br/>have intrinsic value"]
+                        C --> E["ALL options have<br/>extrinsic value<br/>(until expiration)"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style C fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 The Core Formula</h4>
+                    <p><strong>Option Premium = Intrinsic Value + Extrinsic Value</strong></p>
+                    <p>This is the most important equation in options trading. Every pricing concept, every Greek, every strategy ultimately connects back to understanding these two components and what drives each one.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Intrinsic Value -->
+            <section id="intrinsic-value" class="card">
+                <h2>📐 Intrinsic Value: The "Real" Value</h2>
+
+                <p><strong>Intrinsic value</strong> is the amount of real, tangible profit an option would produce if you exercised it right now. It's the concrete, mathematical portion of the premium — no speculation, no hope, just cold hard math.</p>
+
+                <h3>Calculating Intrinsic Value</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option Type</th>
+                            <th>Formula</th>
+                            <th>Condition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Call</strong></td>
+                            <td>Stock Price − Strike Price</td>
+                            <td>Only if stock price &gt; strike price (otherwise intrinsic = $0)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Put</strong></td>
+                            <td>Strike Price − Stock Price</td>
+                            <td>Only if strike price &gt; stock price (otherwise intrinsic = $0)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Intrinsic Value Examples</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Stock Price</th>
+                            <th>Strike</th>
+                            <th>Intrinsic Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Call option</strong></td>
+                            <td>$115</td>
+                            <td>$100</td>
+                            <td>$115 − $100 = <strong>$15.00</strong></td>
+                            <td>$15 in-the-money</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Call option</strong></td>
+                            <td>$95</td>
+                            <td>$100</td>
+                            <td><strong>$0.00</strong> (stock is below strike)</td>
+                            <td>$5 out-of-the-money</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Put option</strong></td>
+                            <td>$85</td>
+                            <td>$100</td>
+                            <td>$100 − $85 = <strong>$15.00</strong></td>
+                            <td>$15 in-the-money</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Put option</strong></td>
+                            <td>$110</td>
+                            <td>$100</td>
+                            <td><strong>$0.00</strong> (stock is above strike)</td>
+                            <td>$10 out-of-the-money</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Key Insight: Intrinsic Value Can Never Be Negative</h4>
+                    <p>If the math gives you a negative number, intrinsic value is simply zero. An OTM option has zero intrinsic value — you'd never exercise an option that loses you money. This is why options are called <strong>"rights"</strong> not "obligations" for the buyer — you can always walk away. This floor at zero is what makes options fundamentally different from stocks: your maximum loss is limited to the premium you paid.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Extrinsic Value -->
+            <section id="extrinsic-value" class="card">
+                <h2>⏳ Extrinsic Value: The "Possibility" Value</h2>
+
+                <p><strong>Extrinsic value</strong> (also called <strong>time value</strong>) is everything in the premium above the intrinsic value. It represents the <em>possibility</em> that the option could become more valuable before expiration. It's the speculative component — what the market charges for uncertainty and time.</p>
+
+                <h3>Calculating Extrinsic Value</h3>
+
+                <div class="card card-info">
+                    <h4>📊 Extrinsic Value = Premium − Intrinsic Value</h4>
+                    <p><strong>Example:</strong> A call option has a premium of $8.50. The stock is at $107 and the strike is $100.</p>
+                    <p><strong>Intrinsic value:</strong> $107 − $100 = $7.00</p>
+                    <p><strong>Extrinsic value:</strong> $8.50 − $7.00 = <strong>$1.50</strong></p>
+                    <p>You're paying $7.00 for real value and $1.50 for time and possibility. At expiration, that $1.50 will be gone — only the intrinsic value (if any) will remain.</p>
+                </div>
+
+                <h3>What Drives Extrinsic Value?</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Effect on Extrinsic Value</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Time to expiration</strong></td>
+                            <td>More time → higher extrinsic value</td>
+                            <td>More time = more opportunities for the stock to move favorably. A 90-day option has far more extrinsic value than a 7-day option.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implied volatility (IV)</strong></td>
+                            <td>Higher IV → higher extrinsic value</td>
+                            <td>The market expects bigger moves, so the option is worth more. IV is the single biggest driver of extrinsic value changes day-to-day.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moneyness</strong></td>
+                            <td>ATM options have the most extrinsic value</td>
+                            <td>ATM options have the most uncertainty — could go either way. Deep ITM and deep OTM options have less uncertainty, so less extrinsic value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interest rates</strong></td>
+                            <td>Minor effect on extrinsic value</td>
+                            <td>Higher rates slightly increase call premiums and decrease put premiums. For most retail traders, this effect is negligible.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>Upcoming dividends reduce call extrinsic value</td>
+                            <td>Stock price drops by the dividend amount on ex-date, which hurts call holders. Put premiums may slightly increase.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>OTM Options Are ALL Extrinsic Value</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Premium</th>
+                            <th>Intrinsic</th>
+                            <th>Extrinsic</th>
+                            <th>Implication</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>OTM call</strong> (stock $95, strike $100)</td>
+                            <td>$2.00</td>
+                            <td>$0.00</td>
+                            <td>$2.00 (100%)</td>
+                            <td>You're paying entirely for possibility. If the stock doesn't move above $100 by expiration, this option is worthless.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deep ITM call</strong> (stock $120, strike $100)</td>
+                            <td>$21.50</td>
+                            <td>$20.00</td>
+                            <td>$1.50 (7%)</td>
+                            <td>Almost all real value. This option behaves like owning the stock. Very little extrinsic "overhead."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM call</strong> (stock $100, strike $100)</td>
+                            <td>$5.00</td>
+                            <td>$0.00</td>
+                            <td>$5.00 (100%)</td>
+                            <td>Maximum extrinsic value. Maximum uncertainty. The market is pricing in the widest range of possible outcomes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Extrinsic Value Countdown</h4>
+                    <p>Here's the critical fact about extrinsic value: <strong>it goes to zero at expiration. Always. No exceptions.</strong> When you buy an option, the extrinsic value portion of your premium is a wasting asset — it's guaranteed to disappear by expiration day. This is why time is the option buyer's enemy and the option seller's friend. Every day that passes, a small piece of extrinsic value evaporates. Understanding this is what separates successful options traders from those who wonder why their options keep losing value.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Five Inputs -->
+            <section id="pricing-inputs" class="card">
+                <h2>🔧 The Five Inputs That Drive Option Prices</h2>
+
+                <p>Options pricing models use five inputs to calculate the "theoretical" fair value of an option. Four of them are known quantities — only one is uncertain, which is why it gets the most attention.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Input</th>
+                            <th>Known or Unknown?</th>
+                            <th>Effect on Calls</th>
+                            <th>Effect on Puts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td><strong>Current stock price</strong></td>
+                            <td>Known (changes constantly)</td>
+                            <td>Stock ↑ → Call ↑</td>
+                            <td>Stock ↑ → Put ↓</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td><strong>Strike price</strong></td>
+                            <td>Known (fixed for the contract)</td>
+                            <td>Lower strike → More expensive call</td>
+                            <td>Higher strike → More expensive put</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td><strong>Time to expiration</strong></td>
+                            <td>Known (decreases every day)</td>
+                            <td>More time → More expensive</td>
+                            <td>More time → More expensive</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td><strong>Risk-free interest rate</strong></td>
+                            <td>Known (changes slowly)</td>
+                            <td>Higher rate → Slightly higher</td>
+                            <td>Higher rate → Slightly lower</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td><strong>Implied volatility (IV)</strong></td>
+                            <td>❓ <strong>Unknown</strong> — estimated by the market</td>
+                            <td>Higher IV → More expensive</td>
+                            <td>Higher IV → More expensive</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Why Implied Volatility Is the "X-Factor"</h4>
+                    <p>Four of the five inputs are objective facts. But <strong>implied volatility is the market's opinion</strong> about how much the stock will move in the future — and opinions change. When the market gets nervous (earnings, geopolitical events, economic data), IV spikes and all options become more expensive. When calm returns, IV drops and premiums shrink. This is why two options on the same stock with the same strike and expiration can have <em>very different</em> premiums on different days — the IV has changed. Understanding this is the key to avoiding overpaying for options.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Black-Scholes -->
+            <section id="black-scholes" class="card">
+                <h2>🎓 The Black-Scholes Model (Conceptual)</h2>
+
+                <p>In 1973, Fischer Black, Myron Scholes, and Robert Merton published a formula that revolutionized finance and earned a Nobel Prize. The <strong>Black-Scholes model</strong> provides a mathematical framework for pricing European-style options. You don't need to memorize the formula — but understanding what it does and its limitations will make you a better trader.</p>
+
+                <h3>What Black-Scholes Does</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Purpose</strong></td>
+                            <td>Takes the five inputs (stock price, strike, time, interest rate, volatility) and outputs a theoretical "fair value" for the option.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Core assumption</strong></td>
+                            <td>Stock prices follow a <strong>log-normal distribution</strong> — they can go up infinitely but can only go down to zero. Price movements are random and normally distributed around a mean.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>What it calculates</strong></td>
+                            <td>The probability-weighted expected payoff of the option, discounted back to today's dollars. In plain English: "Given how much this stock typically moves, what's this option worth right now?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>How traders use it</strong></td>
+                            <td>Brokerages use it (or variants) to calculate the Greeks, theoretical values, and implied volatility. When you see Greeks on your screen, they come from this model or a similar one.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Key Limitations</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Limitation</th>
+                            <th>Reality</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Assumes constant volatility</strong></td>
+                            <td>Volatility changes minute-by-minute</td>
+                            <td>The model can under- or over-estimate option values during volatile periods. This is partly why volatility skew exists (more on this below).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>European-style only</strong></td>
+                            <td>Most stock options are American-style (can be exercised early)</td>
+                            <td>Slightly underprices American options. The <strong>binomial model</strong> handles this better and is what most platforms actually use for American options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No dividends in original model</strong></td>
+                            <td>Dividends affect option prices</td>
+                            <td>Modified versions (Merton's adjustment) account for dividends. All modern platforms include this.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assumes normal distribution</strong></td>
+                            <td>"Fat tail" events (crashes, squeezes) happen more often than the model predicts</td>
+                            <td>Extreme moves are more likely than Black-Scholes suggests. This is why far OTM puts often cost more than the model's "fair value" — traders pay extra for crash protection.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 You Don't Need the Formula</h4>
+                    <p>The actual Black-Scholes formula involves calculus and probability distributions that are beyond what any trader needs to memorize. What matters is understanding the <strong>concept</strong>: the model takes knowable inputs plus an estimate of future volatility, and spits out a fair price. Your brokerage calculates this for you automatically. Your job is to understand <em>why</em> the price is what it is and whether the market's IV estimate seems reasonable given what you know about the stock.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Time Decay Curve -->
+            <section id="time-decay-curve" class="card">
+                <h2>⏰ The Time Decay Curve</h2>
+
+                <p>Time decay (theta) doesn't happen at a constant rate. It follows a <strong>curve</strong> that accelerates dramatically as expiration approaches. Understanding this curve is crucial for choosing when to buy, when to sell, and when to close positions.</p>
+
+                <h3>How Time Decay Accelerates</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Days to Expiration</th>
+                            <th>Approximate Extrinsic Value Remaining (ATM option)</th>
+                            <th>Daily Decay Rate</th>
+                            <th>Behavior</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>90 days</strong></td>
+                            <td>~100%</td>
+                            <td>Slow (~0.5% per day)</td>
+                            <td>Gentle erosion. You barely notice it day-to-day.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>60 days</strong></td>
+                            <td>~82%</td>
+                            <td>Moderate (~0.7% per day)</td>
+                            <td>Starting to matter. Noticeable over a week.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>45 days</strong></td>
+                            <td>~71%</td>
+                            <td>Increasing (~0.9% per day)</td>
+                            <td>The curve is bending. Many sellers enter positions here.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>30 days</strong></td>
+                            <td>~58%</td>
+                            <td>Fast (~1.3% per day)</td>
+                            <td>⚠️ Danger zone for buyers. Decay is now very noticeable daily.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>14 days</strong></td>
+                            <td>~39%</td>
+                            <td>Very fast (~2.2% per day)</td>
+                            <td>Options are melting. Buyers should strongly consider exiting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7 days</strong></td>
+                            <td>~27%</td>
+                            <td>Rapid (~3.5% per day)</td>
+                            <td>Weekend decay becomes significant. Holding over weekends is costly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 day</strong></td>
+                            <td>~5%</td>
+                            <td>Extreme</td>
+                            <td>Almost all extrinsic value is gone. Only intrinsic value (if any) remains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>0%</td>
+                            <td>Complete</td>
+                            <td>Extrinsic value = $0. Option is worth only its intrinsic value.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Theta Decay Concept -->
+                <div class="mermaid">
+                    graph LR
+                        A["90 DTE<br/>💚 Slow decay<br/>~$0.03/day"] --> B["60 DTE<br/>💛 Moderate<br/>~$0.05/day"]
+                        B --> C["30 DTE<br/>🟠 Accelerating<br/>~$0.08/day"]
+                        C --> D["14 DTE<br/>🔴 Fast<br/>~$0.14/day"]
+                        D --> E["7 DTE<br/>🔴 Rapid<br/>~$0.22/day"]
+                        E --> F["Exp Day<br/>⬛ Gone<br/>Extrinsic = $0"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#f59e0b,stroke:#d97706,color:#fff
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                        style D fill:#ef4444,stroke:#dc2626,color:#fff
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                        style F fill:#1f2937,stroke:#111827,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The Square Root Rule</h4>
+                    <p>Time decay follows approximately a <strong>square root relationship</strong>. An option with 4x the time doesn't cost 4x as much — it costs about 2x as much (because √4 = 2). This means the first half of an option's life consumes far less extrinsic value than the second half. It also means that buying 60-day options instead of 30-day options doesn't cost double — you get significantly more time per dollar spent. This is one of the mathematical reasons the 45–60 DTE range is the "sweet spot" for buyers.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Volatility and Price -->
+            <section id="volatility-and-price" class="card">
+                <h2>🌊 Volatility's Effect on Price</h2>
+
+                <p>If time decay is the slow bleed, volatility is the earthquake. Changes in <strong>implied volatility</strong> can move an option's price more in a single day than weeks of time decay. Understanding this relationship is what separates knowledgeable options traders from everyone else.</p>
+
+                <h3>Historical vs. Implied Volatility</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>What It Measures</th>
+                            <th>Looking At</th>
+                            <th>Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Historical Volatility (HV)</strong></td>
+                            <td>How much the stock <em>actually</em> moved in the past</td>
+                            <td>Backward-looking (past data)</td>
+                            <td>Benchmark. "Is IV currently higher or lower than what the stock has historically done?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implied Volatility (IV)</strong></td>
+                            <td>How much the market <em>expects</em> the stock to move in the future</td>
+                            <td>Forward-looking (embedded in option prices)</td>
+                            <td>Pricing. IV is the input the market uses to set option premiums. Higher IV = more expensive options.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>How IV Changes Affect Your Position</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Your Position</th>
+                            <th>IV Increases</th>
+                            <th>IV Decreases</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Long call or long put (buyer)</strong></td>
+                            <td>✅ Your option gains value (positive vega)</td>
+                            <td>❌ Your option loses value — even if the stock moves your way</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Short call or short put (seller)</strong></td>
+                            <td>❌ The option you sold becomes more expensive to buy back</td>
+                            <td>✅ The option you sold becomes cheaper to buy back — profit</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Volatility Scenario: Same Stock Move, Different IV</h3>
+
+                <div class="card card-info">
+                    <h4>📊 Why IV Matters More Than You Think</h4>
+                    <p><strong>Scenario A:</strong> You buy a call for $5.00 when IV = 25%. Stock goes up $3. IV stays at 25%. Your option is now worth ~$6.80. Profit: <strong>$1.80</strong>.</p>
+                    <p><strong>Scenario B:</strong> You buy the same call for $5.00 when IV = 25%. Stock goes up $3. But IV drops to 18%. Your option is now worth ~$5.40. Profit: <strong>$0.40</strong>.</p>
+                    <p><strong>Scenario C:</strong> You buy the same call for $5.00 when IV = 25%. Stock goes up $3. IV rises to 32%. Your option is now worth ~$8.20. Profit: <strong>$3.20</strong>.</p>
+                    <p>Same stock. Same $3 move. Profits range from $0.40 to $3.20 depending on IV. <strong>Volatility is not a sideshow — it's the main event.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 8: IV Crush -->
+            <section id="iv-crush" class="card">
+                <h2>💥 IV Crush: When Premiums Collapse</h2>
+
+                <p><strong>IV crush</strong> is the sudden, sharp decline in implied volatility that occurs after an anticipated event — most commonly an earnings announcement. It's responsible for more beginner losses than almost any other single concept in options trading.</p>
+
+                <h3>How IV Crush Works</h3>
+
+                <!-- Mermaid: IV Crush Timeline -->
+                <div class="mermaid">
+                    graph LR
+                        A["📅 2+ Weeks Before<br/>IV: 30%<br/>Normal levels"] --> B["📅 1 Week Before<br/>IV: 40%<br/>Rising as earnings approach"]
+                        B --> C["📅 Day Before Earnings<br/>IV: 55%<br/>Peak uncertainty"]
+                        C --> D["📢 Earnings Announced<br/>Uncertainty resolved"]
+                        D --> E["📅 Day After Earnings<br/>IV: 25%<br/>💥 IV CRUSH"]
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>What Happens to IV</th>
+                            <th>What Happens to Premiums</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Before the event</strong></td>
+                            <td>IV rises steadily as uncertainty builds</td>
+                            <td>All options become more expensive. You're paying an "event premium."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At the event</strong></td>
+                            <td>IV peaks. Maximum uncertainty priced in.</td>
+                            <td>Premiums are at their highest. This is the worst time to buy options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>After the event</strong></td>
+                            <td>IV collapses back to normal (or below). The uncertainty is resolved.</td>
+                            <td>Premiums plummet — even if the stock moved in your direction. The vega loss can overwhelm the delta gain.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>IV Crush Example: Earnings Play Gone Wrong</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Before Earnings</th>
+                            <th>After Earnings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock price</strong></td>
+                            <td>$100</td>
+                            <td>$105 (+5%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV</strong></td>
+                            <td>55%</td>
+                            <td>28% (crushed)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM call premium</strong></td>
+                            <td>$6.50</td>
+                            <td>$5.80</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Your P/L</strong></td>
+                            <td>—</td>
+                            <td><strong>−$0.70 per share (−$70 per contract)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>What went wrong?</strong></td>
+                            <td colspan="2">The stock moved up 5% — a great move! But IV dropped from 55% to 28%, destroying $2.70 of extrinsic value. The $5 stock gain only added ~$2.00 via delta. Net result: a loss despite being right about direction.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ How to Protect Against IV Crush</h4>
+                    <p><strong>Option 1:</strong> Don't buy options right before earnings. Wait until after the event when IV has settled.</p>
+                    <p><strong>Option 2:</strong> Use <strong>spread strategies</strong> (like vertical spreads — covered in Lesson 17). When you buy one option and sell another, the IV crush affects both legs, partially canceling out the impact.</p>
+                    <p><strong>Option 3:</strong> Be the seller. Selling options before earnings lets you <em>collect</em> the inflated premium. When IV crushes, you profit. But this carries its own risks — the stock can still move more than expected.</p>
+                    <p><strong>Option 4:</strong> Check the <strong>expected move</strong>. The options market prices in a specific expected move around earnings. If the stock moves <em>more</em> than expected, the buyer wins despite IV crush. If less, the seller wins. Most platforms show this expected move — compare it to your thesis.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Volatility Skew & Smile -->
+            <section id="skew-smile" class="card">
+                <h2>📈 Volatility Skew &amp; the Smile</h2>
+
+                <p>If Black-Scholes were perfectly accurate, all options on the same stock and expiration would have the same implied volatility. But they don't. In the real market, IV varies across strike prices — and this pattern tells you something important about how the market perceives risk.</p>
+
+                <h3>What Is Volatility Skew?</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>What It Looks Like</th>
+                            <th>Why It Exists</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Put skew (most common for stocks)</strong></td>
+                            <td>OTM puts have higher IV than OTM calls. IV increases as you go to lower strikes.</td>
+                            <td>Investors pay more for downside protection (crash insurance). After the 1987 crash, the market permanently priced in the risk of extreme drops. This is sometimes called the <strong>"fear premium."</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatility smile</strong></td>
+                            <td>Both OTM puts and OTM calls have higher IV than ATM. The IV curve looks like a "U" shape.</td>
+                            <td>Common in currencies and commodities where extreme moves in either direction are feared. Also seen in meme stocks or biotech where huge moves up or down are possible.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flat skew</strong></td>
+                            <td>IV is similar across all strikes.</td>
+                            <td>Rare. Usually only seen in very calm markets or highly liquid index options during low-volatility periods.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Skew Means for Your Trades</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Practical Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buying OTM puts</strong></td>
+                            <td>You're paying a higher IV than ATM options — puts are expensive relative to calls. This is the "crash insurance premium." It's a real cost that cuts into protective put strategies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selling OTM puts</strong></td>
+                            <td>You're collecting a higher premium because of skew. This is one reason <strong>selling puts</strong> (cash-secured puts, part of the Wheel strategy in Lesson 19) is a popular income strategy.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Comparing calls and puts at the same distance OTM</strong></td>
+                            <td>Don't assume symmetry. A put that's $10 OTM will typically cost more than a call that's $10 OTM due to skew. Factor this into spread strategies.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Viewing Skew on Your Platform</h4>
+                    <p>Some platforms (like Thinkorswim, tastytrade, and Interactive Brokers) have a <strong>volatility skew chart</strong> that plots IV across all strikes for a given expiration. This visual instantly shows you whether puts are expensive relative to calls. Even without a dedicated chart, you can see skew in the options chain by comparing the IV column for equidistant OTM calls and puts. The difference tells you how much the market fears a drop versus a rally.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Is This Option Fairly Priced? -->
+            <section id="fair-value" class="card">
+                <h2>🔍 Is This Option Fairly Priced?</h2>
+
+                <p>Now that you understand all the components of pricing, you can start asking the most important question in options trading: <strong>"Am I paying too much for this option?"</strong></p>
+
+                <h3>A Checklist for Evaluating Option Price</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Check</th>
+                            <th>What to Evaluate</th>
+                            <th>Where to Look</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. IV Rank / IV Percentile</strong></td>
+                            <td>Is IV high or low relative to this stock's history?</td>
+                            <td>Your platform's options analytics, tastytrade, or Barchart. High IVR = expensive premiums.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Compare IV to HV</strong></td>
+                            <td>Is the market expecting more or less movement than the stock has historically shown?</td>
+                            <td>If IV &gt; HV, options are priced for more movement than usual. If IV &lt; HV, options might be underpriced.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Extrinsic value percentage</strong></td>
+                            <td>What percentage of the premium is extrinsic (time/hope) value?</td>
+                            <td>Calculate: (Premium − Intrinsic) ÷ Premium. If you're paying 80%+ in extrinsic value, the stock needs to move a lot for you to profit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Breakeven distance</strong></td>
+                            <td>How far does the stock need to move for you to break even at expiration?</td>
+                            <td>For a call: Strike + Premium = Breakeven. Compare this to the stock's typical move over the option's timeframe.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Upcoming events</strong></td>
+                            <td>Is IV inflated because of earnings, FDA decisions, or other catalysts?</td>
+                            <td>Check the earnings calendar. If the event is within the option's expiration, you're paying event premium that will crush after.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Expected Move</h4>
+                    <p>Many platforms display the <strong>expected move</strong> — how far the stock is expected to move (up or down) by a given expiration, based on current IV. The formula is approximately: <strong>Stock Price × IV × √(DTE/365)</strong>. If a $100 stock has 30% IV and 30 days to expiration, the expected move is: $100 × 0.30 × √(30/365) ≈ <strong>$8.60</strong>. This means the market expects the stock to be between roughly $91.40 and $108.60 at expiration. If your trade requires the stock to move beyond this range, you're betting against the market's consensus — which can work, but you should know you're doing it.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Premium = Intrinsic + Extrinsic</strong></td>
+                            <td>Intrinsic is real profit if exercised now. Extrinsic is time and possibility — it goes to zero at expiration.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Intrinsic value</strong></td>
+                            <td>Call: Stock − Strike (if positive). Put: Strike − Stock (if positive). OTM options have zero intrinsic value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Extrinsic value</strong></td>
+                            <td>Driven by time (more time = more extrinsic) and IV (higher IV = more extrinsic). ATM options have the most.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Five pricing inputs</strong></td>
+                            <td>Stock price, strike, time, interest rate, and IV. Only IV is unknown/estimated — it's the X-factor.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay curve</strong></td>
+                            <td>Accelerates as expiration approaches. ~50% of extrinsic value lost in the last 30 days. Buy 45–60 DTE; sell 30–45 DTE.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV crush</strong></td>
+                            <td>IV spikes before events and collapses after. Buying options before earnings is risky — even a correct directional move can lose money. Use spreads or sell premium to mitigate.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatility skew</strong></td>
+                            <td>OTM puts are typically more expensive than equidistant OTM calls (fear premium). Know this when comparing strategies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fair value assessment</strong></td>
+                            <td>Check IV Rank, compare IV to HV, calculate breakeven, and know the expected move before entering any trade.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of options pricing mechanics.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: A call option has a premium of $9.00. The stock is at $108 and the strike is $100. What is the extrinsic value?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $8.00</label>
+                        <label><input type="radio" name="q1" value="1"> $1.00</label>
+                        <label><input type="radio" name="q1" value="2"> $9.00</label>
+                        <label><input type="radio" name="q1" value="3"> $0.00</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 2: An out-of-the-money option's premium is made up of:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> 100% intrinsic value</label>
+                        <label><input type="radio" name="q2" value="1"> 50% intrinsic, 50% extrinsic</label>
+                        <label><input type="radio" name="q2" value="2"> Mostly intrinsic value with a small extrinsic component</label>
+                        <label><input type="radio" name="q2" value="3"> 100% extrinsic value — it has zero intrinsic value</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 3: Which of the five pricing inputs is the only one that is unknown/estimated?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Current stock price</label>
+                        <label><input type="radio" name="q3" value="1"> Time to expiration</label>
+                        <label><input type="radio" name="q3" value="2"> Implied volatility</label>
+                        <label><input type="radio" name="q3" value="3"> Strike price</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: Time decay is fastest when:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> In the final 30 days before expiration — the curve accelerates sharply</label>
+                        <label><input type="radio" name="q4" value="1"> In the first 30 days after purchasing — options lose value immediately</label>
+                        <label><input type="radio" name="q4" value="2"> Time decay is constant and linear throughout the option's life</label>
+                        <label><input type="radio" name="q4" value="3"> When implied volatility is low</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: You buy a call before earnings. The stock jumps 6%, but your option barely breaks even. The most likely cause is:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> The strike price changed after earnings</label>
+                        <label><input type="radio" name="q5" value="1"> IV crush — implied volatility collapsed after the event, destroying extrinsic value</label>
+                        <label><input type="radio" name="q5" value="2"> The option expired before earnings</label>
+                        <label><input type="radio" name="q5" value="3"> The bid-ask spread widened to absorb your profit</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_11.html" class="btn btn-secondary">← Lesson 11: Reading an Options Chain</a>
+                <a href="lesson_13.html" class="btn btn-primary">Lesson 13: Buying Calls (Long Call) →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 21: Learn position sizing and risk management for options trading. Master the 1-2% rule, portfolio-level Greeks, stop-loss strategies, and how to size positions to survive losing streaks.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 21: Position Sizing &amp; Risk Management | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 6: Risk, Psychology &amp; Next Steps</a></li>
+            <li aria-current="page">Lesson 21: Position Sizing &amp; Risk Management</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 6 · Lesson 21 of 23</p>
+                <h1>🛡️ Position Sizing &amp; Risk Management</h1>
+                <p class="lead">You now have an arsenal of strategies — long calls, spreads, iron condors, the Wheel, LEAPS. But <strong>knowing what to trade is only half the battle</strong>. The other half — the half that separates surviving traders from blown-up accounts — is knowing <em>how much</em> to risk on each trade. Position sizing and risk management aren't glamorous, but they're the reason some traders last decades while others flame out in months. This lesson is about keeping your account alive long enough for your edge to work.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 6: Risk, Psychology &amp; Next Steps</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#why-sizing">Why Position Sizing Matters More Than Strategy</a></li>
+                    <li><a href="#percent-rule">The 1–2% Rule</a></li>
+                    <li><a href="#sizing-options">Applying the Rule to Options Trades</a></li>
+                    <li><a href="#max-portfolio-risk">Maximum Portfolio Risk</a></li>
+                    <li><a href="#correlation">Correlation Risk: The Hidden Danger</a></li>
+                    <li><a href="#portfolio-greeks">Portfolio-Level Greeks</a></li>
+                    <li><a href="#stop-losses">Stop-Losses for Options</a></li>
+                    <li><a href="#hedging">Hedging Your Portfolio</a></li>
+                    <li><a href="#position-sizing-examples">Position Sizing Worked Examples</a></li>
+                    <li><a href="#risk-checklist">Pre-Trade Risk Checklist</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Why Sizing Matters -->
+            <section id="why-sizing" class="card">
+                <h2>⚖️ Why Position Sizing Matters More Than Strategy</h2>
+
+                <p>Here's a counterintuitive truth: <strong>a mediocre strategy with excellent risk management will outperform a brilliant strategy with poor risk management</strong> over time. Why? Because markets are uncertain. Even the best setups fail 30–50% of the time. What matters isn't winning every trade — it's making sure your losers don't destroy your ability to keep trading.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Account Size</th>
+                            <th>Risk per Trade</th>
+                            <th>After 5 Consecutive Losses</th>
+                            <th>Gain Needed to Recover</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Reckless</strong></td>
+                            <td>$25,000</td>
+                            <td>25% ($6,250)</td>
+                            <td>$5,935 (76% drawdown)</td>
+                            <td><strong>321%</strong> — virtually impossible</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aggressive</strong></td>
+                            <td>$25,000</td>
+                            <td>10% ($2,500)</td>
+                            <td>$14,762 (41% drawdown)</td>
+                            <td><strong>69%</strong> — very difficult</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Standard</strong></td>
+                            <td>$25,000</td>
+                            <td>5% ($1,250)</td>
+                            <td>$19,392 (22% drawdown)</td>
+                            <td><strong>29%</strong> — challenging but doable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conservative</strong></td>
+                            <td>$25,000</td>
+                            <td>2% ($500)</td>
+                            <td>$22,598 (10% drawdown)</td>
+                            <td><strong>11%</strong> — very achievable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Very conservative</strong></td>
+                            <td>$25,000</td>
+                            <td>1% ($250)</td>
+                            <td>$23,762 (5% drawdown)</td>
+                            <td><strong>5%</strong> — routine recovery</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Recovery Math Is Brutal</h4>
+                    <p>A 10% loss requires an 11% gain to recover. A 25% loss requires 33%. A 50% loss requires <strong>100%</strong> — you need to double your money just to get back to even. And a 75% loss? You need a <strong>300% return</strong>. This is why risk management exists: <strong>it's far easier to avoid large drawdowns than to recover from them.</strong> Five consecutive losses isn't unusual — it happens to every trader eventually. The question is whether your account survives it.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: The 1-2% Rule -->
+            <section id="percent-rule" class="card">
+                <h2>📏 The 1–2% Rule</h2>
+
+                <p>The <strong>1–2% rule</strong> is the most widely used position sizing guideline in trading: <strong>never risk more than 1–2% of your total account on any single trade.</strong></p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account Size</th>
+                            <th>1% Risk per Trade</th>
+                            <th>2% Risk per Trade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>$10,000</strong></td>
+                            <td>$100</td>
+                            <td>$200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$25,000</strong></td>
+                            <td>$250</td>
+                            <td>$500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$50,000</strong></td>
+                            <td>$500</td>
+                            <td>$1,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$100,000</strong></td>
+                            <td>$1,000</td>
+                            <td>$2,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 "Risk" Means Max Loss — Not Position Size</h4>
+                    <p>A critical distinction: the 1–2% rule is about <strong>maximum loss</strong>, not the total amount invested. If you buy a $5.00 option (costing $500), your max loss is $500 — that's the risk. But if you sell an iron condor with a $200 max loss, your risk is $200 even though the margin held might be different. <strong>Always calculate risk based on the worst-case loss of the trade, including slippage.</strong></p>
+                </div>
+
+                <h3>When to Use 1% vs. 2%</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Use 1% (Conservative) When...</th>
+                            <th>Use 2% (Standard) When...</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>You're new to options trading</td>
+                            <td>You have a proven track record (100+ trades)</td>
+                        </tr>
+                        <tr>
+                            <td>Trading undefined-risk strategies (strangles)</td>
+                            <td>Trading defined-risk strategies (spreads, iron condors)</td>
+                        </tr>
+                        <tr>
+                            <td>Trading during high uncertainty (elections, Fed meetings)</td>
+                            <td>Trading in a stable market environment</td>
+                        </tr>
+                        <tr>
+                            <td>Your account is small (under $10,000)</td>
+                            <td>Your account is well-capitalized ($50,000+)</td>
+                        </tr>
+                        <tr>
+                            <td>You're already in several open positions</td>
+                            <td>You have few other open positions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3: Sizing Options Trades -->
+            <section id="sizing-options" class="card">
+                <h2>📐 Applying the Rule to Options Trades</h2>
+
+                <p>The 1–2% rule applies differently depending on the strategy type.</p>
+
+                <h3>Defined-Risk Strategies (Easy to Size)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Max Loss Calculation</th>
+                            <th>Example: $50,000 account, 2% rule ($1,000 max risk)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Long call or put</strong></td>
+                            <td>Premium paid × number of contracts</td>
+                            <td>Premium = $3.50. Max contracts: $1,000 ÷ $350 = <strong>2 contracts</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vertical spread</strong></td>
+                            <td>Net debit × number of contracts</td>
+                            <td>Net debit = $2.00. Max contracts: $1,000 ÷ $200 = <strong>5 contracts</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Iron condor</strong></td>
+                            <td>(Wing width − net credit) × number of contracts</td>
+                            <td>Max loss per contract = $300. Max contracts: $1,000 ÷ $300 = <strong>3 contracts</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>LEAPS call</strong></td>
+                            <td>Premium paid × number of contracts</td>
+                            <td>Premium = $25.00. Max contracts: $1,000 ÷ $2,500 = <strong>0</strong> — too expensive for 2% rule. Consider 5% allocation for LEAPS (see note).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 LEAPS and the Wheel: Special Cases</h4>
+                    <p>LEAPS and the Wheel often require more than 2% of capital per position. A single LEAPS call on a $150 stock might cost $3,800 — that's 7.6% of a $50,000 account. The Wheel requires holding $5,000–$15,000 in cash per position. For these strategies, most practitioners use a <strong>5–10% allocation limit per position</strong> instead of the strict 2% rule, and compensate by running fewer simultaneous positions. The key: don't treat the full capital allocation as "risk." Your Wheel risk is not $5,000 — it's how much you'd lose if the stock dropped to your exit point.</p>
+                </div>
+
+                <h3>Undefined-Risk Strategies (Harder to Size)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Risk Approach</th>
+                            <th>Sizing Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Short strangle</strong></td>
+                            <td>Max loss is theoretically unlimited — you must define a stop-loss point</td>
+                            <td>Set a mental or actual stop at 2× credit received. Size so that 2× credit ≤ 2% of account.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Covered call / Cash-secured put</strong></td>
+                            <td>Risk is stock decline minus premium received</td>
+                            <td>Decide your worst-case exit price (e.g., stock drops 20%). Risk = (entry − exit + premium) × 100. Size based on that number.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Max Portfolio Risk -->
+            <section id="max-portfolio-risk" class="card">
+                <h2>📊 Maximum Portfolio Risk</h2>
+
+                <p>The 1–2% rule governs individual trades. But what about your <strong>total exposure across all open positions?</strong> Having ten 2% positions means 20% of your account is at risk simultaneously.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rule</th>
+                            <th>Guideline</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Total portfolio risk</strong></td>
+                            <td>Never risk more than 6–10% of your account across all open positions at any time</td>
+                            <td>Limits maximum drawdown to ~10% even if everything goes wrong simultaneously. Leaves 90% of your capital intact.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Single underlying limit</strong></td>
+                            <td>Maximum 2–5% of portfolio in any single stock or ETF</td>
+                            <td>Prevents concentration risk. One bad stock shouldn't tank your account.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Single sector limit</strong></td>
+                            <td>Maximum 10–15% of portfolio in any single sector</td>
+                            <td>Sectors move together. If you have 5 tech positions, a tech selloff hits them all simultaneously.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cash reserve</strong></td>
+                            <td>Keep 30–50% of portfolio in cash or equivalents</td>
+                            <td>Provides buying power for new opportunities and a buffer against losses. Prevents over-trading.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Portfolio Risk Layers -->
+                <div class="mermaid">
+                    graph TD
+                        A["💰 Total Account: $50,000"] --> B["Active Risk Budget<br/>6–10% = $3,000–$5,000"]
+                        A --> C["Cash Reserve<br/>30–50% = $15,000–$25,000"]
+                        B --> D["Position 1<br/>Max risk: $500–$1,000"]
+                        B --> E["Position 2<br/>Max risk: $500–$1,000"]
+                        B --> F["Position 3<br/>Max risk: $500–$1,000"]
+                        B --> G["Position 4<br/>Max risk: $500–$1,000"]
+                        D --> H["Different stocks<br/>Different sectors<br/>Different strategies"]
+                        E --> H
+                        F --> H
+                        G --> H
+                        style A fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style H fill:#8b5cf6,stroke:#7c3aed,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 5: Correlation -->
+            <section id="correlation" class="card">
+                <h2>🔗 Correlation Risk: The Hidden Danger</h2>
+
+                <p>Position sizing per trade is necessary but not sufficient. If all your trades are on correlated stocks, a single market event can trigger losses on every position simultaneously.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>What It Looks Like</th>
+                            <th>What Actually Happens</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"Diversified" but correlated</strong></td>
+                            <td>Iron condors on AAPL, MSFT, GOOGL, AMZN, and META. "Five different stocks — I'm diversified!"</td>
+                            <td>All five are mega-cap tech. When the tech sector sells off 8%, all five iron condors breach simultaneously. Your "diversified" 10% risk becomes a concentrated 10% loss.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Truly diversified</strong></td>
+                            <td>Iron condors on AAPL (tech), JPM (financials), XOM (energy), JNJ (healthcare), HD (consumer discretionary)</td>
+                            <td>A tech selloff hits AAPL but likely doesn't affect JPM, XOM, JNJ, or HD. Your risk is distributed across unrelated market forces.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ In a Crash, Everything Correlates</h4>
+                    <p>During major market events (2008, March 2020), correlations spike toward 1.0 — <strong>everything drops together</strong>. Sector diversification helps in normal markets but provides less protection in a crash. This is why the portfolio-level risk limit (6–10%) matters even if you're diversified. <strong>Your risk management should survive the scenario where all your positions lose simultaneously.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 6: Portfolio Greeks -->
+            <section id="portfolio-greeks" class="card">
+                <h2>📊 Portfolio-Level Greeks</h2>
+
+                <p>Your individual positions each have Greeks (delta, theta, gamma, vega). But what matters more is the <strong>aggregate Greeks of your entire portfolio</strong>. These tell you how your total account will react to market movements.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Greek</th>
+                            <th>Portfolio-Level Meaning</th>
+                            <th>What to Watch For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Portfolio Delta</strong></td>
+                            <td>How much your total portfolio gains or loses per $1 move in the market (or underlying)</td>
+                            <td>If your portfolio delta is +500, you gain $500 for every $1 the market rises — but lose $500 for every $1 it drops. That's equivalent to being long 500 shares. Is that appropriate for your account size?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio Theta</strong></td>
+                            <td>How much your total portfolio gains or loses per day from time decay</td>
+                            <td>Positive theta (net seller of options) means you earn money daily from time decay. Negative theta (net buyer) means you're bleeding daily. Most income traders target positive portfolio theta.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio Vega</strong></td>
+                            <td>How much your portfolio gains or loses when implied volatility changes by 1%</td>
+                            <td>Large negative vega means a volatility spike will hurt your entire portfolio. This happens when you have many short option positions. Consider holding some long options (LEAPS puts, for example) to offset.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio Gamma</strong></td>
+                            <td>How quickly your portfolio delta changes as the market moves</td>
+                            <td>Negative gamma (common with short options) means your delta position worsens as the market moves against you — you get longer as the market drops and shorter as it rises. Monitor closely near expiration.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Practical Portfolio Greek Management</h4>
+                    <p>Most brokers display portfolio Greeks in your account summary. Here are practical targets for a $50,000 options account:</p>
+                    <p><strong>Portfolio delta:</strong> Keep below ±300 (equivalent to ±300 shares of SPY). Adjust by adding opposite-direction positions or hedging with index puts/calls.</p>
+                    <p><strong>Portfolio theta:</strong> Target +$20 to +$80 per day for an income-focused account. This is your daily "paycheck" from time decay. If theta is too high, you're over-exposed to short options.</p>
+                    <p><strong>Portfolio vega:</strong> Don't let it get too negative. If a 5% IV spike would cost you more than 2% of your account, reduce short option positions or buy some protection.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Stop-Losses -->
+            <section id="stop-losses" class="card">
+                <h2>🛑 Stop-Losses for Options</h2>
+
+                <p>Stop-losses work differently for options than for stocks. The wide bid-ask spreads, rapid time decay, and multi-leg nature of options positions require a different approach.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stop-Loss Method</th>
+                            <th>How It Works</th>
+                            <th>Best For</th>
+                            <th>Watch Out For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Premium-based stop</strong></td>
+                            <td>Close if the option loses a set percentage of value (e.g., close if down 50%)</td>
+                            <td>Long options (calls, puts, LEAPS)</td>
+                            <td>Time decay alone can trigger the stop even if the stock hasn't moved much. Use with longer-dated options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock price stop</strong></td>
+                            <td>Close the options position if the underlying stock hits a predetermined level</td>
+                            <td>All strategies — ties your exit to the actual stock chart</td>
+                            <td>Intraday spikes can trigger a stop momentarily. Use closing prices, not intraday, as your trigger.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multiple of credit received</strong></td>
+                            <td>Close a credit strategy if the loss reaches 1.5–2× the credit received</td>
+                            <td>Iron condors, credit spreads, short strangles</td>
+                            <td>A $3.00 credit iron condor: close at $6.00–$7.50 loss (total cost to buy back is $9.00–$10.50)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time-based stop</strong></td>
+                            <td>Close at a specific number of DTE regardless of P/L (e.g., always close at 21 DTE)</td>
+                            <td>Iron condors, short strangles — avoids gamma risk near expiration</td>
+                            <td>May close positions that would have been profitable if held. Accept this as the cost of discipline.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Delta stop</strong></td>
+                            <td>Close if a short option's delta exceeds a threshold (e.g., close the put spread if the short put delta goes above 0.50)</td>
+                            <td>Credit spreads, iron condors — indicates the short option is being tested</td>
+                            <td>Requires active monitoring. Not easily automated on most retail platforms.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Don't Use Automated Stop Orders on Multi-Leg Positions</h4>
+                    <p>Most brokers don't support stop orders on spread positions. Even if they do, a stop order on one leg of a spread can leave you exposed on the other leg. <strong>Always close spreads as a single multi-leg order.</strong> Use mental stops or alerts instead — monitor the position and manually close when your criteria are met. Set price alerts on the underlying stock at your predetermined stop levels so you get notified without sitting at the screen all day.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Hedging -->
+            <section id="hedging" class="card">
+                <h2>🛡️ Hedging Your Portfolio</h2>
+
+                <p>Hedging uses options to protect your overall portfolio against large market moves. It costs money (reducing returns) but provides insurance against catastrophic scenarios.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hedge Type</th>
+                            <th>How It Works</th>
+                            <th>Cost</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Portfolio put hedge</strong></td>
+                            <td>Buy OTM puts on SPY or QQQ proportional to your portfolio's equity exposure. If the market crashes, the puts gain value, offsetting your stock/options losses.</td>
+                            <td>1–3% of portfolio value per year (like insurance premiums)</td>
+                            <td>Portfolios with heavy long equity exposure. Best when bought during low IV (puts are cheap).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tail risk hedge</strong></td>
+                            <td>Buy deep OTM puts (5–10% below market) with 60–90 DTE. Very cheap, but only pay off in a major crash (10%+ decline).</td>
+                            <td>0.5–1% of portfolio value per year</td>
+                            <td>Protection against "black swan" events. Won't help in normal pullbacks but saves you in a 2020-type crash.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Collar on individual positions</strong></td>
+                            <td>Buy a put and sell a call on a stock you own (Lesson 16). The call premium pays for the put protection.</td>
+                            <td>Near-zero if structured as a "costless collar"</td>
+                            <td>Protecting large gains on an individual stock without selling shares (e.g., for tax reasons).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VIX call hedge</strong></td>
+                            <td>Buy calls on VIX (the volatility index). VIX spikes during market crashes, so VIX calls gain value when your portfolio drops.</td>
+                            <td>Moderate — VIX options are tricky to price and have unique expiration mechanics</td>
+                            <td>Advanced traders who understand VIX futures and term structure. Not recommended for beginners.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The "Insurance" Mindset</h4>
+                    <p>Think of hedging the same way you think about car insurance. You pay a premium hoping you'll never need it. If nothing bad happens, you "lost" the insurance cost. But if something terrible happens, you're glad you had it. <strong>Hedging costs 1–3% per year in returns.</strong> If the market returns 10% and you hedge, you earn 7–9%. But in a year where the market drops 30%, your hedged portfolio might drop only 10–15%. Over a lifetime of investing, the math usually favors hedging — especially for larger portfolios where a 30% drawdown represents life-changing money.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Worked Examples -->
+            <section id="position-sizing-examples" class="card">
+                <h2>🧮 Position Sizing Worked Examples</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Setup: $50,000 Account, 2% Rule</h4>
+                    <p>Max risk per trade: $50,000 × 2% = <strong>$1,000</strong>. Max total portfolio risk: $50,000 × 8% = <strong>$4,000</strong>. Let's size three different trades.</p>
+                </div>
+
+                <h3>Trade 1: Bull Call Spread on XYZ at $80</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Calculation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Spread</strong></td>
+                            <td>Buy $80 call / Sell $85 call for $2.00 net debit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss per contract</strong></td>
+                            <td>$2.00 × 100 = $200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Number of contracts</strong></td>
+                            <td>$1,000 ÷ $200 = <strong>5 contracts</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>($5 width − $2 debit) × 100 × 5 = $1,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk-reward</strong></td>
+                            <td>Risk $1,000 to make $1,500 (1:1.5)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Trade 2: Iron Condor on SPY at $550</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Calculation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Spread</strong></td>
+                            <td>$525/$530 put spread + $570/$575 call spread for $2.00 net credit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss per contract</strong></td>
+                            <td>($5 width − $2 credit) × 100 = $300</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Number of contracts</strong></td>
+                            <td>$1,000 ÷ $300 = <strong>3 contracts</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>$2.00 × 100 × 3 = $600</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Actual max risk</strong></td>
+                            <td>$300 × 3 = $900 (within $1,000 limit)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Trade 3: Cash-Secured Put (Wheel) on ABC at $48</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Calculation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Put sold</strong></td>
+                            <td>Sell $45 put for $1.30 credit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cash required</strong></td>
+                            <td>$4,500 (to buy 100 shares if assigned) = 9% of account</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Defined risk approach</strong></td>
+                            <td>Set a mental stop at $40 (11% below strike). Risk = ($45 − $40 − $1.30) × 100 = $370</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Number of contracts</strong></td>
+                            <td>$1,000 ÷ $370 = 2 contracts max. But 2 × $4,500 = $9,000 capital = 18% of account. <strong>Limit to 1 contract</strong> to stay within allocation limits.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Portfolio Risk Check</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Trade</th>
+                            <th>Max Risk</th>
+                            <th>% of Account</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Trade 1: Bull call spread (5 contracts)</td>
+                            <td>$1,000</td>
+                            <td>2.0%</td>
+                        </tr>
+                        <tr>
+                            <td>Trade 2: Iron condor (3 contracts)</td>
+                            <td>$900</td>
+                            <td>1.8%</td>
+                        </tr>
+                        <tr>
+                            <td>Trade 3: Cash-secured put (1 contract)</td>
+                            <td>$370</td>
+                            <td>0.7%</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td><strong>Total portfolio risk</strong></td>
+                            <td><strong>$2,270</strong></td>
+                            <td><strong>4.5%</strong> ✅ (under 8% limit)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 10: Pre-Trade Checklist -->
+            <section id="risk-checklist" class="card">
+                <h2>✅ Pre-Trade Risk Checklist</h2>
+
+                <p>Before entering any options trade, run through this checklist.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Check</th>
+                            <th>Question to Ask Yourself</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>Max loss defined</td>
+                            <td>"What is the absolute most I can lose on this trade?" If you can't answer, don't trade it.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td>Within 1–2% rule</td>
+                            <td>"Is my max loss ≤ 2% of my account?" If not, reduce contracts.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td>Portfolio risk check</td>
+                            <td>"What's my total risk across all open positions?" Stay under 6–10%.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td>Correlation check</td>
+                            <td>"Do my open positions move in the same direction?" Avoid loading up on the same sector.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td>Exit plan defined</td>
+                            <td>"When will I take profit? When will I cut losses?" Define both before entering.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6</strong></td>
+                            <td>Earnings/event check</td>
+                            <td>"Are there any earnings, Fed meetings, or binary events before expiration?" Adjust accordingly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7</strong></td>
+                            <td>Liquidity check</td>
+                            <td>"Is the bid-ask spread tight enough?" Wide spreads mean you're losing money on entry.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8</strong></td>
+                            <td>Emotional check</td>
+                            <td>"Am I making this trade based on analysis or emotion?" Revenge trades after a loss are the fastest path to ruin.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"It's only $200 max loss" thinking</strong></td>
+                            <td>Defined-risk strategies feel safe, so traders put on too many. Ten iron condors at $200 max loss each = $2,000 at risk — and if the market drops, they all lose at once.</td>
+                            <td>Always calculate <strong>aggregate</strong> risk across all positions. Individual risk limits AND portfolio risk limits.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sizing based on reward, not risk</strong></td>
+                            <td>"This trade could make $1,500!" So you put on 10 contracts without calculating that the max loss is $5,000 (10% of your account).</td>
+                            <td>Always size from the max-loss side. Calculate max loss first, then determine the number of contracts. The reward will follow.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Not adjusting size after losses</strong></td>
+                            <td>After a 20% drawdown, your account is $40,000 instead of $50,000. If you keep trading the same size ($1,000 risk), you're now risking 2.5% instead of 2%.</td>
+                            <td>Recalculate position size based on <strong>current</strong> account value after every trade. As your account shrinks, your position sizes should shrink too.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No exit plan</strong></td>
+                            <td>"I'll figure it out when the time comes." But in the heat of the moment, with real money on the line, you'll freeze, panic, or get greedy.</td>
+                            <td>Write down your exit criteria before entering: profit target, stop-loss level, and time-based exit. Follow the plan mechanically.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring the "what if everything goes wrong" scenario</strong></td>
+                            <td>"That won't happen." It happens more often than you think. March 2020 saw 30% drops in 5 weeks. If your portfolio can't survive that, your position sizing is too aggressive.</td>
+                            <td>Stress-test your portfolio: "If every position hits max loss simultaneously, does my account survive?" If not, reduce positions until it does.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>The 1–2% rule</strong></td>
+                            <td>Never risk more than 1–2% of your account on a single trade. "Risk" means max loss, not position size.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio risk limit</strong></td>
+                            <td>Keep total risk across all positions under 6–10% of account. Hold 30–50% in cash.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Correlation awareness</strong></td>
+                            <td>Diversify across sectors and strategies. Five trades on tech stocks is one bet, not five.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Portfolio Greeks</strong></td>
+                            <td>Monitor aggregate delta, theta, vega, and gamma. Know how your total portfolio reacts to market moves, time, and volatility changes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stop-losses for options</strong></td>
+                            <td>Use mental stops or alerts, not automated stop orders on multi-leg positions. Base stops on stock price, premium loss, or credit multiples.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recovery math</strong></td>
+                            <td>A 50% loss requires a 100% gain to recover. Preventing large drawdowns is far more important than maximizing returns.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pre-trade checklist</strong></td>
+                            <td>Define max loss, verify it's within limits, check portfolio risk, check correlation, plan exits, check events, verify liquidity, check emotions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of position sizing and risk management.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: You have a $40,000 account and follow the 2% rule. What is the maximum you should risk on a single trade?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $400</label>
+                        <label><input type="radio" name="q1" value="1"> $800</label>
+                        <label><input type="radio" name="q1" value="2"> $4,000</label>
+                        <label><input type="radio" name="q1" value="3"> $8,000</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 2: A vertical spread costs $1.50 per contract (max loss $150). Following the 2% rule with a $30,000 account, how many contracts can you trade?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> 2 contracts ($300 risk)</label>
+                        <label><input type="radio" name="q2" value="1"> 3 contracts ($450 risk)</label>
+                        <label><input type="radio" name="q2" value="2"> 4 contracts ($600 risk, max allowable)</label>
+                        <label><input type="radio" name="q2" value="3"> 10 contracts ($1,500 risk)</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: Why is correlation risk dangerous even when each individual position is properly sized?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Correlated positions can all lose simultaneously, turning several small losses into one large portfolio loss</label>
+                        <label><input type="radio" name="q3" value="1"> Correlated positions have higher transaction costs</label>
+                        <label><input type="radio" name="q3" value="2"> Brokers charge more margin for correlated positions</label>
+                        <label><input type="radio" name="q3" value="3"> Correlation only matters for international stocks</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: After a 33% account drawdown ($50,000 drops to $33,500), what return is needed to recover to the original balance?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> 33% return</label>
+                        <label><input type="radio" name="q4" value="1"> 40% return</label>
+                        <label><input type="radio" name="q4" value="2"> 45% return</label>
+                        <label><input type="radio" name="q4" value="3"> ~49% return ($33,500 × 1.49 ≈ $50,000)</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: Which is the safest way to implement stop-losses on multi-leg options positions?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Place automated stop orders on each individual leg</label>
+                        <label><input type="radio" name="q5" value="1"> Use price alerts on the underlying stock and manually close the entire spread when triggered</label>
+                        <label><input type="radio" name="q5" value="2"> Set a trailing stop on the long leg only</label>
+                        <label><input type="radio" name="q5" value="3"> Never use stop-losses on options</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_20.html" class="btn btn-secondary">← Lesson 20: LEAPS &amp; Long-Term Options</a>
+                <a href="lesson_22.html" class="btn btn-primary">Lesson 22: Trading Psychology &amp; Common Mistakes →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

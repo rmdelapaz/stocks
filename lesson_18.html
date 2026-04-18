@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 18: Learn iron condors and strangles — advanced options strategies that profit from low volatility and range-bound markets. Includes P/L diagrams, real-world examples, and adjustment techniques.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 18: Iron Condors &amp; Strangles | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 5: Advanced Options Strategies</a></li>
+            <li aria-current="page">Lesson 18: Iron Condors &amp; Strangles</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 5 · Lesson 18 of 23</p>
+                <h1>🦅 Iron Condors &amp; Strangles</h1>
+                <p class="lead">So far, every strategy we've learned has been <strong>directional</strong> — you needed the stock to go up or down to profit. What if you think a stock is going <em>nowhere</em>? Iron condors and strangles let you profit from <strong>low volatility and range-bound markets</strong>. Instead of predicting direction, you're predicting that the stock will <em>stay within a range</em>. These are the strategies professional options sellers use to generate consistent income — and they're built from the vertical spreads you learned in Lesson 17.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 45 minutes</span>
+                    <span>📊 Advanced</span>
+                    <span>📅 Module 5: Advanced Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#neutral-strategies">The Shift: From Directional to Neutral</a></li>
+                    <li><a href="#short-strangle">The Short Strangle</a></li>
+                    <li><a href="#strangle-pl">Short Strangle: Profit &amp; Loss</a></li>
+                    <li><a href="#strangle-risk">The Problem with Strangles: Undefined Risk</a></li>
+                    <li><a href="#iron-condor">The Iron Condor: Strangles with Wings</a></li>
+                    <li><a href="#iron-condor-pl">Iron Condor: Profit &amp; Loss</a></li>
+                    <li><a href="#iron-condor-example">Real-World Example: Iron Condor</a></li>
+                    <li><a href="#selecting-strikes">Selecting Strikes &amp; Expiration</a></li>
+                    <li><a href="#probability">Probability of Profit</a></li>
+                    <li><a href="#adjustments">Adjusting Iron Condors</a></li>
+                    <li><a href="#when-to-use">When to Use (and When Not To)</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Neutral Strategies -->
+            <section id="neutral-strategies" class="card">
+                <h2>🔄 The Shift: From Directional to Neutral</h2>
+
+                <p>Up to this point, every strategy required a <strong>directional opinion</strong>: bullish (long call, bull call spread, covered call) or bearish (long put, bear put spread). But markets don't always trend. Stocks spend a surprising amount of time trading <em>sideways</em> — consolidating, waiting for catalysts, or simply digesting previous moves.</p>
+
+                <p><strong>Neutral strategies</strong> profit from this sideways action. Instead of asking "which direction?", you're asking "will the stock stay within this range?"</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy Type</th>
+                            <th>You Profit When...</th>
+                            <th>You Lose When...</th>
+                            <th>Key Metric</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Directional (Lessons 13–17)</strong></td>
+                            <td>Stock moves in your predicted direction</td>
+                            <td>Stock moves against you or stays flat</td>
+                            <td>Delta (direction sensitivity)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Neutral (This lesson)</strong></td>
+                            <td>Stock stays within a range; volatility drops</td>
+                            <td>Stock makes a large move in either direction</td>
+                            <td>Theta (time decay) and Vega (volatility sensitivity)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Seller's Edge: Time Decay</h4>
+                    <p>When you <em>sell</em> options, time works in your favor. Every day that passes, the options you sold lose value (theta decay) — and that value flows to you as profit. Neutral strategies are fundamentally <strong>option selling strategies</strong>. You collect premium upfront and hope the options expire worthless (or nearly so). This is the opposite of buying options, where time is your enemy.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Short Strangle -->
+            <section id="short-strangle" class="card">
+                <h2>🔗 The Short Strangle</h2>
+
+                <p>The <strong>short strangle</strong> is the simplest neutral strategy. You simultaneously <strong>sell an out-of-the-money call</strong> and <strong>sell an out-of-the-money put</strong> on the same underlying, same expiration. You collect premium from both sides and profit if the stock stays between the two strikes.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Leg 1</strong></td>
+                            <td>Sell an OTM call (above current price)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leg 2</strong></td>
+                            <td>Sell an OTM put (below current price)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net credit</strong></td>
+                            <td>Premium from short call + premium from short put (you receive money)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>The total credit received (both options expire worthless)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td><strong>Unlimited</strong> on the call side; substantial on the put side (stock can go to $0)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakevens</strong></td>
+                            <td>Upper: short call strike + total credit. Lower: short put strike − total credit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outlook</strong></td>
+                            <td>Neutral — you want the stock to stay between the two strikes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Short Strangle -->
+                <div class="mermaid">
+                    graph LR
+                        A["🔄 Neutral on XYZ<br/>Stock at $100"] --> B["Sell $110 Call<br/>Receive $2.00"]
+                        A --> C["Sell $90 Put<br/>Receive $2.50"]
+                        B --> D["Total Credit: $4.50<br/>($450 per contract)"]
+                        C --> D
+                        D --> E["Max Profit: $450<br/>if stock stays<br/>between $90–$110"]
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#3b82f6,stroke:#2563eb,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 3: Strangle P/L -->
+            <section id="strangle-pl" class="card">
+                <h2>📊 Short Strangle: Profit &amp; Loss</h2>
+
+                <h3>P/L Table: $90/$110 Short Strangle, $4.50 Total Credit</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Short $110 Call P/L</th>
+                            <th>Short $90 Put P/L</th>
+                            <th>Total P/L per Contract</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$75</td>
+                            <td>+$200 (expires worthless)</td>
+                            <td>−$1,250 (put assigned at $90)</td>
+                            <td><strong>−$1,050</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$80</td>
+                            <td>+$200</td>
+                            <td>−$750</td>
+                            <td><strong>−$550</strong></td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$85.50 (lower breakeven)</td>
+                            <td>+$200</td>
+                            <td>−$200</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$90 (short put strike)</td>
+                            <td>+$200</td>
+                            <td>+$250 (expires worthless)</td>
+                            <td><strong>+$450</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (stock unchanged)</td>
+                            <td>+$200</td>
+                            <td>+$250</td>
+                            <td><strong>+$450</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$110 (short call strike)</td>
+                            <td>+$200 (expires worthless)</td>
+                            <td>+$250</td>
+                            <td><strong>+$450</strong> (max profit)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$114.50 (upper breakeven)</td>
+                            <td>−$250</td>
+                            <td>+$250</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>−$800</td>
+                            <td>+$250</td>
+                            <td><strong>−$550</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$130</td>
+                            <td>−$1,800</td>
+                            <td>+$250</td>
+                            <td><strong>−$1,550</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Reading the Strangle P/L</h4>
+                    <p>Between the two strikes ($90–$110), both options expire worthless and you keep the full $450 credit. Outside that range, losses grow with every dollar the stock moves. Notice that there is <strong>no cap on losses</strong> — if the stock goes to $130, $140, $150... your losses keep increasing. The breakevens are wider than the strikes because the credit you received acts as a cushion: you don't start losing until the stock moves past $85.50 on the downside or $114.50 on the upside.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Strangle Risk -->
+            <section id="strangle-risk" class="card">
+                <h2>⚠️ The Problem with Strangles: Undefined Risk</h2>
+
+                <p>The short strangle has a seductive profile: high probability of profit, regular income from time decay, and a wide range where you make money. But it has one fatal flaw — <strong>unlimited risk</strong>.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>The Good</th>
+                            <th>The Bad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>High probability of profit (often 60–80%)</td>
+                            <td>A single large move can wipe out months of profits</td>
+                        </tr>
+                        <tr>
+                            <td>Time decay works in your favor every day</td>
+                            <td>Unlimited loss on the call side; stock-to-zero loss on the put side</td>
+                        </tr>
+                        <tr>
+                            <td>You get paid upfront</td>
+                            <td>Requires significant margin (your broker holds capital as collateral)</td>
+                        </tr>
+                        <tr>
+                            <td>Wide profit zone</td>
+                            <td>A surprise earnings event, acquisition, or market crash can cause catastrophic losses</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The "Picking Up Pennies" Problem</h4>
+                    <p>Undefined-risk option selling is often described as "picking up pennies in front of a steamroller." You win small amounts most of the time, but one bad event can erase an entire year of gains (or worse). Professional traders manage this risk through constant monitoring and quick adjustments — but even they get burned. The 2018 "Volmageddon" event wiped out several funds that relied on selling strangles. <strong>For most individual traders, the iron condor is the better choice — it adds "wings" that cap your maximum loss.</strong></p>
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The Solution: Add Wings</h4>
+                    <p>What if you could keep the short strangle's high probability and time-decay advantage, but <strong>cap your maximum loss</strong>? That's exactly what the iron condor does. You take the short strangle and add a further OTM long option on each side — turning each naked short into a credit spread. The result: defined risk, lower margin requirements, and you can sleep at night.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Iron Condor -->
+            <section id="iron-condor" class="card">
+                <h2>🦅 The Iron Condor: Strangles with Wings</h2>
+
+                <p>An <strong>iron condor</strong> is a four-leg strategy that combines a <strong>bull put spread</strong> (below the stock price) and a <strong>bear call spread</strong> (above the stock price). You're selling two credit spreads simultaneously — one on each side of the current price.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Leg</th>
+                            <th>Action</th>
+                            <th>Type</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Leg 1 (wing)</strong></td>
+                            <td>Buy OTM put (lowest strike)</td>
+                            <td>Long put</td>
+                            <td>Protects against large drop — caps downside loss</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leg 2 (body)</strong></td>
+                            <td>Sell OTM put (higher strike)</td>
+                            <td>Short put</td>
+                            <td>Generates premium — the lower boundary of your profit zone</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leg 3 (body)</strong></td>
+                            <td>Sell OTM call (lower strike)</td>
+                            <td>Short call</td>
+                            <td>Generates premium — the upper boundary of your profit zone</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leg 4 (wing)</strong></td>
+                            <td>Buy OTM call (highest strike)</td>
+                            <td>Long call</td>
+                            <td>Protects against large rally — caps upside loss</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Iron Condor Structure -->
+                <div class="mermaid">
+                    graph TD
+                        A["🦅 Iron Condor on XYZ at $100"] --> B["PUT SPREAD<br/>(Bull Put Spread)"]
+                        A --> C["CALL SPREAD<br/>(Bear Call Spread)"]
+                        B --> D["Buy $85 Put<br/>(wing — protection)"]
+                        B --> E["Sell $90 Put<br/>(body — income)"]
+                        C --> F["Sell $110 Call<br/>(body — income)"]
+                        C --> G["Buy $115 Call<br/>(wing — protection)"]
+                        E --> H["Total Credit: ~$3.00<br/>Max Loss: ~$200<br/>Max Profit: $300"]
+                        F --> H
+                        style D fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style H fill:#8b5cf6,stroke:#7c3aed,color:#fff
+                </div>
+
+                <h3>Iron Condor Key Formulas</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Formula</th>
+                            <th>Example ($85/$90/$110/$115 IC, $3.00 credit)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Net credit (max profit)</strong></td>
+                            <td>Total premium received from both short legs − total premium paid for both long legs</td>
+                            <td>$3.00 ($300 per contract)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>(Width of wider spread − net credit) × 100. If both spreads are the same width: (wing width − credit) × 100</td>
+                            <td>($5 − $3) × 100 = $200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upper breakeven</strong></td>
+                            <td>Short call strike + net credit</td>
+                            <td>$110 + $3 = $113</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lower breakeven</strong></td>
+                            <td>Short put strike − net credit</td>
+                            <td>$90 − $3 = $87</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit zone</strong></td>
+                            <td>Between the two breakevens</td>
+                            <td>$87 to $113 (a $26 range — 26% of the stock price)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Iron Condor = Two Vertical Spreads You Already Know</h4>
+                    <p>If you understand the bull put spread and bear call spread from Lesson 17, you already understand the iron condor. The put side is a bull put spread (you want the stock to stay <em>above</em> the short put). The call side is a bear call spread (you want the stock to stay <em>below</em> the short call). The iron condor just combines both into one position, collecting premium from both sides. <strong>Two credit spreads, one position, one goal: stay in the range.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 6: Iron Condor P/L -->
+            <section id="iron-condor-pl" class="card">
+                <h2>📊 Iron Condor: Profit &amp; Loss</h2>
+
+                <h3>P/L Table: $85/$90/$110/$115 Iron Condor, $3.00 Net Credit</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Put Spread Value</th>
+                            <th>Call Spread Value</th>
+                            <th>Total P/L per Contract</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$80</td>
+                            <td>−$5.00 (max loss on put side)</td>
+                            <td>$0.00</td>
+                            <td><strong>−$200</strong> (max loss)</td>
+                        </tr>
+                        <tr>
+                            <td>$85 (long put)</td>
+                            <td>−$5.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$200</strong> (max loss)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$87 (lower breakeven)</td>
+                            <td>−$3.00</td>
+                            <td>$0.00</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$90 (short put)</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>+$300</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$95</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>+$300</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (stock unchanged)</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>+$300</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$105</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>+$300</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$110 (short call)</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>+$300</strong> (max profit)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$113 (upper breakeven)</td>
+                            <td>$0.00</td>
+                            <td>−$3.00</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$115 (long call)</td>
+                            <td>$0.00</td>
+                            <td>−$5.00</td>
+                            <td><strong>−$200</strong> (max loss)</td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>$0.00</td>
+                            <td>−$5.00</td>
+                            <td><strong>−$200</strong> (max loss)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Iron Condor's P/L Shape</h4>
+                    <p>The P/L diagram looks like a plateau with two cliff edges — a wide flat zone of maximum profit in the middle ($90–$110), with losses kicking in only outside the breakevens ($87 and $113), and losses capped at $200 on either side. You can only lose on <strong>one side</strong> — the stock can't be both below $85 and above $115 at the same time. That's why your max loss is $200, not $400.</p>
+                </div>
+
+                <h3>Iron Condor vs. Short Strangle Comparison</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Short Strangle ($90/$110)</th>
+                            <th>Iron Condor ($85/$90/$110/$115)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Credit received</strong></td>
+                            <td>$4.50</td>
+                            <td>$3.00 (less — you pay for the wings)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>$450</td>
+                            <td>$300</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td><strong>Unlimited</strong></td>
+                            <td><strong>$200</strong> (defined!)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margin required</strong></td>
+                            <td>$10,000+ (naked options require large margin)</td>
+                            <td>$200 (only the max loss is held)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit zone</strong></td>
+                            <td>$85.50 to $114.50</td>
+                            <td>$87 to $113 (slightly narrower)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sleep quality</strong></td>
+                            <td>Poor — any gap move can be catastrophic</td>
+                            <td>Good — you know the worst case before entering</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Why Most Traders Choose the Iron Condor</h4>
+                    <p>The iron condor gives up $150 in potential profit ($450 → $300) compared to the strangle but gains <strong>defined risk</strong> and <strong>massively reduced margin</strong>. That $200 max loss means you can trade iron condors in a small account. The strangle requires $10,000+ in margin for the same trade. For most retail traders, the iron condor is the practical choice. <strong>It's not about maximizing profit per trade — it's about having a sustainable, repeatable strategy.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 7: Real-World Example -->
+            <section id="iron-condor-example" class="card">
+                <h2>✅ Real-World Example: Iron Condor</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Range-Bound After Earnings</h4>
+                    <p><strong>Stock:</strong> STEADY Corp at $150. Just reported earnings — no surprises, in-line with expectations. IV Rank is 65% (elevated post-earnings). The stock has traded between $140 and $160 for the past 8 weeks. You expect it to stay in that range for the next 30–45 days as IV crushes back to normal levels.</p>
+                    <p><strong>Strategy:</strong> Sell an iron condor to capitalize on high IV and a range-bound outlook.</p>
+                </div>
+
+                <h3>Trade Setup</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Leg</th>
+                            <th>Action</th>
+                            <th>Premium</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buy $130 put</strong></td>
+                            <td>Long put (downside wing)</td>
+                            <td>Pay $0.80</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell $137.50 put</strong></td>
+                            <td>Short put (lower body)</td>
+                            <td>Receive $2.10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell $162.50 call</strong></td>
+                            <td>Short call (upper body)</td>
+                            <td>Receive $1.90</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buy $170 call</strong></td>
+                            <td>Long call (upside wing)</td>
+                            <td>Pay $0.60</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Trade Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Net credit</strong></td>
+                            <td>($2.10 + $1.90) − ($0.80 + $0.60) = $2.60 ($260 per contract)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>$260 (if stock stays between $137.50 and $162.50)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss (put side)</strong></td>
+                            <td>($137.50 − $130 − $2.60) × 100 = $490</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss (call side)</strong></td>
+                            <td>($170 − $162.50 − $2.60) × 100 = $490</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lower breakeven</strong></td>
+                            <td>$137.50 − $2.60 = $134.90</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upper breakeven</strong></td>
+                            <td>$162.50 + $2.60 = $165.10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit zone width</strong></td>
+                            <td>$134.90 to $165.10 = $30.20 range (20.1% of stock price)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk-reward</strong></td>
+                            <td>Risk $490 to make $260 (1:0.53)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Outcome: Stock Settles at $148 After 35 Days</h3>
+
+                <p>The stock drifted between $142 and $155 for the next month and closed at $148 — well within the profit zone. IV crushed from 65% to 30% as the post-earnings premium evaporated. All four options expired worthless (or near-worthless). You kept the full $260 credit.</p>
+
+                <div class="card card-success">
+                    <h4>💡 Why This Trade Worked</h4>
+                    <p>Three things aligned: (1) <strong>high IV</strong> — you sold premium when it was expensive, then it decreased; (2) <strong>range-bound stock</strong> — STEADY Corp lived up to its name and stayed in the expected range; (3) <strong>time decay</strong> — every day that passed, your position gained value as the sold options eroded. This is the ideal iron condor environment: elevated IV + no catalyst for a large move + enough time for theta to work.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Selecting Strikes -->
+            <section id="selecting-strikes" class="card">
+                <h2>🎯 Selecting Strikes &amp; Expiration</h2>
+
+                <h3>Strike Selection Guidelines</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Decision</th>
+                            <th>Conservative Approach</th>
+                            <th>Aggressive Approach</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Short strike distance</strong></td>
+                            <td>Place short strikes at ~16 delta (1 standard deviation out). Higher probability, lower credit.</td>
+                            <td>Place short strikes at ~30 delta (closer to the money). Lower probability, higher credit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wing width</strong></td>
+                            <td>$5 wide wings. Lower max loss, lower credit (wings cost more relative to the credit).</td>
+                            <td>$10+ wide wings. Higher max loss, but also higher credit (wings are cheap far OTM).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Symmetry</strong></td>
+                            <td>Equal distance on both sides (symmetric iron condor).</td>
+                            <td>Skew toward the direction you're slightly biased (e.g., closer short call if mildly bearish).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Expiration Selection</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timeframe</th>
+                            <th>Pros</th>
+                            <th>Cons</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>30–45 DTE</strong></td>
+                            <td>Sweet spot for theta decay. Enough time for the trade to work, but theta is accelerating. Most popular choice.</td>
+                            <td>More time for the stock to move against you vs. shorter expirations.</td>
+                            <td>Most iron condors. The industry standard.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>14–21 DTE</strong></td>
+                            <td>Rapid theta decay. Quick resolution — money is freed up faster.</td>
+                            <td>Higher gamma risk. Small stock moves create large P/L swings. Less room for adjustment.</td>
+                            <td>Experienced traders who monitor positions daily.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50–60 DTE</strong></td>
+                            <td>More time for the stock to "find" your range. Wider profit zone in practice.</td>
+                            <td>Slower theta decay. Capital is tied up longer. More time for unexpected events.</td>
+                            <td>Traders who want to manage less frequently.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The 30–45 DTE Sweet Spot</h4>
+                    <p>Research from options pricing firms consistently shows that theta decay accelerates most dramatically between 45 and 21 DTE. By entering at 30–45 DTE and exiting at ~21 DTE, you capture the steepest part of the time decay curve. This is why most professional iron condor traders target this window. You're not waiting for expiration — you're harvesting the time decay and closing early (typically at 50% of max profit).</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Probability -->
+            <section id="probability" class="card">
+                <h2>🎲 Probability of Profit</h2>
+
+                <p>One of the iron condor's main appeals is its <strong>high probability of profit</strong>. Because you're selling OTM options on both sides, the stock has to make a significant move to breach your position.</p>
+
+                <h3>Delta as a Probability Estimate</h3>
+
+                <p>An option's delta approximates its probability of expiring in the money. A short option with a 16 delta has roughly a 16% chance of expiring ITM — meaning an <strong>84% chance of expiring OTM</strong> (profitable for the seller).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Short Strike Delta</th>
+                            <th>Probability of Expiring OTM (Each Side)</th>
+                            <th>Approximate POP for Iron Condor</th>
+                            <th>Typical Credit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>10 delta</strong></td>
+                            <td>~90%</td>
+                            <td>~80%</td>
+                            <td>Small — far OTM options aren't worth much</td>
+                        </tr>
+                        <tr>
+                            <td><strong>16 delta</strong></td>
+                            <td>~84%</td>
+                            <td>~68%</td>
+                            <td>Moderate — the "standard" choice</td>
+                        </tr>
+                        <tr>
+                            <td><strong>20 delta</strong></td>
+                            <td>~80%</td>
+                            <td>~60%</td>
+                            <td>Good — balanced credit and probability</td>
+                        </tr>
+                        <tr>
+                            <td><strong>30 delta</strong></td>
+                            <td>~70%</td>
+                            <td>~50%</td>
+                            <td>Large — aggressive, closer to the money</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ POP ≠ Expected Value</h4>
+                    <p>A 70% probability of profit sounds great — but remember, <strong>when you lose, you lose more than when you win</strong>. In the STEADY Corp example: $260 max profit vs. $490 max loss. If you win 70% of the time: (0.70 × $260) − (0.30 × $490) = $182 − $147 = <strong>$35 expected value per trade</strong>. Positive, but thin. The edge comes from managing losses (closing early) so that the average loss is smaller than the max loss. If you can reduce average losses to $200 instead of $490: (0.70 × $260) − (0.30 × $200) = $182 − $60 = <strong>$122 expected value</strong>. <strong>Trade management is where the real profit comes from.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 10: Adjustments -->
+            <section id="adjustments" class="card">
+                <h2>🔧 Adjusting Iron Condors</h2>
+
+                <p>Not every iron condor will stay comfortably in the profit zone. When the stock moves toward one of your short strikes, you need a plan. Here are the most common adjustments.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Adjustment</th>
+                            <th>When to Use</th>
+                            <th>How It Works</th>
+                            <th>Tradeoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Close early at a small loss</strong></td>
+                            <td>Stock approaching a short strike; thesis is breaking down</td>
+                            <td>Buy back the entire iron condor for a debit. Accept a partial loss rather than risking max loss.</td>
+                            <td>Simplest approach. Preserves capital for the next trade. No added complexity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Close the threatened side</strong></td>
+                            <td>One side is in danger but the other side is nearly worthless</td>
+                            <td>Buy back the losing spread (e.g., the put spread if the stock is dropping). Let the winning side (call spread) decay naturally or close it for a small credit.</td>
+                            <td>Reduces loss by salvaging the winning side. Converts to a single-spread position.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roll the untested side closer</strong></td>
+                            <td>Stock trending toward one side; you want to offset losses</td>
+                            <td>Close the "safe" side (e.g., the call spread if the stock is falling) and re-sell it at closer strikes to collect additional credit.</td>
+                            <td>Increases the credit, reducing the breakeven on the losing side. But now you have tighter strikes on the rolled side — new risk if the stock reverses.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roll the tested side out in time</strong></td>
+                            <td>Stock is near or past a short strike but you still believe it will revert</td>
+                            <td>Buy back the losing spread and re-sell it at the same strikes but a later expiration. Collect additional credit from the time extension.</td>
+                            <td>Gives the trade more time to work. But you're extending your exposure and tying up capital longer.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Adjustment Decision Tree -->
+                <div class="mermaid">
+                    graph TD
+                        A["📊 Stock moving toward<br/>a short strike"] --> B{"How close is it?"}
+                        B -->|"Still 2-3% away"| C["Monitor — no action yet"]
+                        B -->|"At or past the short strike"| D{"Is your thesis broken?"}
+                        D -->|"Yes — stock is trending"| E["Close the entire<br/>iron condor<br/>Accept the loss"]
+                        D -->|"No — likely to revert"| F{"How much time<br/>until expiration?"}
+                        F -->|"> 21 DTE"| G["Roll the untested<br/>side closer"]
+                        F -->|"< 21 DTE"| H["Close the threatened<br/>side, keep the winner"]
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                        style G fill:#f59e0b,stroke:#d97706,color:#fff
+                        style H fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The 21 DTE Exit Rule</h4>
+                    <p>Many professional iron condor traders follow a strict rule: <strong>close all positions at 21 DTE, regardless of profit.</strong> After 21 DTE, gamma risk increases sharply — a small stock move can cause outsized P/L swings. By closing at 21 DTE, you capture the majority of the theta decay (the easy part) and avoid the dangerous final weeks (the hard part). Combined with a "close at 50% of max profit" rule, this approach creates a disciplined, repeatable system.</p>
+                </div>
+            </section>
+
+            <!-- Section 11: When to Use -->
+            <section id="when-to-use" class="card">
+                <h2>✅ When to Use (and When Not To)</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Iron Condor?</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IV Rank > 50%, stock range-bound</strong></td>
+                            <td>✅ Ideal</td>
+                            <td>High IV means fat premiums. Range-bound stock means high probability of staying in the zone. You sell expensive options and let them decay.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Post-earnings, no catalyst ahead</strong></td>
+                            <td>✅ Good</td>
+                            <td>IV typically crushes after earnings. If the stock didn't move much on the report, IV will decline rapidly — benefiting your short options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low IV environment (IVR < 25%)</strong></td>
+                            <td>❌ Poor</td>
+                            <td>Options are cheap — you're selling premium for very little credit. The risk-reward doesn't justify the trade. Wait for IV to spike.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Earnings announcement upcoming</strong></td>
+                            <td>❌ Dangerous</td>
+                            <td>Earnings can cause overnight gaps of 10–20%. Even a well-placed iron condor can go from max profit to max loss in one session.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strong trending market</strong></td>
+                            <td>❌ Poor</td>
+                            <td>If the market is in a clear uptrend or downtrend, a neutral strategy is fighting the trend. One side of the condor will get tested repeatedly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mildly bullish or bearish bias</strong></td>
+                            <td>⚠️ Possible</td>
+                            <td>You can skew the iron condor by placing the short strikes asymmetrically. But if you have a directional view, a vertical spread (Lesson 17) might be more appropriate.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 12: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Selling iron condors in low IV</strong></td>
+                            <td>"I want income every month." But when IV is low, the credit is tiny and the risk-reward is terrible.</td>
+                            <td>Only sell iron condors when IV Rank is above 40–50%. There's no rule that says you must have a trade on at all times. Cash is a position.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selling through earnings</strong></td>
+                            <td>"The iron condor has a wide profit zone — it can handle earnings." But a 15% earnings gap blows through both breakevens instantly.</td>
+                            <td>Close iron condors before earnings announcements. Re-enter after the event if conditions are favorable.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring losses — "it'll come back"</strong></td>
+                            <td>Anchoring to the original thesis even as the stock blows past your short strike. Holding to max loss instead of cutting early.</td>
+                            <td>Set a predetermined stop-loss rule. Many traders close the trade if the loss reaches 1.5–2× the credit received. For a $260 credit, close at a $390–$520 loss instead of waiting for the $490 max.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over-sizing positions</strong></td>
+                            <td>"Max loss is only $200 per contract, so I'll do 50 contracts!" That's $10,000 at risk — and if the market gaps, all 50 hit max loss simultaneously.</td>
+                            <td>Never risk more than 2–5% of your account on a single iron condor. Correlated losses are real — if the market crashes, all your positions lose at once.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Not managing winners</strong></td>
+                            <td>Holding for the last $30 of a $260 max profit. The trade has been at 88% of max profit for 3 days, but you wait — then the stock moves and you give back half.</td>
+                            <td>Close at 50% of max profit. For a $260 credit, close when you can buy the condor back for $130. This dramatically improves your win rate and annualized return.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trading illiquid underlyings</strong></td>
+                            <td>A four-leg trade in an illiquid stock means you're paying wide bid-ask spreads on all four legs. You could lose $100+ just on entry slippage.</td>
+                            <td>Stick to highly liquid underlyings: SPY, QQQ, IWM, AAPL, AMZN, MSFT, etc. Tight bid-ask spreads are essential for four-leg strategies.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Neutral strategies</strong></td>
+                            <td>Profit from stocks staying in a range, not from predicting direction. Time decay and falling IV are your allies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Short strangle</strong></td>
+                            <td>Sell OTM call + sell OTM put. High probability, but <strong>unlimited risk</strong>. Requires large margin. Not recommended for most retail traders.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Iron condor</strong></td>
+                            <td>A short strangle with protective wings. Defined risk, low margin. Built from two credit spreads (bull put + bear call). The practical choice for neutral income.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Formulas</strong></td>
+                            <td>Max profit = net credit. Max loss = wing width − credit (one side only). Breakevens = short strikes ± credit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best conditions</strong></td>
+                            <td>High IV (IVR > 50%), range-bound stock, no upcoming earnings, 30–45 DTE.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Management rules</strong></td>
+                            <td>Close at 50% of max profit. Close or adjust at 21 DTE. Set loss limits at 1.5–2× credit. Never hold through earnings.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biggest trap</strong></td>
+                            <td>High probability ≠ free money. When you lose, you lose more than you win. Trade management is where the edge lives.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of iron condors and strangles.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: What is the key difference between a short strangle and an iron condor?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> The iron condor uses calls only; the strangle uses puts only</label>
+                        <label><input type="radio" name="q1" value="1"> The strangle collects less premium than the iron condor</label>
+                        <label><input type="radio" name="q1" value="2"> The iron condor has defined (capped) risk; the strangle has unlimited risk</label>
+                        <label><input type="radio" name="q1" value="3"> The iron condor requires a directional bias; the strangle is market-neutral</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: You sell a $90/$95/$115/$120 iron condor for $2.50 net credit. What is your max loss?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> $250 (the credit received)</label>
+                        <label><input type="radio" name="q2" value="1"> $250 (wing width $5 minus credit $2.50, times 100)</label>
+                        <label><input type="radio" name="q2" value="2"> $500 (both sides can lose)</label>
+                        <label><input type="radio" name="q2" value="3"> Unlimited</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: Iron condors work best when:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> IV Rank is high and the stock is range-bound with no upcoming catalysts</label>
+                        <label><input type="radio" name="q3" value="1"> The stock is in a strong uptrend and IV is low</label>
+                        <label><input type="radio" name="q3" value="2"> Earnings are expected next week with high uncertainty</label>
+                        <label><input type="radio" name="q3" value="3"> You have a strong directional opinion on the stock</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: Why do most professional iron condor traders close positions at 21 DTE?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Theta decay stops after 21 DTE</label>
+                        <label><input type="radio" name="q4" value="1"> Their brokers require it</label>
+                        <label><input type="radio" name="q4" value="2"> Options can't be traded inside 21 DTE</label>
+                        <label><input type="radio" name="q4" value="3"> Gamma risk increases sharply, making small stock moves cause large P/L swings</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: Your iron condor has reached 50% of max profit with 25 DTE remaining. What should you do?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Hold until expiration for maximum profit</label>
+                        <label><input type="radio" name="q5" value="1"> Add more contracts since the position is winning</label>
+                        <label><input type="radio" name="q5" value="2"> Close the trade, take the profit, and free up capital for the next opportunity</label>
+                        <label><input type="radio" name="q5" value="3"> Close only the losing side and hold the winning side</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_17.html" class="btn btn-secondary">← Lesson 17: Vertical Spreads</a>
+                <a href="lesson_19.html" class="btn btn-primary">Lesson 19: The Wheel Strategy →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 6: Learn fundamental analysis — P/E ratio, EPS, revenue growth, P/B ratio, dividend yield, debt-to-equity, and how to read earnings reports to evaluate stocks.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 6: Fundamental Analysis | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 2: Stock Fundamentals</a></li>
+            <li aria-current="page">Lesson 6: Fundamental Analysis</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 2 · Lesson 6 of 23</p>
+                <h1>📈 Fundamental Analysis (P/E, EPS, Market Cap)</h1>
+                <p class="lead">Is a stock cheap or expensive? Growing or stagnating? Profitable or burning cash? Fundamental analysis gives you the tools to answer these questions by digging into a company's financial health. This lesson teaches you the key metrics every investor needs to know.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 45 minutes</span>
+                    <span>📊 Beginner</span>
+                    <span>📅 Module 2: Stock Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-fa">What Is Fundamental Analysis?</a></li>
+                    <li><a href="#eps">Earnings Per Share (EPS)</a></li>
+                    <li><a href="#pe-ratio">The P/E Ratio: The Most Popular Valuation Metric</a></li>
+                    <li><a href="#revenue-growth">Revenue &amp; Earnings Growth</a></li>
+                    <li><a href="#pb-ratio">Price-to-Book (P/B) Ratio</a></li>
+                    <li><a href="#dividend-yield">Dividend Yield</a></li>
+                    <li><a href="#debt-equity">Debt-to-Equity Ratio</a></li>
+                    <li><a href="#other-metrics">Other Metrics Worth Knowing</a></li>
+                    <li><a href="#earnings-reports">Reading Earnings Reports</a></li>
+                    <li><a href="#putting-together">Putting It All Together</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is FA -->
+            <section id="what-is-fa" class="card">
+                <h2>🔍 What Is Fundamental Analysis?</h2>
+
+                <p><strong>Fundamental analysis</strong> is the process of evaluating a company's financial health, profitability, and growth prospects to determine whether its stock is a good investment at its current price. While technical analysis (Lesson 7) looks at <em>price charts</em>, fundamental analysis looks at <em>the business itself</em>.</p>
+
+                <p>The core question fundamental analysis tries to answer: <strong>Is this stock worth more or less than what the market is currently charging?</strong></p>
+
+                <!-- Mermaid: FA vs TA -->
+                <div class="mermaid">
+                    graph LR
+                        A["📊 Fundamental Analysis"] --> B["Looks at the <strong>business</strong><br/>Revenue, profits, assets, growth"]
+                        C["📈 Technical Analysis"] --> D["Looks at the <strong>stock price</strong><br/>Charts, patterns, trends, volume"]
+                        A --> E["Answers: <em>What should<br/>the stock be worth?</em>"]
+                        C --> F["Answers: <em>Where is the<br/>stock price heading?</em>"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#14b8a6,stroke:#0d9488,color:#fff
+                </div>
+
+                <p>Many successful investors use <strong>both</strong> approaches: fundamental analysis to decide <em>what</em> to buy, and technical analysis to decide <em>when</em> to buy it.</p>
+
+                <div class="card card-info">
+                    <h4>📊 The Three Financial Statements</h4>
+                    <p>All fundamental analysis ultimately draws from three documents that every public company must publish:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Statement</th>
+                                <th>What It Shows</th>
+                                <th>Key Question It Answers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Income Statement</strong></td>
+                                <td>Revenue, expenses, and profit over a period (quarterly or annually)</td>
+                                <td>Is this company making money?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Balance Sheet</strong></td>
+                                <td>Assets, liabilities, and shareholder equity at a point in time</td>
+                                <td>What does this company own vs. owe?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cash Flow Statement</strong></td>
+                                <td>Cash coming in and going out from operations, investing, and financing</td>
+                                <td>Is this company generating real cash?</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>You don't need to be an accountant to use these — we'll focus on the key ratios and metrics that distill these statements into actionable insights.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: EPS -->
+            <section id="eps" class="card">
+                <h2>💰 Earnings Per Share (EPS)</h2>
+
+                <p><strong>Earnings Per Share (EPS)</strong> tells you how much profit a company earns for each outstanding share of stock. It's the single most important number in fundamental analysis because almost every other valuation metric uses it.</p>
+
+                <div class="card card-success">
+                    <h4>💡 EPS Formula</h4>
+                    <p style="font-size: 1.2rem; text-align: center;"><strong>EPS = Net Income ÷ Shares Outstanding</strong></p>
+                    <p style="text-align: center;">If a company earned $10 billion in net income and has 2 billion shares outstanding, its EPS is <strong>$5.00</strong>.</p>
+                </div>
+
+                <h3>Types of EPS</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>What It Uses</th>
+                            <th>When to Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Basic EPS</strong></td>
+                            <td>Current shares outstanding</td>
+                            <td>Simple snapshot — doesn't account for dilution</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diluted EPS</strong></td>
+                            <td>Includes potential shares from stock options, convertible bonds, etc.</td>
+                            <td>More conservative and realistic — this is the number most analysts use</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trailing EPS (TTM)</strong></td>
+                            <td>Actual earnings from the past 12 months</td>
+                            <td>Based on real results — backward-looking but concrete</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Forward EPS</strong></td>
+                            <td>Analyst estimates for the next 12 months</td>
+                            <td>Forward-looking but speculative — based on projections, not facts</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Real-World Example</h3>
+
+                <div class="card card-info">
+                    <h4>📊 Comparing EPS Across Companies</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Net Income</th>
+                                <th>Shares Outstanding</th>
+                                <th>EPS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Company A</strong></td>
+                                <td>$10 billion</td>
+                                <td>5 billion</td>
+                                <td>$2.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Company B</strong></td>
+                                <td>$2 billion</td>
+                                <td>500 million</td>
+                                <td>$4.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Even though Company A earns 5× more total profit, Company B earns twice as much <em>per share</em>. EPS normalizes earnings so you can compare companies of different sizes.</p>
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ EPS Can Be Misleading</h4>
+                    <p>A rising EPS doesn't always mean the business is growing. Companies can boost EPS by <strong>buying back shares</strong> (reducing the denominator) without actually growing earnings. Always check whether EPS growth is driven by revenue growth (good) or share buybacks alone (less impressive). Also watch for one-time gains or charges that can distort a single quarter's EPS.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: P/E Ratio -->
+            <section id="pe-ratio" class="card">
+                <h2>📐 The P/E Ratio: The Most Popular Valuation Metric</h2>
+
+                <p>The <strong>Price-to-Earnings (P/E) ratio</strong> is the most widely used tool for gauging whether a stock is "cheap" or "expensive" relative to its earnings. It tells you how much investors are willing to pay for each dollar of earnings.</p>
+
+                <div class="card card-success">
+                    <h4>💡 P/E Formula</h4>
+                    <p style="font-size: 1.2rem; text-align: center;"><strong>P/E Ratio = Share Price ÷ Earnings Per Share (EPS)</strong></p>
+                    <p style="text-align: center;">If a stock trades at $100 and its EPS is $5.00, the P/E ratio is <strong>20</strong>.<br>This means investors are paying $20 for every $1 of earnings.</p>
+                </div>
+
+                <h3>How to Interpret P/E</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>P/E Range</th>
+                            <th>General Interpretation</th>
+                            <th>Typical Companies</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Under 15</strong></td>
+                            <td>Potentially undervalued — or the market expects low growth / problems ahead</td>
+                            <td>Value stocks, banks, energy companies, mature industries</td>
+                        </tr>
+                        <tr>
+                            <td><strong>15 – 25</strong></td>
+                            <td>Fair value range for many established companies</td>
+                            <td>Large-cap industrials, consumer staples, healthcare</td>
+                        </tr>
+                        <tr>
+                            <td><strong>25 – 40</strong></td>
+                            <td>Premium valuation — market expects strong future growth</td>
+                            <td>Technology leaders, high-growth companies</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over 40</strong></td>
+                            <td>Very high expectations baked in — high risk if growth disappoints</td>
+                            <td>High-flying tech, speculative growth stocks</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negative / N/A</strong></td>
+                            <td>Company is losing money (negative earnings) — P/E doesn't apply</td>
+                            <td>Startups, biotech, companies in turnaround mode</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Trailing vs. Forward P/E</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Uses</th>
+                            <th>Pros</th>
+                            <th>Cons</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Trailing P/E</strong></td>
+                            <td>Past 12 months' actual EPS</td>
+                            <td>Based on real data — no guesswork</td>
+                            <td>Backward-looking — doesn't reflect future changes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Forward P/E</strong></td>
+                            <td>Next 12 months' estimated EPS</td>
+                            <td>Forward-looking — prices in expected growth</td>
+                            <td>Based on analyst estimates that may be wrong</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Comparing P/E Ratios</h3>
+
+                <p>P/E is most useful when comparing:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Comparison</th>
+                            <th>What It Tells You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock vs. its own history</strong></td>
+                            <td>Is the stock trading above or below its historical average P/E? If it's usually at 20 and now it's at 35, the market may be overly optimistic.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock vs. its peers</strong></td>
+                            <td>Compare within the same sector. A tech stock with P/E 25 might be "cheap" if its competitors average 35.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock vs. the S&amp;P 500</strong></td>
+                            <td>The S&amp;P 500 historically averages a P/E around 15–20. A stock with P/E 50 needs strong growth to justify its premium.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ P/E Pitfalls</h4>
+                    <p>A <strong>low P/E doesn't automatically mean "buy"</strong> — it could mean the company is struggling, in a declining industry, or has one-time earnings that inflated EPS. A <strong>high P/E doesn't automatically mean "sell"</strong> — it could mean the market correctly anticipates explosive growth. Always ask <em>why</em> the P/E is what it is before drawing conclusions.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Revenue & Earnings Growth -->
+            <section id="revenue-growth" class="card">
+                <h2>📈 Revenue &amp; Earnings Growth</h2>
+
+                <p>A company's <strong>growth rate</strong> is arguably more important than its current earnings. Investors pay premium prices for companies that are growing quickly because those earnings should compound over time.</p>
+
+                <h3>Key Growth Metrics</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Formula</th>
+                            <th>What It Tells You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Revenue Growth (YoY)</strong></td>
+                            <td>(Current Revenue − Prior Year Revenue) ÷ Prior Year Revenue × 100</td>
+                            <td>Is the company selling more? Revenue is the "top line" — it drives everything else.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Earnings Growth (YoY)</strong></td>
+                            <td>(Current EPS − Prior Year EPS) ÷ Prior Year EPS × 100</td>
+                            <td>Is the company becoming more profitable? This is the "bottom line."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit Margin</strong></td>
+                            <td>Net Income ÷ Revenue × 100</td>
+                            <td>What percentage of each dollar of revenue becomes profit? Higher is better.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Real-World Growth Comparison</h3>
+
+                <div class="card card-info">
+                    <h4>📊 Company Growth Profiles</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Slow &amp; Steady Corp</th>
+                                <th>Rocket Growth Inc</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Revenue Growth</strong></td><td>5% per year</td><td>35% per year</td></tr>
+                            <tr><td><strong>EPS Growth</strong></td><td>6% per year</td><td>45% per year</td></tr>
+                            <tr><td><strong>Profit Margin</strong></td><td>18%</td><td>8%</td></tr>
+                            <tr><td><strong>P/E Ratio</strong></td><td>14</td><td>60</td></tr>
+                            <tr><td><strong>Dividend</strong></td><td>3.2%</td><td>None</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Neither is inherently better — they're different investing approaches. <strong>Slow &amp; Steady</strong> is a classic value/income stock, while <strong>Rocket Growth</strong> reinvests all profits into expansion. Your choice depends on your goals, time horizon, and risk tolerance.</p>
+                </div>
+
+                <h3>What to Look For</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Signal</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Revenue growing + margins expanding</strong></td>
+                            <td>The best scenario — the company is selling more AND becoming more efficient. Earnings should accelerate.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenue growing + margins shrinking</strong></td>
+                            <td>Growing at a cost — could be investing in expansion (okay) or losing pricing power (concerning).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenue flat + earnings growing</strong></td>
+                            <td>Cost-cutting driving profits — works short-term but not sustainable forever. You can only cut so much.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenue declining</strong></td>
+                            <td>Red flag — the business is shrinking. Unless there's a clear turnaround plan, be very cautious.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The PEG Ratio</h4>
+                    <p>The <strong>PEG ratio (Price/Earnings to Growth)</strong> adjusts P/E for growth rate:</p>
+                    <p style="text-align: center;"><strong>PEG = P/E Ratio ÷ Annual EPS Growth Rate</strong></p>
+                    <p>A PEG of 1.0 means the stock is "fairly valued" for its growth. Under 1.0 could indicate it's undervalued; over 2.0 suggests it may be expensive even after accounting for growth. For example, a stock with P/E 30 and 30% growth has PEG = 1.0 (fair), while P/E 30 with 10% growth has PEG = 3.0 (expensive for its growth rate).</p>
+                </div>
+            </section>
+
+            <!-- Section 5: P/B Ratio -->
+            <section id="pb-ratio" class="card">
+                <h2>📘 Price-to-Book (P/B) Ratio</h2>
+
+                <p>The <strong>Price-to-Book ratio</strong> compares a stock's market price to its <strong>book value</strong> — the net asset value of the company on its balance sheet.</p>
+
+                <div class="card card-success">
+                    <h4>💡 P/B Formula</h4>
+                    <p style="font-size: 1.1rem; text-align: center;"><strong>P/B = Share Price ÷ Book Value Per Share</strong></p>
+                    <p style="text-align: center;"><strong>Book Value Per Share = (Total Assets − Total Liabilities) ÷ Shares Outstanding</strong></p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>P/B Value</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Under 1.0</strong></td>
+                            <td>Stock is trading below the value of its net assets. Could be a bargain — or the market is signaling serious problems.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1.0 – 3.0</strong></td>
+                            <td>Normal range for many industries. The premium above book value reflects intangible value (brand, intellectual property, talent).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over 3.0</strong></td>
+                            <td>Market is pricing in significant intangible assets or future growth beyond what's on the balance sheet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 When P/B Is Most Useful</h4>
+                    <p>P/B works best for <strong>asset-heavy companies</strong> like banks, insurance companies, and real estate firms, where book value closely reflects the actual value of the business. It's less useful for technology companies, where the real value lies in intellectual property, software, and talent — things that don't show up well on a balance sheet. A company like Microsoft might have a P/B of 12+, which looks "expensive" but makes sense given its massive intangible asset value.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Dividend Yield -->
+            <section id="dividend-yield" class="card">
+                <h2>💵 Dividend Yield</h2>
+
+                <p>A <strong>dividend</strong> is a cash payment a company makes to shareholders, typically quarterly. <strong>Dividend yield</strong> tells you what percentage of the stock price you receive as income each year.</p>
+
+                <div class="card card-success">
+                    <h4>💡 Dividend Yield Formula</h4>
+                    <p style="font-size: 1.1rem; text-align: center;"><strong>Dividend Yield = Annual Dividend Per Share ÷ Share Price × 100</strong></p>
+                    <p style="text-align: center;">If a stock pays $2.00/year in dividends and trades at $50, the yield is <strong>4.0%</strong>.</p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Yield Range</th>
+                            <th>Typical Stocks</th>
+                            <th>What to Know</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>0%</strong></td>
+                            <td>Growth companies (Amazon, Tesla, Meta for most of its history)</td>
+                            <td>These companies reinvest all profits into growth instead of paying dividends</td>
+                        </tr>
+                        <tr>
+                            <td><strong>0.5% – 2%</strong></td>
+                            <td>Large tech (Apple, Microsoft), large-cap growth</td>
+                            <td>Token dividends — the company is primarily a growth story but shares some profit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2% – 4%</strong></td>
+                            <td>Blue chips, consumer staples, healthcare</td>
+                            <td>Solid income — the sweet spot for many income investors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4% – 6%</strong></td>
+                            <td>Utilities, REITs, telecoms, MLPs</td>
+                            <td>High yield — attractive for income but watch for limited growth potential</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over 6%</strong></td>
+                            <td>Varies — can be great value or a warning sign</td>
+                            <td>Very high yields sometimes indicate the stock price has dropped sharply — potentially signaling trouble ahead. The dividend might be cut soon.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Key Dividend Concepts</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>What It Means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Payout Ratio</strong></td>
+                            <td>Percentage of earnings paid as dividends. Under 60% is healthy for most companies — it means there's room to maintain or grow the dividend even if earnings dip.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividend Growth Rate</strong></td>
+                            <td>How fast the company increases its dividend year over year. A company raising its dividend 8% annually will double your income in ~9 years.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividend Aristocrats</strong></td>
+                            <td>S&amp;P 500 companies that have increased their dividend for 25+ consecutive years. Examples: Coca-Cola, Johnson &amp; Johnson, Procter &amp; Gamble.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ex-Dividend Date</strong></td>
+                            <td>The cutoff date — you must own the stock <em>before</em> this date to receive the next dividend payment.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Yield Trap</h4>
+                    <p>A very high dividend yield can be a <strong>trap</strong>. If a stock was $100 paying a $4 dividend (4% yield) and the stock drops to $40, the yield jumps to 10% — but only because the stock crashed. The company may soon cut the dividend because it can no longer afford it. Always check the <strong>payout ratio</strong> and the company's earnings trend before chasing yield.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Debt-to-Equity -->
+            <section id="debt-equity" class="card">
+                <h2>⚖️ Debt-to-Equity Ratio</h2>
+
+                <p>The <strong>Debt-to-Equity (D/E) ratio</strong> measures how much debt a company uses to finance its operations compared to shareholder equity. It's a key indicator of financial risk.</p>
+
+                <div class="card card-success">
+                    <h4>💡 D/E Formula</h4>
+                    <p style="font-size: 1.1rem; text-align: center;"><strong>D/E Ratio = Total Debt ÷ Shareholders' Equity</strong></p>
+                    <p style="text-align: center;">If a company has $500M in debt and $1B in equity, its D/E is <strong>0.5</strong>.</p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>D/E Range</th>
+                            <th>Interpretation</th>
+                            <th>Context</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Under 0.5</strong></td>
+                            <td>Conservative — low financial risk</td>
+                            <td>Company is primarily funded by equity, not debt. Very safe but may be underutilizing leverage.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>0.5 – 1.0</strong></td>
+                            <td>Moderate — balanced approach</td>
+                            <td>Healthy for most industries. Using some debt to grow but not excessively.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1.0 – 2.0</strong></td>
+                            <td>Elevated — more reliance on debt</td>
+                            <td>Acceptable in capital-intensive industries (utilities, telecom, real estate) but concerning elsewhere.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over 2.0</strong></td>
+                            <td>High — significant financial risk</td>
+                            <td>The company owes more than twice its equity. Vulnerable to interest rate increases and economic downturns.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 D/E Varies by Industry</h4>
+                    <p>Comparing D/E ratios across industries is misleading. <strong>Utilities</strong> routinely operate with D/E of 1.5–2.0+ because they have stable, predictable revenue to service debt. <strong>Tech companies</strong> often have D/E under 0.5 because they don't need much capital equipment. Always compare D/E to the company's industry peers, not to an absolute standard.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Other Metrics -->
+            <section id="other-metrics" class="card">
+                <h2>📋 Other Metrics Worth Knowing</h2>
+
+                <p>Beyond the core metrics, here are additional ratios you'll encounter in your research:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Formula</th>
+                            <th>What It Tells You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Return on Equity (ROE)</strong></td>
+                            <td>Net Income ÷ Shareholders' Equity</td>
+                            <td>How efficiently a company uses shareholder money to generate profit. 15%+ is generally strong.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Free Cash Flow (FCF)</strong></td>
+                            <td>Operating Cash Flow − Capital Expenditures</td>
+                            <td>The actual cash left after maintaining/expanding the business. This funds dividends, buybacks, and debt repayment. Some consider FCF more reliable than earnings.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Price-to-Sales (P/S)</strong></td>
+                            <td>Market Cap ÷ Annual Revenue</td>
+                            <td>Useful for unprofitable growth companies where P/E doesn't apply. Lower is generally better.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Current Ratio</strong></td>
+                            <td>Current Assets ÷ Current Liabilities</td>
+                            <td>Can the company pay its short-term bills? Above 1.0 means yes. Well below 1.0 could signal liquidity problems.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enterprise Value (EV)</strong></td>
+                            <td>Market Cap + Total Debt − Cash</td>
+                            <td>The total "takeover" price of a company. Used in EV/EBITDA, a popular alternative to P/E for comparing companies with different capital structures.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 9: Earnings Reports -->
+            <section id="earnings-reports" class="card">
+                <h2>📄 Reading Earnings Reports</h2>
+
+                <p>Every quarter, public companies release an <strong>earnings report</strong> detailing their financial performance. These are the single biggest drivers of short-term stock price moves. Understanding what to look for in an earnings report is essential.</p>
+
+                <h3>The Earnings Calendar</h3>
+
+                <p>Companies report earnings roughly 2–6 weeks after each quarter ends. "Earnings season" happens four times a year, with most major companies reporting in January, April, July, and October.</p>
+
+                <!-- Mermaid: Earnings Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["📅 Quarter Ends<br/>(Mar 31, Jun 30,<br/>Sep 30, Dec 31)"] --> B["📝 Company prepares<br/>earnings report<br/>(2-6 weeks)"]
+                        B --> C["📢 Earnings release<br/>Press release + call<br/>(usually after market close)"]
+                        C --> D["📊 Market reacts<br/>Stock moves in<br/>after-hours trading"]
+                        D --> E["🔍 Analysts update<br/>estimates &amp; ratings"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style D fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <h3>What to Look For in an Earnings Report</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>What to Check</th>
+                            <th>Why It Matters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>EPS vs. Estimate</strong></td>
+                            <td>Did actual EPS beat, meet, or miss analyst expectations?</td>
+                            <td>The #1 driver of the stock's reaction. Beating estimates = usually stock goes up. Missing = usually drops.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenue vs. Estimate</strong></td>
+                            <td>Did actual revenue beat, meet, or miss?</td>
+                            <td>Confirms whether the business is growing. A company can beat on EPS through cost-cutting but miss on revenue — a bad sign.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Guidance</strong></td>
+                            <td>What does the company expect for next quarter/year?</td>
+                            <td>Forward guidance often matters more than the current quarter's numbers. Raised guidance = bullish. Lowered = bearish.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenue Growth Rate</strong></td>
+                            <td>Year-over-year percentage change</td>
+                            <td>Is growth accelerating, steady, or decelerating? Decelerating growth — even if still positive — can spook investors.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margin Trends</strong></td>
+                            <td>Are gross margins and operating margins expanding or contracting?</td>
+                            <td>Expanding margins + revenue growth = the dream scenario. Contracting margins can signal pricing pressure or rising costs.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Earnings Call Commentary</strong></td>
+                            <td>Management's tone, strategic updates, market outlook</td>
+                            <td>The numbers tell you what happened; the call tells you what management thinks will happen next and why.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 "Beat and Raise" — The Best Outcome</h4>
+                    <p>The most bullish earnings scenario is when a company <strong>beats</strong> on both EPS and revenue <strong>and</strong> raises its forward guidance. This trifecta tells the market: "We did better than expected, and we think the future is even brighter than you thought." These reports often send stocks sharply higher.</p>
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ "Buy the Rumor, Sell the News"</h4>
+                    <p>Sometimes a stock will rally heading into earnings (on anticipation of good results) and then drop <em>after</em> reporting strong numbers. This happens when the good results were already "priced in" — the market had already bid the stock up in expectation. This is why short-term trading around earnings is risky even with good analysis.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Putting It All Together -->
+            <section id="putting-together" class="card">
+                <h2>🧩 Putting It All Together</h2>
+
+                <p>No single metric tells the whole story. The power of fundamental analysis comes from combining multiple metrics to build a complete picture.</p>
+
+                <h3>A Quick Checklist for Evaluating a Stock</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Metric to Check</th>
+                            <th>What You Want to See</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Is the company profitable?</td>
+                            <td>EPS, Profit Margin</td>
+                            <td>Positive and growing EPS, healthy margins</td>
+                        </tr>
+                        <tr>
+                            <td>Is the stock reasonably priced?</td>
+                            <td>P/E, PEG, P/B</td>
+                            <td>P/E in line with peers; PEG near or under 1.0</td>
+                        </tr>
+                        <tr>
+                            <td>Is the business growing?</td>
+                            <td>Revenue Growth, EPS Growth</td>
+                            <td>Consistent growth over multiple quarters/years</td>
+                        </tr>
+                        <tr>
+                            <td>Is the company financially healthy?</td>
+                            <td>D/E, Current Ratio, FCF</td>
+                            <td>Manageable debt, positive free cash flow</td>
+                        </tr>
+                        <tr>
+                            <td>Does it return value to shareholders?</td>
+                            <td>Dividend Yield, Buybacks, ROE</td>
+                            <td>Growing dividend, strong ROE (15%+)</td>
+                        </tr>
+                        <tr>
+                            <td>What do recent results show?</td>
+                            <td>Latest Earnings Report</td>
+                            <td>Beating estimates, positive guidance</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Analysis Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["🔍 Find a stock<br/>you're interested in"] --> B["💰 Check EPS &amp; P/E<br/>Is it profitable?<br/>Is it reasonably priced?"]
+                        B --> C["📈 Check Growth<br/>Revenue &amp; earnings<br/>trending up?"]
+                        C --> D["⚖️ Check Financial Health<br/>Debt level? Cash flow?<br/>Payout ratio?"]
+                        D --> E["📄 Read Latest Earnings<br/>Beat estimates?<br/>Positive guidance?"]
+                        E --> F["🆚 Compare to Peers<br/>Better/worse than<br/>competitors?"]
+                        F --> G["✅ Make an Informed<br/>Decision"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Start Simple, Add Complexity Later</h4>
+                    <p>As a beginner, focus on just <strong>four metrics</strong>: EPS, P/E, revenue growth, and D/E. These four alone will eliminate most bad investments and highlight promising ones. As you gain experience, layer in additional metrics like PEG, ROE, FCF, and margin analysis. Don't try to master everything at once.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>EPS</strong></td>
+                            <td>Net Income ÷ Shares Outstanding. The foundation of valuation. Use diluted EPS for accuracy.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>P/E Ratio</strong></td>
+                            <td>Price ÷ EPS. Compare to peers and history — not in a vacuum. Low P/E ≠ cheap; high P/E ≠ expensive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Growth</strong></td>
+                            <td>Revenue growth drives long-term value. Watch for revenue + margin expansion together. PEG adjusts P/E for growth.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>Check the payout ratio, not just the yield. Very high yields can be traps. Dividend Aristocrats have 25+ years of increases.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Debt</strong></td>
+                            <td>D/E ratio measures financial risk. Compare within the same industry. High debt + rising rates = danger.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Earnings Reports</strong></td>
+                            <td>EPS and revenue vs. estimates + forward guidance drive stock reactions. "Beat and raise" is the best outcome.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of fundamental analysis metrics.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: A stock trades at $80 and has an EPS of $4.00. What is its P/E ratio?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> 4</label>
+                        <label><input type="radio" name="q1" value="1"> 8</label>
+                        <label><input type="radio" name="q1" value="2"> 20</label>
+                        <label><input type="radio" name="q1" value="3"> 320</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: A company has a P/E of 30 and annual EPS growth of 30%. What is its PEG ratio?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> 0.5</label>
+                        <label><input type="radio" name="q2" value="1"> 1.0</label>
+                        <label><input type="radio" name="q2" value="2"> 30</label>
+                        <label><input type="radio" name="q2" value="3"> 900</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: A stock yields 9% and has a payout ratio of 95%. What should you be cautious about?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> The stock is probably undervalued — great buy</label>
+                        <label><input type="radio" name="q3" value="1"> The company has too little debt</label>
+                        <label><input type="radio" name="q3" value="2"> The company is growing too fast</label>
+                        <label><input type="radio" name="q3" value="3"> The high yield may be unsustainable — the dividend could be cut</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: What does "forward guidance" refer to in an earnings report?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> The company's projections for future performance</label>
+                        <label><input type="radio" name="q4" value="1"> A stock's price target set by the CEO</label>
+                        <label><input type="radio" name="q4" value="2"> The previous quarter's revenue numbers</label>
+                        <label><input type="radio" name="q4" value="3"> The dividend payment date</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: Why can't you use P/E ratio for a company that is losing money?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> P/E only works for tech stocks</label>
+                        <label><input type="radio" name="q5" value="1"> You need at least 5 years of data for P/E</label>
+                        <label><input type="radio" name="q5" value="2"> Negative earnings produce a meaningless or negative ratio</label>
+                        <label><input type="radio" name="q5" value="3"> P/E is only used for ETFs, not individual stocks</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_05.html" class="btn btn-secondary">← Lesson 5: Reading Stock Quotes</a>
+                <a href="lesson_07.html" class="btn btn-primary">Lesson 7: Technical Analysis Basics →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

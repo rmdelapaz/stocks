@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 13: Learn the long call strategy — when to buy calls, profit/loss diagrams, breakeven calculation, real-world examples, and common mistakes to avoid.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 13: Buying Calls (Long Call) | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 4: Basic Options Strategies</a></li>
+            <li aria-current="page">Lesson 13: Buying Calls (Long Call)</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 4 · Lesson 13 of 23</p>
+                <h1>📈 Buying Calls (Long Call)</h1>
+                <p class="lead">The long call is the most intuitive options strategy: you think a stock is going up, so you buy a call option for the right to purchase shares at a set price. It's the first real strategy most traders learn — and learning it well means understanding not just <em>how</em> it works, but <em>when</em> it works, <em>when it doesn't</em>, and how to avoid the mistakes that cost beginners the most money.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 4: Basic Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-long-call">What Is a Long Call?</a></li>
+                    <li><a href="#when-to-buy">When to Buy Calls</a></li>
+                    <li><a href="#anatomy-of-trade">Anatomy of a Long Call Trade</a></li>
+                    <li><a href="#profit-loss">Profit &amp; Loss at Expiration</a></li>
+                    <li><a href="#breakeven">Breakeven Calculation</a></li>
+                    <li><a href="#leverage">The Leverage Advantage (and Danger)</a></li>
+                    <li><a href="#example-winning">Real-World Example: A Winning Trade</a></li>
+                    <li><a href="#example-losing">Real-World Example: A Losing Trade</a></li>
+                    <li><a href="#managing-the-trade">Managing the Trade</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes with Long Calls</a></li>
+                    <li><a href="#calls-vs-stock">Buying Calls vs. Buying Stock</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is a Long Call -->
+            <section id="what-is-long-call" class="card">
+                <h2>📞 What Is a Long Call?</h2>
+
+                <p>A <strong>long call</strong> is the simplest bullish options strategy. You <em>buy</em> a call option, which gives you the <strong>right (but not the obligation)</strong> to purchase 100 shares of the underlying stock at the strike price, on or before the expiration date.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Bullish — you profit when the stock goes up</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Buy to open a call option</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>Unlimited (theoretically — the stock can rise indefinitely)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>Limited to the premium paid. This is your entire investment at risk.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven at expiration</strong></td>
+                            <td>Strike price + premium paid</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay effect</strong></td>
+                            <td>Works against you — the option loses value every day (negative theta)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatility effect</strong></td>
+                            <td>Rising IV helps you (positive vega). Falling IV hurts you.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Long Call Concept -->
+                <div class="mermaid">
+                    graph LR
+                        A["🤔 You believe<br/>stock will rise"] --> B["📞 Buy a Call Option<br/>Pay the premium"]
+                        B --> C{"Stock goes up<br/>past breakeven?"}
+                        C -->|"Yes ✅"| D["💰 Profit!<br/>Unlimited upside<br/>Sell the option or exercise"]
+                        C -->|"No ❌"| E["📉 Loss<br/>Max loss = premium paid<br/>Option expires worthless"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 2: When to Buy Calls -->
+            <section id="when-to-buy" class="card">
+                <h2>🎯 When to Buy Calls</h2>
+
+                <p>Not every bullish outlook warrants buying a call option. The long call is best suited to specific market conditions. Using it at the wrong time is the number one reason beginners lose money with this strategy.</p>
+
+                <h3>Ideal Conditions for Buying Calls</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condition</th>
+                            <th>Why It Matters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>You have a clear bullish thesis</strong></td>
+                            <td>Not just "I think it'll go up" — you have a specific reason: strong earnings expected, breakout from a technical pattern, industry tailwind, product launch, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You expect the move within a defined timeframe</strong></td>
+                            <td>Options expire. If you think the stock will rise "someday," buy the stock instead. If you think it'll rise within 1–3 months, a call option makes sense.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implied volatility is low to moderate</strong></td>
+                            <td>Low IV means cheaper premiums — you're getting a better deal. High IV inflates the price, and if IV drops (even while the stock rises), you can lose money.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You want defined risk</strong></td>
+                            <td>Your maximum loss is capped at the premium you paid. No margin calls, no catastrophic losses. This is a key advantage over leveraged stock positions.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You want leverage</strong></td>
+                            <td>Control 100 shares for a fraction of the stock price. A $5 option on a $100 stock gives you exposure to $10,000 worth of stock for $500.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>When NOT to Buy Calls</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Why It's a Bad Idea</th>
+                            <th>Better Alternative</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IV is very high (IVR &gt; 60%)</strong></td>
+                            <td>You're overpaying for volatility. Even if the stock moves your way, IV crush can erase your gains.</td>
+                            <td>Use a bull call spread (Lesson 17) to reduce vega exposure, or wait for IV to come down.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Right before earnings</strong></td>
+                            <td>IV is inflated with event premium. After earnings, IV crushes and premiums collapse.</td>
+                            <td>Wait until after earnings. Or use a spread strategy.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No specific timeline</strong></td>
+                            <td>Without a timeline, time decay bleeds your position every day. "It'll go up eventually" doesn't work with options.</td>
+                            <td>Buy the stock, or use LEAPS (Lesson 20) for very long-term positions.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The stock is range-bound</strong></td>
+                            <td>If the stock has been moving sideways for months, a call option will likely lose money to time decay while the stock goes nowhere.</td>
+                            <td>Wait for a breakout, or consider selling premium instead.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3: Anatomy of a Trade -->
+            <section id="anatomy-of-trade" class="card">
+                <h2>🔬 Anatomy of a Long Call Trade</h2>
+
+                <p>Let's build a long call trade step by step using a concrete example. This is the thought process you should follow every time.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Setup: You're Bullish on XYZ</h4>
+                    <p><strong>Stock:</strong> XYZ is trading at $100</p>
+                    <p><strong>Thesis:</strong> You believe XYZ will rise to $110–$115 within the next 2 months based on a strong product launch.</p>
+                    <p><strong>IV Rank:</strong> 35% (moderate — premiums aren't inflated)</p>
+                </div>
+
+                <h3>Trade Construction</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Decision</th>
+                            <th>Choice</th>
+                            <th>Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>60 days out</td>
+                            <td>Your thesis is 2 months. Add a buffer — if you think it'll happen in 2 months, buy 60-day options. This gives extra time in case the move is slower than expected.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>$100 (ATM)</td>
+                            <td>Delta ≈ 0.50 — balanced cost and probability. ATM gives you the best liquidity and a ~50% chance of being ITM at expiration.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$5.00 per share ($500 per contract)</td>
+                            <td>This is your total risk. You cannot lose more than $500.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contracts</strong></td>
+                            <td>1 contract (100 shares)</td>
+                            <td>Start small. One contract controls 100 shares of exposure to XYZ.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Order type</strong></td>
+                            <td>Limit order at $5.00 (the mid price)</td>
+                            <td>Never use a market order. Place a limit at the mid and adjust if needed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Position Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Total cost (max loss)</strong></td>
+                            <td>$5.00 × 100 = <strong>$500</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven at expiration</strong></td>
+                            <td>$100 + $5.00 = <strong>$105.00</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>Unlimited (but realistically, your target is $110–$115)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit at $110</strong></td>
+                            <td>($110 − $105 breakeven) × 100 = <strong>$500</strong> (100% return)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit at $115</strong></td>
+                            <td>($115 − $105 breakeven) × 100 = <strong>$1,000</strong> (200% return)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Profit & Loss -->
+            <section id="profit-loss" class="card">
+                <h2>📊 Profit &amp; Loss at Expiration</h2>
+
+                <p>The P/L diagram for a long call has the distinctive "hockey stick" shape — flat loss on the left (capped at premium paid), then a sharp upward slope once the stock moves past the breakeven point.</p>
+
+                <h3>P/L Table: $100 Strike Call, $5.00 Premium</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Option Intrinsic Value</th>
+                            <th>Profit / Loss per Share</th>
+                            <th>Profit / Loss per Contract</th>
+                            <th>Return on Investment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$85</td>
+                            <td>$0.00</td>
+                            <td>−$5.00</td>
+                            <td><strong>−$500</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$90</td>
+                            <td>$0.00</td>
+                            <td>−$5.00</td>
+                            <td><strong>−$500</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$95</td>
+                            <td>$0.00</td>
+                            <td>−$5.00</td>
+                            <td><strong>−$500</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (strike)</td>
+                            <td>$0.00</td>
+                            <td>−$5.00</td>
+                            <td><strong>−$500</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$102</td>
+                            <td>$2.00</td>
+                            <td>−$3.00</td>
+                            <td><strong>−$300</strong></td>
+                            <td>−60%</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$105 (breakeven)</td>
+                            <td>$5.00</td>
+                            <td>$0.00</td>
+                            <td><strong>$0</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td>$108</td>
+                            <td>$8.00</td>
+                            <td>+$3.00</td>
+                            <td><strong>+$300</strong></td>
+                            <td>+60%</td>
+                        </tr>
+                        <tr>
+                            <td>$110</td>
+                            <td>$10.00</td>
+                            <td>+$5.00</td>
+                            <td><strong>+$500</strong></td>
+                            <td>+100%</td>
+                        </tr>
+                        <tr>
+                            <td>$115</td>
+                            <td>$15.00</td>
+                            <td>+$10.00</td>
+                            <td><strong>+$1,000</strong></td>
+                            <td>+200%</td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>$20.00</td>
+                            <td>+$15.00</td>
+                            <td><strong>+$1,500</strong></td>
+                            <td>+300%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Asymmetric Payoff</h4>
+                    <p>Notice the asymmetry: your loss is capped at $500 no matter how far the stock drops, but your profit grows dollar-for-dollar with every point above breakeven. At $120, you've tripled your money. At $85, you've lost the same $500 as at $100 or $95. This <strong>limited downside with unlimited upside</strong> is the fundamental appeal of long calls — and what makes options different from stock ownership, where both gains and losses scale linearly.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Breakeven -->
+            <section id="breakeven" class="card">
+                <h2>🎯 Breakeven Calculation</h2>
+
+                <p>The breakeven point is the stock price at which your trade neither makes nor loses money at expiration. Understanding your breakeven before entering a trade is essential — it tells you how far the stock needs to move for you to start profiting.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Formula</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Breakeven = Strike Price + Premium Paid</strong></td>
+                            <td>For our example: $100 + $5.00 = <strong>$105.00</strong>. The stock must rise 5% just for you to break even.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Breakeven as a Reality Check</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Strike</th>
+                            <th>Premium</th>
+                            <th>Breakeven</th>
+                            <th>Required Move</th>
+                            <th>Realistic?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ATM call, moderate IV</strong></td>
+                            <td>$100</td>
+                            <td>$5.00</td>
+                            <td>$105</td>
+                            <td>5% in 60 days</td>
+                            <td>✅ Reasonable for a momentum stock</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OTM call, moderate IV</strong></td>
+                            <td>$110</td>
+                            <td>$2.00</td>
+                            <td>$112</td>
+                            <td>12% in 60 days</td>
+                            <td>⚠️ Possible but needs a big move</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Far OTM call, high IV</strong></td>
+                            <td>$120</td>
+                            <td>$1.50</td>
+                            <td>$121.50</td>
+                            <td>21.5% in 60 days</td>
+                            <td>🚩 Very unlikely — "lottery ticket"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM call, high IV</strong></td>
+                            <td>$100</td>
+                            <td>$9.00</td>
+                            <td>$109</td>
+                            <td>9% in 60 days</td>
+                            <td>⚠️ Expensive — IV is inflated. The stock needs a larger move than usual.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Always Compare Breakeven to the Expected Move</h4>
+                    <p>Before placing a trade, compare your breakeven to the stock's <strong>expected move</strong> for that timeframe (from Lesson 12). If the expected move is $8 and your breakeven requires a $12 move, you're betting the stock will outperform the market's consensus. That can work — but you should know you're making an aggressive bet, not a safe one.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Leverage -->
+            <section id="leverage" class="card">
+                <h2>⚡ The Leverage Advantage (and Danger)</h2>
+
+                <p>Options provide <strong>leverage</strong> — you control a large amount of stock exposure with a small amount of capital. This is both the greatest advantage and the greatest danger of options trading.</p>
+
+                <h3>Leverage Comparison: Calls vs. Stock</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Buy 100 Shares</th>
+                            <th>Buy 1 ATM Call</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Capital required</strong></td>
+                            <td>$10,000 (100 × $100)</td>
+                            <td>$500 (premium for 1 contract)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock rises to $110 (+10%)</strong></td>
+                            <td>Profit: $1,000 (10% return)</td>
+                            <td>Profit: $500 (100% return)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock rises to $120 (+20%)</strong></td>
+                            <td>Profit: $2,000 (20% return)</td>
+                            <td>Profit: $1,500 (300% return)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock drops to $90 (−10%)</strong></td>
+                            <td>Loss: $1,000 (10% loss)</td>
+                            <td>Loss: $500 (100% loss — total wipeout)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock stays at $100 (flat)</strong></td>
+                            <td>No gain, no loss</td>
+                            <td>Loss: $500 (100% loss — time decay)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Leverage Is a Double-Edged Sword</h4>
+                    <p>The call option returned 100% when the stock only moved 10% — incredible leverage! But when the stock dropped 10%, the stock investor lost $1,000 and still owns the shares (which could recover). The options investor lost $500 and has <em>nothing</em>. And when the stock went nowhere, the stock investor broke even while the options investor lost everything. <strong>Leverage amplifies gains when you're right, but it also means total loss is common when you're wrong or early.</strong> This is why position sizing (Lesson 21) is critical for options traders.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Winning Example -->
+            <section id="example-winning" class="card">
+                <h2>✅ Real-World Example: A Winning Trade</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Tech Stock Breakout</h4>
+                    <p><strong>Stock:</strong> ACME Corp at $75. It's been consolidating near resistance at $78 for three weeks. Earnings aren't for 2 months. IV Rank is 28% (low).</p>
+                    <p><strong>Thesis:</strong> Technical breakout above $78 is likely. Target: $85–$90 within 6 weeks.</p>
+                </div>
+
+                <h3>Trade Execution</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Buy 1 ACME $75 call, 50 days to expiration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium paid</strong></td>
+                            <td>$3.50 per share ($350 total)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Delta</strong></td>
+                            <td>0.52 (slightly ITM due to rounding)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$75 + $3.50 = $78.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Happened</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Stock Price</th>
+                            <th>Option Value</th>
+                            <th>P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Day 0 (entry)</strong></td>
+                            <td>$75.00</td>
+                            <td>$3.50</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 8 (breakout begins)</strong></td>
+                            <td>$79.00</td>
+                            <td>$5.80</td>
+                            <td>+$230 (+66%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 18 (momentum continues)</strong></td>
+                            <td>$84.00</td>
+                            <td>$10.20</td>
+                            <td>+$670 (+191%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 25 (hits target — exit)</strong></td>
+                            <td>$87.00</td>
+                            <td>$12.80</td>
+                            <td><strong>+$930 (+266%)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Why This Trade Worked</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>How It Helped</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Clear thesis</strong></td>
+                            <td>Technical breakout with a specific price target. Not a vague "it'll go up."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low IV</strong></td>
+                            <td>Bought when premiums were cheap. IV actually increased during the breakout, adding vega gains on top of delta gains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Right timeframe</strong></td>
+                            <td>50-day expiration gave plenty of time. The move happened in 25 days — well within the window.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exited at target</strong></td>
+                            <td>Didn't get greedy. Sold when the stock hit the target zone. Captured 266% return in 25 days.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 8: Losing Example -->
+            <section id="example-losing" class="card">
+                <h2>❌ Real-World Example: A Losing Trade</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Earnings Gamble</h4>
+                    <p><strong>Stock:</strong> MEGA Inc at $150. Earnings are in 3 days. You've heard buzz about a strong quarter. IV Rank is 82% (very high).</p>
+                    <p><strong>Thesis:</strong> "Earnings will be great and the stock will pop!"</p>
+                </div>
+
+                <h3>Trade Execution</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Buy 1 MEGA $150 call, 10 days to expiration (weekly)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium paid</strong></td>
+                            <td>$8.00 per share ($800 total) — expensive due to high IV</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$150 + $8.00 = $158.00 (5.3% move needed)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Happened</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Stock Price</th>
+                            <th>IV</th>
+                            <th>Option Value</th>
+                            <th>P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Day 0 (entry)</strong></td>
+                            <td>$150.00</td>
+                            <td>55%</td>
+                            <td>$8.00</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 3 (after earnings)</strong></td>
+                            <td>$156.00 (+4%)</td>
+                            <td>28% (crushed)</td>
+                            <td>$6.80</td>
+                            <td>−$120 (−15%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 7</strong></td>
+                            <td>$154.00</td>
+                            <td>26%</td>
+                            <td>$4.30</td>
+                            <td>−$370 (−46%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 10 (expiration)</strong></td>
+                            <td>$153.00</td>
+                            <td>—</td>
+                            <td>$3.00</td>
+                            <td><strong>−$500 (−63%)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Went Wrong</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bought when IV was sky-high (IVR 82%)</strong></td>
+                            <td>Paid $8.00 for a call that would have cost ~$4.50 at normal IV. Overpaid by ~$3.50.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV crush after earnings</strong></td>
+                            <td>IV collapsed from 55% to 28%, destroying ~$3.00 of premium. The stock went up 4% but vega losses overwhelmed delta gains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weekly expiration (only 10 DTE)</strong></td>
+                            <td>Extreme theta decay. Even after the post-earnings pop, time decay ate the remaining value in just a week.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No specific thesis beyond "earnings will be good"</strong></td>
+                            <td>The stock <em>did</em> go up 4% — a decent earnings beat! But the trade still lost 63% because the structure was wrong.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Painful Lesson</h4>
+                    <p>This trader was <em>right</em> about the direction. The stock went up. But they still lost money because they ignored IV, used too short an expiration, and didn't calculate whether the expected move justified the premium. <strong>Being right about direction is not enough.</strong> You also need to be right about timing, volatility, and the price you pay. This is the hardest lesson for new options traders to internalize.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Managing the Trade -->
+            <section id="managing-the-trade" class="card">
+                <h2>🛠️ Managing the Trade</h2>
+
+                <p>Buying a call is just the first step. How you <strong>manage</strong> the position after entry is what separates profitable traders from the rest. Here are the decisions you'll face.</p>
+
+                <h3>Exit Strategies</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>When to Use</th>
+                            <th>How It Works</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Take profit at target</strong></td>
+                            <td>Stock reaches your price target</td>
+                            <td>Sell the call to close the position. Capture the gain. Don't wait for "more." Set your target before entering and stick to it.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time-based exit</strong></td>
+                            <td>30 DTE remaining (or your predetermined cutoff)</td>
+                            <td>If your thesis hasn't played out with 30 days left, consider closing. Time decay accelerates sharply from here. Take whatever value remains rather than watching it melt.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stop-loss at percentage</strong></td>
+                            <td>Option loses 50% of its value (common rule)</td>
+                            <td>If your $5.00 call drops to $2.50, exit. You've lost half your investment, but you've preserved half. Many traders use 50% as their hard stop.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thesis invalidated</strong></td>
+                            <td>The reason you entered no longer holds</td>
+                            <td>If the bullish catalyst changes (e.g., bad news, broken technical pattern), exit regardless of profit or loss. The trade was based on a thesis — when the thesis dies, the trade should too.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roll the position</strong></td>
+                            <td>Still bullish but running low on time</td>
+                            <td>Sell your current call and buy a new one with a later expiration. This "rolls" the position forward, resetting the clock — but it costs additional premium.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Trade Management Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["📞 You own a long call"] --> B{"Check daily:<br/>Has anything changed?"}
+                        B -->|"Hit profit target"| C["✅ Sell to close<br/>Take the win"]
+                        B -->|"Thesis still intact"| D{"How much time left?"}
+                        D -->|"> 30 DTE"| E["Hold and monitor"]
+                        D -->|"< 30 DTE"| F["⚠️ Consider closing<br/>Theta is accelerating"]
+                        B -->|"Down 50%"| G["🛑 Stop-loss exit<br/>Preserve remaining capital"]
+                        B -->|"Thesis broken"| H["❌ Exit immediately<br/>Regardless of P/L"]
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#ef4444,stroke:#dc2626,color:#fff
+                        style H fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 Pre-Plan Your Exits</h4>
+                    <p>Before you enter any trade, write down three things: <strong>(1) your profit target</strong> — at what price/percentage will you sell for a gain? <strong>(2) your stop-loss</strong> — at what point will you cut your losses? <strong>(3) your time exit</strong> — if the trade hasn't worked by X date, you're out. Having these written down <em>before</em> you're in the heat of the moment prevents emotional decision-making. The best traders plan their exits before they enter.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes with Long Calls</h2>
+
+                <p>Every experienced options trader has made these mistakes — often more than once. Learning them from a lesson is cheaper than learning them from your account balance.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buying far OTM calls</strong></td>
+                            <td>"They're so cheap! I can buy 20 contracts!" The low price is tempting, but these options have a very low probability of profit.</td>
+                            <td>Stick to ATM or slightly OTM (delta 0.30–0.50). Pay more per contract, buy fewer contracts, but have a realistic chance of profiting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Too short an expiration</strong></td>
+                            <td>Weeklys are cheap and exciting — it feels like gambling. But time decay is savage in the last week.</td>
+                            <td>Buy 45–60 DTE minimum. Give your trade time to work. The extra cost is an investment in probability.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring IV</strong></td>
+                            <td>"I don't understand volatility yet, so I'll just focus on direction." This is like driving while ignoring the fuel gauge.</td>
+                            <td>Always check IV Rank before buying. If IVR is above 50%, consider a spread instead. If above 70%, seriously consider not buying at all.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No exit plan</strong></td>
+                            <td>"I'll figure it out as I go." This leads to holding losers too long and selling winners too early.</td>
+                            <td>Write your target, stop-loss, and time exit before entering. Treat it like a contract with yourself.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sizing too large</strong></td>
+                            <td>"I'm so confident in this trade, I'll put 30% of my account in it." One bad trade can devastate your portfolio.</td>
+                            <td>Risk no more than 2–5% of your account on any single trade. If you have $10,000, that means $200–$500 per trade maximum.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holding through expiration</strong></td>
+                            <td>"Maybe it'll turn around in the last few days." It almost never does — theta is destroying your position.</td>
+                            <td>Close or roll positions with 2+ weeks remaining. Don't hold into expiration week unless you're already profitable and managing the endgame.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Using market orders</strong></td>
+                            <td>"I need to get in now!" Urgency leads to overpaying on the spread.</td>
+                            <td>Always use limit orders at the mid price. An extra 30 seconds of patience can save $20–$100 per trade.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: Calls vs Stock -->
+            <section id="calls-vs-stock" class="card">
+                <h2>📊 Buying Calls vs. Buying Stock</h2>
+
+                <p>When should you buy calls instead of just buying the stock? Neither is always better — they serve different purposes.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Buy Stock</th>
+                            <th>Buy Calls</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Capital required</strong></td>
+                            <td>Full stock price × shares</td>
+                            <td>Just the premium (typically 2–8% of stock value)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time limit</strong></td>
+                            <td>None — hold forever</td>
+                            <td>Expires on a set date. Clock is always ticking.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock goes sideways</strong></td>
+                            <td>No gain, no loss (you still own shares)</td>
+                            <td>You lose — time decay erodes your premium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock drops 20%</strong></td>
+                            <td>You lose 20% but still own shares (can recover)</td>
+                            <td>You lose 100% of your premium (it's gone)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>You collect dividends</td>
+                            <td>No dividends (unless you exercise)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best for</strong></td>
+                            <td>Long-term investing, gradual appreciation, dividend income, "I believe in this company for years"</td>
+                            <td>Short-to-medium term moves, leveraged exposure, defined risk, event-driven trades, limited capital</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The "Stock Replacement" Use Case</h4>
+                    <p>Some traders use deep ITM calls (delta 0.80–0.90) as a <strong>stock replacement</strong>. Instead of buying 100 shares for $10,000, they buy one deep ITM call for $2,500 that behaves almost identically to the stock. This frees up $7,500 for other investments. The tradeoff: you lose the time value portion at expiration, and you must actively manage expirations (rolling to new dates). LEAPS (Lesson 20) are the most common vehicle for this strategy.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Long call basics</strong></td>
+                            <td>Buy a call when bullish. Max loss = premium paid. Max profit = unlimited. Breakeven = strike + premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>When to buy</strong></td>
+                            <td>Clear thesis + defined timeframe + low-to-moderate IV + liquid underlying. Avoid high IV, earnings plays, and vague timelines.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike selection</strong></td>
+                            <td>Start with ATM (delta ~0.50). Avoid far OTM "lottery tickets." Use breakeven as a reality check.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration selection</strong></td>
+                            <td>Buy 45–60 DTE. Don't buy weeklys just because they're cheap. Give your trade time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trade management</strong></td>
+                            <td>Pre-plan profit target, stop-loss (50%), and time exit (30 DTE). Exit when thesis is invalidated.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biggest mistakes</strong></td>
+                            <td>Far OTM strikes, too-short expirations, ignoring IV, no exit plan, oversized positions, holding to expiration.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calls vs. stock</strong></td>
+                            <td>Calls: leverage and defined risk for short-term moves. Stock: unlimited time, dividends, no time decay. Use the right tool for the job.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of the long call strategy.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: You buy a $50 strike call for $3.00. What is your breakeven at expiration?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $50.00</label>
+                        <label><input type="radio" name="q1" value="1"> $47.00</label>
+                        <label><input type="radio" name="q1" value="2"> $53.00</label>
+                        <label><input type="radio" name="q1" value="3"> $56.00</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: What is the maximum loss on a long call?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Unlimited — it depends on how far the stock drops</label>
+                        <label><input type="radio" name="q2" value="1"> The premium you paid for the option</label>
+                        <label><input type="radio" name="q2" value="2"> The strike price minus the stock price</label>
+                        <label><input type="radio" name="q2" value="3"> 50% of the premium</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: Which situation is WORST for buying a long call?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Low IV, clear bullish thesis, 50 DTE</label>
+                        <label><input type="radio" name="q3" value="1"> Moderate IV, technical breakout pattern, 45 DTE</label>
+                        <label><input type="radio" name="q3" value="2"> Low IV, strong earnings expected in 6 weeks, 60 DTE</label>
+                        <label><input type="radio" name="q3" value="3"> Very high IV (IVR 85%), earnings tomorrow, weekly expiration</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: You bought a call for $6.00. It's now worth $3.00 and there are 35 days to expiration. Your thesis is still intact. What should you do?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Consider closing per the 50% stop-loss rule, but the intact thesis and remaining time suggest monitoring closely</label>
+                        <label><input type="radio" name="q4" value="1"> Buy more to "average down" and reduce your cost basis</label>
+                        <label><input type="radio" name="q4" value="2"> Hold until expiration — it might come back</label>
+                        <label><input type="radio" name="q4" value="3"> Exercise the option immediately to limit losses</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: Compared to buying 100 shares of stock, buying 1 ATM call option provides:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Lower risk in all scenarios</label>
+                        <label><input type="radio" name="q5" value="1"> Guaranteed profit if the stock goes up</label>
+                        <label><input type="radio" name="q5" value="2"> Higher percentage returns if the stock moves up significantly, but risk of total loss if it doesn't</label>
+                        <label><input type="radio" name="q5" value="3"> The same risk profile but with less capital</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_12.html" class="btn btn-secondary">← Lesson 12: How Options Are Priced</a>
+                <a href="lesson_14.html" class="btn btn-primary">Lesson 14: Buying Puts (Long Put) →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

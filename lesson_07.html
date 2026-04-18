@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 7: Learn technical analysis basics — candlestick charts, support and resistance, moving averages (SMA, EMA), RSI, MACD, and volume analysis for smarter trade timing.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 7: Technical Analysis Basics | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 2: Stock Fundamentals</a></li>
+            <li aria-current="page">Lesson 7: Technical Analysis Basics</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 2 · Lesson 7 of 23</p>
+                <h1>📈 Technical Analysis Basics (Charts, Trends, Volume)</h1>
+                <p class="lead">While fundamental analysis asks "what should this stock be worth?", technical analysis asks "where is the price heading next?" This lesson teaches you to read candlestick charts, identify trends, use moving averages and indicators, and understand what volume is telling you.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 45 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 2: Stock Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-ta">What Is Technical Analysis?</a></li>
+                    <li><a href="#chart-types">Chart Types: Line, Bar, and Candlestick</a></li>
+                    <li><a href="#candlesticks">Reading Candlestick Charts</a></li>
+                    <li><a href="#trends">Trends: Uptrend, Downtrend, and Sideways</a></li>
+                    <li><a href="#support-resistance">Support &amp; Resistance</a></li>
+                    <li><a href="#moving-averages">Moving Averages (SMA &amp; EMA)</a></li>
+                    <li><a href="#rsi">RSI: Relative Strength Index</a></li>
+                    <li><a href="#macd">MACD: Moving Average Convergence Divergence</a></li>
+                    <li><a href="#volume">Volume Analysis</a></li>
+                    <li><a href="#putting-together">Putting It All Together</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is TA -->
+            <section id="what-is-ta" class="card">
+                <h2>🔍 What Is Technical Analysis?</h2>
+
+                <p><strong>Technical analysis (TA)</strong> is the study of past price and volume data to forecast future price movements. Instead of examining a company's financials (that's fundamental analysis from Lesson 6), technical analysis focuses entirely on the <em>stock chart</em> — the visual record of what buyers and sellers have done.</p>
+
+                <h3>Core Assumptions of Technical Analysis</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assumption</th>
+                            <th>What It Means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Price discounts everything</strong></td>
+                            <td>All known information — earnings, news, expectations — is already reflected in the stock price. You don't need to know <em>why</em> a stock is moving; the chart shows you <em>that</em> it's moving.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prices move in trends</strong></td>
+                            <td>Once a trend begins, it's more likely to continue than reverse. Identifying the trend early is the key to profitable trading.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>History tends to repeat</strong></td>
+                            <td>Human psychology doesn't change. The same patterns of fear and greed create similar chart patterns over and over again.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 TA Is a Probability Tool, Not a Crystal Ball</h4>
+                    <p>Technical analysis doesn't predict the future with certainty — nothing does. What it does is help you identify <strong>higher-probability setups</strong> and manage risk. Think of it like a weather forecast: it's not always right, but it's a lot better than guessing. The best investors combine TA with fundamental analysis — using FA to decide <em>what</em> to buy and TA to decide <em>when</em> to buy it.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Chart Types -->
+            <section id="chart-types" class="card">
+                <h2>📊 Chart Types: Line, Bar, and Candlestick</h2>
+
+                <p>Stock charts come in several formats. Each shows price data differently, offering varying levels of detail.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chart Type</th>
+                            <th>What It Shows</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Line Chart</strong></td>
+                            <td>A simple line connecting closing prices over time</td>
+                            <td>Seeing the big picture — overall trend direction at a glance. Great for beginners and long-term investors.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bar Chart (OHLC)</strong></td>
+                            <td>Vertical bars showing open, high, low, and close for each period. Small horizontal ticks mark the open (left) and close (right).</td>
+                            <td>Traders who want full OHLC data in a compact format. Common in older charting software.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Candlestick Chart</strong></td>
+                            <td>Like bar charts, but the body between open and close is filled/colored — green for up, red for down.</td>
+                            <td>The most popular chart type today. Easy to read at a glance, rich in information. <strong>This is the one you should learn.</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Timeframes</h3>
+
+                <p>Every chart has a <strong>timeframe</strong> — the period each bar or candle represents:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timeframe</th>
+                            <th>Each Candle =</th>
+                            <th>Used By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1-minute / 5-minute</strong></td>
+                            <td>1 or 5 minutes of trading</td>
+                            <td>Day traders (buying and selling within the same day)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1-hour</strong></td>
+                            <td>1 hour of trading</td>
+                            <td>Swing traders (holding for days to weeks)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Daily</strong></td>
+                            <td>1 full trading day</td>
+                            <td>The standard for most investors and swing traders. <strong>Start here.</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weekly / Monthly</strong></td>
+                            <td>1 week or 1 month of trading</td>
+                            <td>Long-term investors looking at the big picture</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3: Candlesticks -->
+            <section id="candlesticks" class="card">
+                <h2>🕯️ Reading Candlestick Charts</h2>
+
+                <p>Candlestick charts are the foundation of technical analysis. Each candle tells you four things about a single time period: where the price opened, the highest it reached, the lowest it dropped, and where it closed.</p>
+
+                <h3>Anatomy of a Candlestick</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Part</th>
+                            <th>What It Shows</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Body</strong></td>
+                            <td>The thick part — spans from open to close. <strong style="color: #10b981;">Green (bullish)</strong>: close &gt; open (price went up). <strong style="color: #ef4444;">Red (bearish)</strong>: close &lt; open (price went down).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upper Wick (Shadow)</strong></td>
+                            <td>The thin line above the body — extends to the session's high. Shows how far buyers pushed the price up before sellers pushed back.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lower Wick (Shadow)</strong></td>
+                            <td>The thin line below the body — extends to the session's low. Shows how far sellers pushed the price down before buyers stepped in.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Common Candlestick Patterns</h3>
+
+                <p>Certain candle shapes appear so frequently that traders have named them. Here are the most important ones for beginners:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>What It Looks Like</th>
+                            <th>What It Suggests</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Doji</strong></td>
+                            <td>Tiny or no body — open and close are nearly the same. Wicks can vary.</td>
+                            <td>Indecision. Neither buyers nor sellers won. Often signals a potential reversal when it appears after a strong trend.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hammer</strong></td>
+                            <td>Small body at the top, long lower wick (2× the body length), little or no upper wick.</td>
+                            <td>Bullish reversal signal when found at the bottom of a downtrend. Sellers pushed the price down, but buyers fought back hard and closed near the high.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shooting Star</strong></td>
+                            <td>Small body at the bottom, long upper wick, little or no lower wick. (Inverse of hammer.)</td>
+                            <td>Bearish reversal signal when found at the top of an uptrend. Buyers pushed up but sellers took control by close.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engulfing (Bullish)</strong></td>
+                            <td>A large green candle whose body completely "engulfs" the previous red candle's body.</td>
+                            <td>Strong bullish reversal. Buyers overwhelmed sellers. More powerful at the end of a downtrend.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engulfing (Bearish)</strong></td>
+                            <td>A large red candle whose body completely engulfs the previous green candle's body.</td>
+                            <td>Strong bearish reversal. Sellers overwhelmed buyers. More powerful at the end of an uptrend.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marubozu</strong></td>
+                            <td>A long body with no wicks at all — open equals the low (bullish) or high (bearish).</td>
+                            <td>Extreme conviction. Buyers (green) or sellers (red) were in total control with no pushback.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Context Matters More Than the Pattern</h4>
+                    <p>A hammer at the bottom of a long downtrend is meaningful. The same candle shape in the middle of a sideways range is much less significant. <strong>Always consider where a pattern appears</strong> — at support/resistance levels, after extended trends, or near key moving averages — before acting on it. A single candle pattern alone is never enough to make a trade.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Trends -->
+            <section id="trends" class="card">
+                <h2>📈 Trends: Uptrend, Downtrend, and Sideways</h2>
+
+                <p>The most important concept in technical analysis is the <strong>trend</strong>. If you can correctly identify the trend, you've won half the battle — because the trend tells you which direction has the momentum behind it.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Trend</th>
+                            <th>What It Looks Like</th>
+                            <th>How to Identify</th>
+                            <th>Trading Implication</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Uptrend 📈</strong></td>
+                            <td>Price making higher highs and higher lows</td>
+                            <td>Each peak is higher than the last, and each pullback stays above the previous low</td>
+                            <td>Look for buying opportunities on pullbacks. "The trend is your friend."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Downtrend 📉</strong></td>
+                            <td>Price making lower highs and lower lows</td>
+                            <td>Each rally fails at a lower point, and each decline pushes below the previous low</td>
+                            <td>Avoid buying or look for short/put opportunities. Don't try to "catch a falling knife."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sideways (Range) ↔️</strong></td>
+                            <td>Price bounces between a ceiling and a floor without a clear direction</td>
+                            <td>Highs and lows are roughly equal — no clear pattern of higher highs or lower lows</td>
+                            <td>Difficult to trade. Wait for a breakout in either direction before committing.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Trend Identification -->
+                <div class="mermaid">
+                    graph LR
+                        A["📈 Uptrend<br/>Higher Highs<br/>Higher Lows"] -->|"Trend continues<br/>until it breaks"| B["↔️ Sideways<br/>Consolidation<br/>Indecision"]
+                        B -->|"Breakout UP<br/>or DOWN"| C["📉 Downtrend<br/>Lower Highs<br/>Lower Lows"]
+                        C -->|"Eventually<br/>bottoms out"| B
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#f59e0b,stroke:#d97706,color:#fff
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <h3>Trendlines</h3>
+
+                <p>A <strong>trendline</strong> is a straight line drawn on a chart that connects two or more price points:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Trendline Type</th>
+                            <th>How to Draw It</th>
+                            <th>What It Tells You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Uptrend Line</strong></td>
+                            <td>Connect two or more <em>higher lows</em> — the line slopes upward</td>
+                            <td>Acts as a dynamic support level. As long as the price stays above this line, the uptrend is intact. A break below it signals the trend may be ending.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Downtrend Line</strong></td>
+                            <td>Connect two or more <em>lower highs</em> — the line slopes downward</td>
+                            <td>Acts as dynamic resistance. The downtrend is intact as long as rallies fail at this line. A break above it signals potential reversal.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The #1 Rule of Trading</h4>
+                    <p><strong>"The trend is your friend — until it ends."</strong> Most successful traders don't try to predict reversals. They identify the current trend and trade <em>with</em> it. Buy stocks in uptrends; avoid stocks in downtrends. This one principle, applied consistently, can save you from the majority of bad trades.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Support & Resistance -->
+            <section id="support-resistance" class="card">
+                <h2>🧱 Support &amp; Resistance</h2>
+
+                <p><strong>Support</strong> and <strong>resistance</strong> are price levels where buying or selling pressure has historically been strong enough to stop or reverse the price. They're arguably the most useful concepts in technical analysis.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>What It Is</th>
+                            <th>Why It Works</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Support</strong></td>
+                            <td>A price level where the stock has repeatedly bounced upward — a "floor" that catches falling prices.</td>
+                            <td>At this price, enough buyers step in to absorb selling pressure. Traders remember where they got a good deal last time and buy again there.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resistance</strong></td>
+                            <td>A price level where the stock has repeatedly stalled or reversed downward — a "ceiling" that blocks rising prices.</td>
+                            <td>At this price, enough sellers take profits or new shorts enter to overwhelm buyers. Traders who bought lower sell to lock in gains.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Key Principles</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Principle</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>More touches = stronger level</strong></td>
+                            <td>A support level that has been tested and held 5 times is much stronger than one tested once. Each successful test reinforces the level in traders' minds.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roles reverse when broken</strong></td>
+                            <td>When support breaks, it often becomes new resistance (and vice versa). This is one of the most reliable patterns in TA. Example: a stock breaks below $50 support. When it later bounces back to $50, that old support now acts as resistance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Round numbers are magnetic</strong></td>
+                            <td>Prices like $50, $100, $200 often act as support/resistance because humans place orders at round numbers. "I'll sell if it hits $100" is a common thought process.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakouts need volume confirmation</strong></td>
+                            <td>A breakout through resistance on high volume is more likely to hold than one on low volume. Volume validates the move.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Support &amp; Resistance Zones</h4>
+                    <p>Support and resistance are better thought of as <strong>zones</strong> rather than exact prices. A "support at $50" might actually be a zone from $49 to $51 where buying picks up. Don't expect the price to stop at exactly $50.00 every time — the concept is about areas of concentration, not precise levels.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Moving Averages -->
+            <section id="moving-averages" class="card">
+                <h2>📏 Moving Averages (SMA &amp; EMA)</h2>
+
+                <p>A <strong>moving average</strong> smooths out price data by creating a constantly updated average price over a specific period. It filters out day-to-day noise and reveals the underlying trend direction.</p>
+
+                <h3>Simple Moving Average (SMA)</h3>
+
+                <div class="card card-success">
+                    <h4>💡 SMA Formula</h4>
+                    <p style="text-align: center;"><strong>SMA = Sum of closing prices over N periods ÷ N</strong></p>
+                    <p style="text-align: center;">A <strong>50-day SMA</strong> adds up the last 50 closing prices and divides by 50. Each day, the oldest price drops off and the newest is added.</p>
+                </div>
+
+                <h3>Exponential Moving Average (EMA)</h3>
+
+                <p>The EMA gives <strong>more weight to recent prices</strong>, making it more responsive to new information. It reacts faster to price changes than the SMA, which treats every day equally.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>SMA</th>
+                            <th>EMA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weighting</strong></td>
+                            <td>Equal weight to all periods</td>
+                            <td>More weight on recent prices</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Responsiveness</strong></td>
+                            <td>Slower to react — smoother line</td>
+                            <td>Faster to react — hugs price more closely</td>
+                        </tr>
+                        <tr>
+                            <td><strong>False signals</strong></td>
+                            <td>Fewer (because it's smoother)</td>
+                            <td>More (because it's more reactive)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best for</strong></td>
+                            <td>Identifying longer-term trends</td>
+                            <td>Catching trend changes earlier</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Key Moving Average Periods</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>What It Represents</th>
+                            <th>How Traders Use It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>20-day</strong></td>
+                            <td>~1 month of trading</td>
+                            <td>Short-term trend. Often used by swing traders. Price above 20-day = short-term bullish.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50-day</strong></td>
+                            <td>~2.5 months of trading</td>
+                            <td>Medium-term trend. Widely watched by both traders and investors. A key level for institutional buying/selling.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>200-day</strong></td>
+                            <td>~10 months of trading</td>
+                            <td>Long-term trend. The most important moving average. Price above 200-day = long-term bullish. Below = bearish.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Moving Average Crossovers</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Signal</th>
+                            <th>What Happens</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Golden Cross ✨</strong></td>
+                            <td>50-day SMA crosses <em>above</em> the 200-day SMA</td>
+                            <td>Bullish signal — suggests the start of a major uptrend. Widely watched by institutional investors.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Death Cross 💀</strong></td>
+                            <td>50-day SMA crosses <em>below</em> the 200-day SMA</td>
+                            <td>Bearish signal — suggests the start of a major downtrend. Often triggers institutional selling.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Moving Averages Are Lagging Indicators</h4>
+                    <p>Moving averages are based on past data, so they always lag behind the current price. A golden cross, for example, often occurs <em>after</em> a significant portion of the uptrend has already happened. They're great for confirming trends but not for catching the exact bottom or top. Use them alongside other tools, not as standalone buy/sell signals.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: RSI -->
+            <section id="rsi" class="card">
+                <h2>⚡ RSI: Relative Strength Index</h2>
+
+                <p>The <strong>Relative Strength Index (RSI)</strong> is a momentum oscillator that measures the speed and magnitude of recent price changes. It helps you gauge whether a stock is <strong>overbought</strong> (price has risen too fast) or <strong>oversold</strong> (price has fallen too fast).</p>
+
+                <div class="card card-success">
+                    <h4>💡 RSI Basics</h4>
+                    <p>RSI is displayed as a number between <strong>0 and 100</strong>, plotted on a separate panel below the price chart. The standard setting uses the last <strong>14 periods</strong> (14 days on a daily chart).</p>
+                </div>
+
+                <h3>How to Read RSI</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>RSI Level</th>
+                            <th>Condition</th>
+                            <th>What It Suggests</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Above 70</strong></td>
+                            <td>Overbought</td>
+                            <td>The stock may have risen too quickly and could be due for a pullback or pause. Doesn't mean "sell immediately" — strong stocks can stay overbought for a while.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50</strong></td>
+                            <td>Neutral / Midline</td>
+                            <td>Balanced momentum. RSI above 50 generally confirms an uptrend; below 50 confirms a downtrend.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Below 30</strong></td>
+                            <td>Oversold</td>
+                            <td>The stock may have fallen too quickly and could be due for a bounce. Doesn't mean "buy immediately" — weak stocks can stay oversold for a long time.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>RSI Divergence</h3>
+
+                <p>One of RSI's most powerful signals is <strong>divergence</strong> — when the RSI moves in the opposite direction of the price:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Divergence Type</th>
+                            <th>What Happens</th>
+                            <th>Signal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bullish Divergence</strong></td>
+                            <td>Price makes a <em>lower low</em>, but RSI makes a <em>higher low</em></td>
+                            <td>Selling momentum is weakening — a reversal to the upside may be coming</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bearish Divergence</strong></td>
+                            <td>Price makes a <em>higher high</em>, but RSI makes a <em>lower high</em></td>
+                            <td>Buying momentum is weakening — a reversal to the downside may be coming</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 RSI Best Practices</h4>
+                    <p>Don't use RSI alone to make buy/sell decisions. Instead, use it as <strong>confirmation</strong>: if a stock pulls back to support AND RSI is near 30 (oversold), that's a stronger buy signal than either one alone. Similarly, if a stock hits resistance AND RSI is above 70, the risk of a pullback is higher.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: MACD -->
+            <section id="macd" class="card">
+                <h2>📊 MACD: Moving Average Convergence Divergence</h2>
+
+                <p>The <strong>MACD</strong> (pronounced "mac-dee") is a trend-following momentum indicator that shows the relationship between two moving averages. It's one of the most popular and versatile indicators in technical analysis.</p>
+
+                <h3>MACD Components</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>What It Is</th>
+                            <th>Default Setting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>MACD Line</strong></td>
+                            <td>The difference between the 12-period EMA and the 26-period EMA</td>
+                            <td>12-period EMA − 26-period EMA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Signal Line</strong></td>
+                            <td>A 9-period EMA of the MACD line itself — a smoother, slower version</td>
+                            <td>9-period EMA of MACD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Histogram</strong></td>
+                            <td>Bar chart showing the difference between the MACD line and the signal line</td>
+                            <td>MACD Line − Signal Line</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zero Line</strong></td>
+                            <td>The center line — when MACD is at zero, the 12 EMA and 26 EMA are equal</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>How to Read MACD Signals</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Signal</th>
+                            <th>What Happens</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bullish Crossover</strong></td>
+                            <td>MACD line crosses <em>above</em> the signal line</td>
+                            <td>Upward momentum is building — potential buy signal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bearish Crossover</strong></td>
+                            <td>MACD line crosses <em>below</em> the signal line</td>
+                            <td>Downward momentum is building — potential sell signal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MACD above Zero Line</strong></td>
+                            <td>The 12 EMA is above the 26 EMA</td>
+                            <td>Overall trend is bullish — short-term momentum exceeds long-term</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MACD below Zero Line</strong></td>
+                            <td>The 12 EMA is below the 26 EMA</td>
+                            <td>Overall trend is bearish — short-term momentum trails long-term</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Growing Histogram</strong></td>
+                            <td>Bars getting taller (in either direction)</td>
+                            <td>Momentum is accelerating — the trend is strengthening</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shrinking Histogram</strong></td>
+                            <td>Bars getting shorter</td>
+                            <td>Momentum is fading — a crossover or trend change may be approaching</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: MACD Signal Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["📈 MACD Line crosses<br/>ABOVE Signal Line"] --> B["✅ Bullish Crossover<br/>Consider buying"]
+                        C["📉 MACD Line crosses<br/>BELOW Signal Line"] --> D["⚠️ Bearish Crossover<br/>Consider selling"]
+                        E["📊 Histogram bars<br/>shrinking"] --> F["🔄 Momentum fading<br/>Watch for crossover"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                        style D fill:#ef4444,stroke:#dc2626,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                        style F fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 MACD + RSI = Powerful Combination</h4>
+                    <p>Many traders use MACD and RSI together. MACD tells you the <em>direction and strength</em> of the trend. RSI tells you if the stock is <em>stretched too far</em> in that direction. When both agree — for example, MACD bullish crossover + RSI bouncing off 30 — the signal is much more reliable than either one alone.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Volume -->
+            <section id="volume" class="card">
+                <h2>📊 Volume Analysis</h2>
+
+                <p><strong>Volume</strong> is the number of shares traded during a given period. It's the most underrated tool in technical analysis — price tells you <em>what</em> happened, but volume tells you <em>how much conviction</em> was behind it.</p>
+
+                <h3>Volume Rules of Thumb</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Volume Pattern</th>
+                            <th>Price Action</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>High volume</strong></td>
+                            <td>Price moves up</td>
+                            <td>Strong bullish conviction — lots of buyers stepping in. The rally is more likely to continue.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High volume</strong></td>
+                            <td>Price moves down</td>
+                            <td>Strong bearish conviction — heavy selling pressure. The decline is more likely to continue.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low volume</strong></td>
+                            <td>Price moves up</td>
+                            <td>Weak rally — not many participants are buying. The move may fizzle out.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low volume</strong></td>
+                            <td>Price moves down</td>
+                            <td>Weak selling — could just be lack of buyers rather than active selling. Less concerning than high-volume drops.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume spike</strong></td>
+                            <td>Breakout above resistance</td>
+                            <td>Confirms the breakout is real — institutions are participating. A breakout on low volume is more likely to be a "false breakout."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Declining volume</strong></td>
+                            <td>During a trend</td>
+                            <td>The trend is losing steam. Fewer people are participating, suggesting a reversal or consolidation is near.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Volume Confirms Everything</h4>
+                    <p>Think of volume as a lie detector for price action. A breakout, a reversal, a trend — they're all more trustworthy when backed by high volume. When you see a big price move, the first thing to check is: <strong>"Was volume above average?"</strong> If yes, take it seriously. If no, be skeptical.</p>
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Average Volume Comparison</h4>
+                    <p>Most charting platforms show a <strong>volume moving average</strong> (often 50-day) overlaid on the volume bars. This makes it easy to see whether today's volume is above or below average. You're looking for volume <strong>1.5× to 2× average or higher</strong> to consider it significant. The raw number doesn't matter — 5 million shares might be high for a small-cap and low for Apple.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Putting It All Together -->
+            <section id="putting-together" class="card">
+                <h2>🧩 Putting It All Together</h2>
+
+                <p>No single indicator is reliable on its own. The power of technical analysis comes from <strong>confluence</strong> — when multiple tools point in the same direction.</p>
+
+                <h3>A Beginner's TA Checklist</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>What to Check</th>
+                            <th>Tool</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Identify the trend</strong></td>
+                            <td>Is the stock in an uptrend, downtrend, or sideways?</td>
+                            <td>Price action, trendlines, 200-day MA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Find key levels</strong></td>
+                            <td>Where are the nearest support and resistance zones?</td>
+                            <td>Horizontal lines, previous highs/lows, round numbers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Check moving averages</strong></td>
+                            <td>Is price above or below the 50-day and 200-day? Any crossovers?</td>
+                            <td>50 SMA, 200 SMA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Read momentum</strong></td>
+                            <td>Is the stock overbought or oversold? Is momentum building or fading?</td>
+                            <td>RSI (14), MACD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Confirm with volume</strong></td>
+                            <td>Is volume supporting the move? Are breakouts backed by high volume?</td>
+                            <td>Volume bars, volume MA</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: TA Workflow -->
+                <div class="mermaid">
+                    graph TD
+                        A["🔍 Start with the Trend<br/>Up? Down? Sideways?"] --> B["🧱 Find Support &amp; Resistance<br/>Where are the key levels?"]
+                        B --> C["📏 Check Moving Averages<br/>Price above or below?<br/>Any crossovers?"]
+                        C --> D["⚡ Read RSI &amp; MACD<br/>Overbought? Oversold?<br/>Momentum direction?"]
+                        D --> E["📊 Confirm with Volume<br/>Is volume supporting<br/>the move?"]
+                        E --> F["✅ High Confluence?<br/>Multiple signals agree →<br/>stronger setup"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Common Beginner Mistakes</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mistake</th>
+                                <th>Better Approach</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Using too many indicators — chart looks like a rainbow</td>
+                                <td>Stick to 2–3 indicators max. More isn't better — it's confusing.</td>
+                            </tr>
+                            <tr>
+                                <td>Trading based on a single signal</td>
+                                <td>Wait for confluence — at least 2–3 signals pointing the same way.</td>
+                            </tr>
+                            <tr>
+                                <td>Ignoring the overall trend</td>
+                                <td>Never fight the trend. A "buy signal" in a strong downtrend is usually a trap.</td>
+                            </tr>
+                            <tr>
+                                <td>Looking for perfect signals</td>
+                                <td>They don't exist. TA gives probabilities, not certainties. Accept that some trades will lose.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Candlesticks</strong></td>
+                            <td>Body = open to close. Wicks = high and low. Green = up, Red = down. Key patterns: doji, hammer, engulfing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trends</strong></td>
+                            <td>Higher highs/higher lows = uptrend. Lower highs/lower lows = downtrend. Trade with the trend, not against it.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Support &amp; Resistance</strong></td>
+                            <td>Support = floor (buying zone). Resistance = ceiling (selling zone). Broken support becomes resistance, and vice versa.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moving Averages</strong></td>
+                            <td>50-day and 200-day are the most important. Golden cross = bullish. Death cross = bearish. They lag the price.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RSI</strong></td>
+                            <td>Above 70 = overbought. Below 30 = oversold. Use for confirmation, not standalone signals. Watch for divergences.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MACD</strong></td>
+                            <td>Bullish crossover = MACD crosses above signal line. Histogram shows momentum strength. Best combined with RSI.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>Volume confirms price action. High volume = conviction. Low volume = weak move. Always check volume on breakouts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of technical analysis concepts.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: What does a "golden cross" signal?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> RSI crossing above 70</label>
+                        <label><input type="radio" name="q1" value="1"> The stock price reaching an all-time high</label>
+                        <label><input type="radio" name="q1" value="2"> The 50-day SMA crossing above the 200-day SMA</label>
+                        <label><input type="radio" name="q1" value="3"> MACD crossing below the zero line</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: An RSI reading of 25 indicates the stock is:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Overbought — may be due for a decline</label>
+                        <label><input type="radio" name="q2" value="1"> Oversold — may be due for a bounce</label>
+                        <label><input type="radio" name="q2" value="2"> In a neutral position</label>
+                        <label><input type="radio" name="q2" value="3"> About to split</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: A stock breaks above resistance on very low volume. What should you be cautious about?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> The breakout will definitely continue higher</label>
+                        <label><input type="radio" name="q3" value="1"> The stock is oversold</label>
+                        <label><input type="radio" name="q3" value="2"> The MACD must be below zero</label>
+                        <label><input type="radio" name="q3" value="3"> It may be a false breakout that fails to hold</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: What happens when a support level is broken?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> It often becomes new resistance</label>
+                        <label><input type="radio" name="q4" value="1"> It disappears and has no further effect</label>
+                        <label><input type="radio" name="q4" value="2"> It becomes stronger support</label>
+                        <label><input type="radio" name="q4" value="3"> The stock immediately recovers</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: A "hammer" candlestick at the bottom of a downtrend suggests:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> The downtrend will definitely continue</label>
+                        <label><input type="radio" name="q5" value="1"> Volume is declining</label>
+                        <label><input type="radio" name="q5" value="2"> A potential bullish reversal — buyers fought back from the lows</label>
+                        <label><input type="radio" name="q5" value="3"> The stock is about to be delisted</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_06.html" class="btn btn-secondary">← Lesson 6: Fundamental Analysis</a>
+                <a href="lesson_08.html" class="btn btn-primary">Lesson 8: Building a Portfolio →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

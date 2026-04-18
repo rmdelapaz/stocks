@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 23: Understand options taxation — short-term vs long-term capital gains, the wash sale rule, options-specific tax treatment, SEC/FINRA basics, and resources for continued learning including paper trading.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 23: Taxes, Regulations &amp; Next Steps | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 6: Risk, Psychology &amp; Next Steps</a></li>
+            <li aria-current="page">Lesson 23: Taxes, Regulations &amp; Next Steps</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 6 · Lesson 23 of 23</p>
+                <h1>📋 Taxes, Regulations &amp; Next Steps</h1>
+                <p class="lead">Congratulations — this is the final lesson. You've learned investing fundamentals, stock analysis, options mechanics, and a full toolkit of strategies from basic to advanced. But there are two more critical topics before you start trading with real money: <strong>how taxes work on options</strong> (so you don't get a surprise bill in April) and <strong>what regulations govern your trading</strong> (so you don't accidentally violate rules you didn't know existed). We'll close with a roadmap for your continued learning and your first steps into live trading.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 6: Risk, Psychology &amp; Next Steps</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial or tax advice. Tax laws are complex and change frequently. Always consult a qualified tax professional for advice specific to your situation. The information here is a general educational overview of U.S. tax treatment — it may not apply to your jurisdiction or circumstances.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#capital-gains">Short-Term vs. Long-Term Capital Gains</a></li>
+                    <li><a href="#options-taxes">How Options Are Taxed</a></li>
+                    <li><a href="#wash-sale">The Wash Sale Rule</a></li>
+                    <li><a href="#assignment-taxes">Tax Treatment of Assignment</a></li>
+                    <li><a href="#tax-strategies">Tax-Smart Trading Strategies</a></li>
+                    <li><a href="#sec-finra">SEC &amp; FINRA Basics</a></li>
+                    <li><a href="#pdt-rule">The Pattern Day Trader Rule</a></li>
+                    <li><a href="#options-approval">Options Approval Levels</a></li>
+                    <li><a href="#paper-trading">Paper Trading: Your Practice Ground</a></li>
+                    <li><a href="#learning-roadmap">Your Continued Learning Roadmap</a></li>
+                    <li><a href="#first-trades">Your First Real Trades</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Capital Gains -->
+            <section id="capital-gains" class="card">
+                <h2>💰 Short-Term vs. Long-Term Capital Gains</h2>
+
+                <p>In the U.S., profits from investing are taxed as <strong>capital gains</strong>. The rate you pay depends on how long you held the asset.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Holding Period</th>
+                            <th>Tax Rate</th>
+                            <th>Applies To</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Short-term capital gains</strong></td>
+                            <td>Asset held 1 year or less</td>
+                            <td>Taxed as ordinary income (10–37% depending on your tax bracket)</td>
+                            <td>Most options trades, short-term stock trades, expired options premium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Long-term capital gains</strong></td>
+                            <td>Asset held more than 1 year</td>
+                            <td>Preferential rates: 0%, 15%, or 20% depending on income</td>
+                            <td>Stocks held over 1 year, some LEAPS positions</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Why This Matters for Options Traders</h4>
+                    <p>Most options trades are short-term by nature — 30–45 day expirations, monthly income strategies, quick directional trades. This means most options profits are taxed at your <strong>ordinary income rate</strong>, which can be as high as 37% for federal taxes alone (plus state taxes). A trader who makes $20,000 in options profits might owe $5,000–$7,000+ in taxes. <strong>Always set aside 25–35% of your options profits for taxes.</strong> Don't spend it — it's not yours until you've paid Uncle Sam.</p>
+                </div>
+
+                <h3>Capital Losses: The Silver Lining</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rule</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Offsetting gains</strong></td>
+                            <td>Capital losses offset capital gains dollar for dollar. If you have $10,000 in gains and $4,000 in losses, you're taxed on $6,000 net gains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Short vs. long matching</strong></td>
+                            <td>Short-term losses first offset short-term gains. Long-term losses first offset long-term gains. Then any remaining losses cross over.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$3,000 deduction</strong></td>
+                            <td>If your losses exceed your gains, you can deduct up to $3,000 of net capital losses against ordinary income per year.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Carry forward</strong></td>
+                            <td>Losses exceeding the $3,000 limit carry forward to future tax years indefinitely.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 2: Options Taxes -->
+            <section id="options-taxes" class="card">
+                <h2>📊 How Options Are Taxed</h2>
+
+                <p>Options have unique tax treatment depending on whether they expire, are closed, or are exercised/assigned.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>For the Buyer</th>
+                            <th>For the Seller</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Option expires worthless</strong></td>
+                            <td>The premium paid is a capital loss. Holding period = from purchase to expiration date.</td>
+                            <td>The premium received is a short-term capital gain, regardless of how long the option was open.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option is closed (bought back or sold)</strong></td>
+                            <td>Gain or loss = sale price − purchase price. Short-term if held ≤ 1 year.</td>
+                            <td>Gain or loss = premium received − cost to buy back. Almost always short-term.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Call option is exercised</strong></td>
+                            <td>No immediate tax event. Premium paid is added to the cost basis of the stock purchased. The holding period for the stock starts from the exercise date.</td>
+                            <td>No immediate tax event. Premium received is added to the sale price of the stock sold. The stock sale is taxed based on the holding period of the shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Put option is exercised</strong></td>
+                            <td>No immediate tax event. Premium paid is subtracted from the sale price of the stock sold (reduces the proceeds).</td>
+                            <td>No immediate tax event. Premium received reduces the cost basis of the stock purchased.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Complexity Warning</h4>
+                    <p>Options taxation is significantly more complex than stock taxation. Multi-leg strategies (spreads, iron condors) generate multiple tax events. Assignment changes how premium is treated. Rolling positions can create wash sale issues. <strong>If you trade options actively, you almost certainly need tax software or a tax professional who understands options.</strong> Many brokers provide 1099 forms that break down options transactions, but verifying them is your responsibility.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Wash Sale -->
+            <section id="wash-sale" class="card">
+                <h2>🚿 The Wash Sale Rule</h2>
+
+                <p>The <strong>wash sale rule</strong> is a tax rule designed to prevent investors from claiming a tax loss while simultaneously maintaining their position. It's one of the most misunderstood rules in options trading.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>The rule</strong></td>
+                            <td>If you sell a security at a loss and buy a "substantially identical" security within 30 days before or after the sale, the loss is <strong>disallowed</strong> for tax purposes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The window</strong></td>
+                            <td>61-day window: 30 days before the sale + the sale date + 30 days after.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>What happens to the loss</strong></td>
+                            <td>The disallowed loss is added to the cost basis of the replacement security. You'll eventually get the deduction — just not now.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Substantially identical"</strong></td>
+                            <td>Same stock, same options, or options on the same stock can all trigger wash sales.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Wash Sale Examples for Options Traders</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Wash Sale?</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sell XYZ stock at a loss, buy XYZ call within 30 days</td>
+                            <td><strong>Yes</strong></td>
+                            <td>The call is "substantially identical" to the stock — it gives you exposure to the same underlying.</td>
+                        </tr>
+                        <tr>
+                            <td>Close a losing XYZ call, open a new XYZ call at a different strike within 30 days</td>
+                            <td><strong>Likely yes</strong></td>
+                            <td>Different strikes on the same underlying are generally treated as substantially identical. (This is a gray area — consult a tax advisor.)</td>
+                        </tr>
+                        <tr>
+                            <td>Sell XYZ at a loss, buy ABC (a completely different stock) within 30 days</td>
+                            <td><strong>No</strong></td>
+                            <td>Different underlying securities are not substantially identical.</td>
+                        </tr>
+                        <tr>
+                            <td>Wheel trader: close a losing put on XYZ, sell a new put on XYZ next week</td>
+                            <td><strong>Likely yes</strong></td>
+                            <td>You're re-entering a substantially identical position within 30 days. The loss gets added to the new put's cost basis.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Practical Impact for Active Traders</h4>
+                    <p>For Wheel traders and iron condor traders who trade the same underlyings repeatedly, wash sales are almost unavoidable. The good news: <strong>the loss isn't gone forever — it's deferred.</strong> It gets added to the cost basis of your replacement position. When you eventually close that replacement position without triggering another wash sale, you get the deduction. The bad news: it complicates your tax return and can temporarily inflate your taxable gains. Most active traders let their broker's tax reporting handle wash sale adjustments and verify with their tax professional.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Assignment Taxes -->
+            <section id="assignment-taxes" class="card">
+                <h2>📦 Tax Treatment of Assignment</h2>
+
+                <p>When options are exercised or assigned, the tax treatment changes from an "options event" to a "stock event." Understanding this is essential for Wheel traders.</p>
+
+                <h3>Wheel Strategy Tax Flow</h3>
+
+                <!-- Mermaid: Tax Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["Sell CSP for $1.50 credit"] --> B{"Outcome?"}
+                        B -->|"Expires worthless"| C["$150 short-term<br/>capital gain<br/>Taxed this year"]
+                        B -->|"Assigned at $50 strike"| D["No immediate tax event<br/>Cost basis = $50 − $1.50<br/>= $48.50 per share"]
+                        D --> E["Sell covered call<br/>for $1.00 credit"]
+                        E --> F{"Outcome?"}
+                        F -->|"Expires worthless"| G["$100 short-term<br/>capital gain<br/>Taxed this year"]
+                        F -->|"Shares called away at $52"| H["Stock sale:<br/>Proceeds = $52 + $1.00 = $53<br/>Cost basis = $48.50<br/>Gain = $4.50/share = $450"]
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#10b981,stroke:#059669,color:#fff
+                        style H fill:#3b82f6,stroke:#2563eb,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 The Holding Period Trap</h4>
+                    <p>When you're assigned shares through a put, your holding period starts on the <strong>assignment date</strong>, not the date you sold the put. For most Wheel traders, shares are held for weeks, not months — so the stock sale is almost always a <strong>short-term capital gain</strong>. To qualify for long-term rates, you'd need to hold the assigned shares for over a year, which defeats the purpose of the Wheel's quick cycle. This is one reason some traders run the Wheel inside a tax-advantaged account (IRA or Roth IRA) where the short-term/long-term distinction doesn't matter.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Tax Strategies -->
+            <section id="tax-strategies" class="card">
+                <h2>🧮 Tax-Smart Trading Strategies</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>How It Helps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Trade in a Roth IRA</strong></td>
+                            <td>If your broker allows options in a Roth IRA, all gains are <strong>tax-free</strong>. No capital gains taxes on any options profits, ever. The catch: Roth IRAs have contribution limits, and you can't use margin.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trade in a Traditional IRA</strong></td>
+                            <td>Gains are <strong>tax-deferred</strong> — you don't pay taxes until you withdraw. Good for compounding. Same restrictions as Roth: contribution limits, no margin.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax-loss harvesting</strong></td>
+                            <td>Intentionally close losing positions before year-end to realize losses that offset your gains. Be careful of wash sale rules if you plan to re-enter the position.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Track your cost basis meticulously</strong></td>
+                            <td>When options are assigned, premium adjusts your cost basis. Errors here mean you overpay or underpay taxes. Use your broker's tax lot tracking and verify with your own records.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Estimated tax payments</strong></td>
+                            <td>If you expect to owe $1,000+ in taxes from trading, the IRS requires quarterly estimated payments (April 15, June 15, Sept 15, Jan 15). Missing these can result in penalties.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 6: SEC & FINRA -->
+            <section id="sec-finra" class="card">
+                <h2>🏛️ SEC &amp; FINRA Basics</h2>
+
+                <p>Two organizations oversee securities markets in the United States.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Organization</th>
+                            <th>Role</th>
+                            <th>What It Means for You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SEC (Securities and Exchange Commission)</strong></td>
+                            <td>The federal agency that regulates securities markets, protects investors, and enforces securities laws.</td>
+                            <td>The SEC sets the rules. Insider trading, market manipulation, and fraud are federal crimes enforced by the SEC. As a retail trader, you're unlikely to interact with the SEC directly, but you're bound by its regulations.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FINRA (Financial Industry Regulatory Authority)</strong></td>
+                            <td>A self-regulatory organization that oversees broker-dealers and their registered representatives.</td>
+                            <td>FINRA regulates your broker. If you have a dispute with your broker, FINRA provides arbitration. FINRA also sets rules like the Pattern Day Trader (PDT) rule and margin requirements.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OCC (Options Clearing Corporation)</strong></td>
+                            <td>The central clearinghouse for all U.S. options trades. Guarantees that every options contract is fulfilled.</td>
+                            <td>The OCC handles assignment and exercise. When you're assigned, it's the OCC that processes it — not your counterparty directly. This eliminates counterparty risk.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 7: PDT Rule -->
+            <section id="pdt-rule" class="card">
+                <h2>📏 The Pattern Day Trader Rule</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>The rule</strong></td>
+                            <td>If you execute 4 or more "day trades" in a 5-business-day period in a margin account, you're classified as a <strong>Pattern Day Trader (PDT)</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>What's a day trade?</strong></td>
+                            <td>Opening and closing the same security (stock or option) on the same trading day.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The requirement</strong></td>
+                            <td>PDT accounts must maintain a minimum equity of <strong>$25,000</strong>. If you fall below $25,000, your account is restricted to closing-only transactions until you deposit enough to meet the minimum.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemptions</strong></td>
+                            <td>Cash accounts (no margin) are not subject to the PDT rule. However, cash accounts have settlement rules — you must wait for funds to settle (T+1 for stocks, T+1 for options) before using the proceeds for another trade.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Impact on Options Traders</h4>
+                    <p>Most options strategies in this course (30–45 DTE, held for days or weeks) don't trigger the PDT rule because you're not opening and closing on the same day. However, be aware: if you sell an iron condor in the morning and buy it back the same afternoon, that counts as a day trade (actually 2 day trades — one for each spread leg, depending on how your broker reports it). <strong>If your account is under $25,000, be careful about same-day closes.</strong> Many brokers show a "day trade counter" in your account.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Options Approval -->
+            <section id="options-approval" class="card">
+                <h2>📋 Options Approval Levels</h2>
+
+                <p>Brokers require you to apply for options trading and assign you an <strong>approval level</strong> based on your experience, income, net worth, and risk tolerance. Each level permits progressively riskier strategies.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Strategies Permitted</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Level 1</strong></td>
+                            <td>Covered calls, cash-secured puts, protective puts</td>
+                            <td>Low — all positions are backed by stock or cash</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Level 2</strong></td>
+                            <td>Buying calls and puts (long options)</td>
+                            <td>Moderate — max loss is the premium paid</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Level 3</strong></td>
+                            <td>Spreads (verticals, iron condors, butterflies, calendars)</td>
+                            <td>Moderate — defined risk on all positions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Level 4</strong></td>
+                            <td>Naked (uncovered) puts</td>
+                            <td>High — substantial risk if stock drops significantly</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Level 5</strong></td>
+                            <td>Naked (uncovered) calls, strangles</td>
+                            <td>Very high — unlimited risk on naked calls</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Getting Started</h4>
+                    <p>Most beginners are approved for <strong>Level 1–2</strong>, which is sufficient for covered calls, cash-secured puts, protective puts, and buying calls/puts. Level 3 (spreads) usually requires some demonstrated experience. <strong>Don't rush to get the highest level.</strong> Higher levels permit strategies with more risk, and your broker grants them when they believe you understand the risks involved. Master Levels 1–2 before applying for Level 3.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Paper Trading -->
+            <section id="paper-trading" class="card">
+                <h2>📝 Paper Trading: Your Practice Ground</h2>
+
+                <p><strong>Paper trading</strong> (also called simulated trading or virtual trading) lets you practice with fake money in real market conditions. It's the single most important step between learning and live trading.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What Paper Trading Does</th>
+                            <th>What Paper Trading Doesn't Do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lets you practice order entry, spreads, and multi-leg strategies without risking real money</td>
+                            <td>Simulate the emotional pressure of real money — your psychology will be different when real dollars are at stake</td>
+                        </tr>
+                        <tr>
+                            <td>Helps you learn your broker's platform before making costly execution mistakes</td>
+                            <td>Perfectly replicate real fills — paper trading often fills at mid-price, while real orders may not</td>
+                        </tr>
+                        <tr>
+                            <td>Builds confidence and identifies weaknesses in your strategy</td>
+                            <td>Prove that a strategy will work forever — paper trading period may have favorable conditions</td>
+                        </tr>
+                        <tr>
+                            <td>Provides data for your trading journal before real money is at risk</td>
+                            <td>Test your discipline under emotional stress — that only comes with real trades</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Paper Trading Challenge</h4>
+                    <p><strong>Before you trade one dollar of real money, paper trade for a minimum of 30 days.</strong> Place at least 20 simulated trades using the strategies from this course. Keep a full trading journal. At the end of 30 days, review your results. If you're profitable and followed your trading plan consistently, you're ready for small real-money trades. If not, paper trade for another 30 days. <strong>Most major brokers offer free paper trading:</strong> TD Ameritrade (thinkorswim), Interactive Brokers, Webull, and E*TRADE all provide simulated trading platforms at no cost.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Learning Roadmap -->
+            <section id="learning-roadmap" class="card">
+                <h2>🗺️ Your Continued Learning Roadmap</h2>
+
+                <p>This course has given you a solid foundation. Here's the recommended path for continued growth.</p>
+
+                <!-- Mermaid: Learning Roadmap -->
+                <div class="mermaid">
+                    graph TD
+                        A["📚 You Are Here<br/>Course Complete!"] --> B["📝 Phase 1: Paper Trade<br/>30+ days, 20+ trades<br/>Keep a journal"]
+                        B --> C["💵 Phase 2: Small Real Trades<br/>1 contract at a time<br/>Smallest position sizes"]
+                        C --> D["📈 Phase 3: Scale Gradually<br/>Add contracts as confidence grows<br/>Expand to new strategies"]
+                        D --> E["🎓 Phase 4: Advanced Topics<br/>Greeks deep dive, calendars,<br/>diagonals, ratio spreads"]
+                        style A fill:#8b5cf6,stroke:#7c3aed,color:#fff
+                        style B fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style D fill:#f59e0b,stroke:#d97706,color:#fff
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <h3>Recommended Resources</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resource Type</th>
+                            <th>Suggestions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Books</strong></td>
+                            <td>"Options as a Strategic Investment" by Lawrence McMillan (the bible of options). "The Options Playbook" by Brian Overby (visual, beginner-friendly). "Option Volatility and Pricing" by Sheldon Natenberg (for deep Greeks understanding).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Practice platforms</strong></td>
+                            <td>thinkorswim paperMoney (excellent options analysis tools), CBOE Virtual Trade, OptionsPlay.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Options education</strong></td>
+                            <td>CBOE Options Institute (free courses), OCC Options Education Hub, tastylive (free research-driven content).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market data</strong></td>
+                            <td>CBOE Volatility Index (VIX) for market sentiment, optionistics.com for historical volatility data, barchart.com for options chains.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: First Trades -->
+            <section id="first-trades" class="card">
+                <h2>🚀 Your First Real Trades</h2>
+
+                <p>When you transition from paper trading to real money, follow this graduated approach.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Duration</th>
+                            <th>What to Trade</th>
+                            <th>Position Size</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phase 1: Single contracts</strong></td>
+                            <td>First 1–3 months</td>
+                            <td>Covered calls and cash-secured puts on stocks you already own or want to own. Bull call spreads with high conviction.</td>
+                            <td>1 contract per trade. No exceptions.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 2: Add strategies</strong></td>
+                            <td>Months 3–6</td>
+                            <td>Add iron condors (on liquid ETFs like SPY/IWM). Try the Wheel on an affordable stock.</td>
+                            <td>1–2 contracts. Stay at 1% risk per trade.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 3: Grow gradually</strong></td>
+                            <td>Months 6–12</td>
+                            <td>Full strategy toolkit. Begin tracking portfolio Greeks. Consider LEAPS for long-term positions.</td>
+                            <td>Move to 2% risk per trade if consistently profitable. Scale to 2–3 simultaneous positions.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 4: Full trader</strong></td>
+                            <td>Year 1+</td>
+                            <td>All strategies as appropriate. Active portfolio management. Regular journal reviews.</td>
+                            <td>Standard position sizing from Lesson 21. 3–5 simultaneous positions max.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Most Important Rule for Your First Year</h4>
+                    <p><strong>Your goal for the first year is not to make money — it's to not lose money.</strong> If you can trade for a full year and finish roughly breakeven (or with a small profit), you've outperformed the vast majority of beginner options traders. The skills, discipline, and experience you build in Year 1 are the foundation for profitable Year 2 and beyond. Don't rush it. Don't over-leverage. Don't skip the paper trading. <strong>The market will be there tomorrow, and next year, and the year after that.</strong> There is no urgency.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Taxes</strong></td>
+                            <td>Most options profits are short-term capital gains (taxed as ordinary income, up to 37%). Set aside 25–35% of profits for taxes. Consider trading in a Roth IRA for tax-free gains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wash sale rule</strong></td>
+                            <td>Can't claim a loss if you buy a substantially identical security within 30 days. Losses are deferred, not eliminated. Active traders should expect wash sale adjustments.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assignment taxes</strong></td>
+                            <td>When options are exercised/assigned, premium adjusts the stock's cost basis. No immediate tax event on assignment — tax occurs when you sell the shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PDT rule</strong></td>
+                            <td>4+ day trades in 5 days = Pattern Day Trader. Requires $25,000 minimum in a margin account. Most options strategies (30+ day holds) don't trigger this.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Options approval</strong></td>
+                            <td>Levels 1–2 cover most beginner strategies. Level 3 adds spreads. Don't rush to higher levels.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Paper trade first</strong></td>
+                            <td>30+ days, 20+ trades minimum before using real money. It's free, risk-free, and builds essential skills.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Year 1 goal</strong></td>
+                            <td>Don't lose money. Build skills, discipline, and experience. Profits follow naturally from consistent, rule-based trading over time.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success" style="margin-top: 2rem;">
+                    <h4>🎉 Congratulations!</h4>
+                    <p>You've completed all 23 lessons of the Investing &amp; Stock Options course. You now understand investing fundamentals, stock analysis, options mechanics, and a complete toolkit of strategies from basic covered calls to advanced iron condors and LEAPS. More importantly, you understand position sizing, risk management, and trading psychology — the skills that determine long-term success.</p>
+                    <p><strong>Remember:</strong> knowledge without action is just trivia. Open a paper trading account today. Place your first simulated trade this week. Start your journal. Build your trading plan. The journey from student to trader starts with a single trade. You're ready.</p>
+                </div>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of taxes, regulations, and next steps.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: Most options trading profits are taxed as:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Long-term capital gains (0–20% rate)</label>
+                        <label><input type="radio" name="q1" value="1"> Short-term capital gains (ordinary income rate, up to 37%)</label>
+                        <label><input type="radio" name="q1" value="2"> Not taxed if held in a brokerage account</label>
+                        <label><input type="radio" name="q1" value="3"> A flat 15% regardless of holding period</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 2: The wash sale rule is triggered when you:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Sell a security at a loss and buy a substantially identical security within 30 days</label>
+                        <label><input type="radio" name="q2" value="1"> Sell a security at a profit and buy it back within 30 days</label>
+                        <label><input type="radio" name="q2" value="2"> Hold a security for more than one year</label>
+                        <label><input type="radio" name="q2" value="3"> Trade options in a retirement account</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 3: The Pattern Day Trader rule requires a minimum account equity of:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> $2,000</label>
+                        <label><input type="radio" name="q3" value="1"> $10,000</label>
+                        <label><input type="radio" name="q3" value="2"> $25,000</label>
+                        <label><input type="radio" name="q3" value="3"> $100,000</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: Before trading options with real money, you should:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Deposit your entire savings to maximize potential gains</label>
+                        <label><input type="radio" name="q4" value="1"> Start with the most advanced strategies for the best returns</label>
+                        <label><input type="radio" name="q4" value="2"> Skip paper trading — you can only learn with real money at risk</label>
+                        <label><input type="radio" name="q4" value="3"> Paper trade for at least 30 days with a trading journal to build skills and confidence</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 5: Which account type offers the best tax advantage for options trading?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Roth IRA (all gains are tax-free, though options strategies and contributions are limited)</label>
+                        <label><input type="radio" name="q5" value="1"> Regular taxable brokerage account</label>
+                        <label><input type="radio" name="q5" value="2"> Margin account (margin interest is always fully deductible)</label>
+                        <label><input type="radio" name="q5" value="3"> All account types have the same tax treatment</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_22.html" class="btn btn-secondary">← Lesson 22: Trading Psychology</a>
+                <a href="index.html" class="btn btn-primary">🏠 Back to Course Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

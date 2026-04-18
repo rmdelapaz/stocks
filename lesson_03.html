@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 3: Understand the major asset classes — stocks, bonds, ETFs, index funds, mutual funds, REITs, commodities, and crypto — their risk/return profiles, and how they fit into a portfolio.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 3: Asset Classes (Stocks, Bonds, ETFs, Mutual Funds) | Investing & Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 1: Foundations of Investing</a></li>
+            <li aria-current="page">Lesson 3: Asset Classes</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 1 · Lesson 3 of 23</p>
+                <h1>📈 Asset Classes: Stocks, Bonds, ETFs, &amp; Mutual Funds</h1>
+                <p class="lead">Not all investments are created equal. Stocks, bonds, funds, real estate, commodities — each behaves differently, carries different risks, and serves a different role in your portfolio. This lesson is your field guide to the investment universe.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Beginner</span>
+                    <span>📅 Module 1: Foundations of Investing</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-are-asset-classes">What Are Asset Classes?</a></li>
+                    <li><a href="#stocks">Stocks (Equities)</a></li>
+                    <li><a href="#bonds">Bonds (Fixed Income)</a></li>
+                    <li><a href="#etfs">ETFs (Exchange-Traded Funds)</a></li>
+                    <li><a href="#mutual-funds">Mutual Funds &amp; Index Funds</a></li>
+                    <li><a href="#reits">REITs (Real Estate Investment Trusts)</a></li>
+                    <li><a href="#commodities">Commodities</a></li>
+                    <li><a href="#crypto">Cryptocurrency (Brief Overview)</a></li>
+                    <li><a href="#risk-return">The Risk/Return Spectrum</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Are Asset Classes -->
+            <section id="what-are-asset-classes" class="card">
+                <h2>🗂️ What Are Asset Classes?</h2>
+
+                <p>An <strong>asset class</strong> is a category of investments that share similar characteristics and behave similarly in the market. Think of it like genres in a bookstore — mystery, romance, sci-fi — each has a different feel, appeals to different readers, and delivers a different experience.</p>
+
+                <p>The main asset classes you'll encounter as an investor are:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset Class</th>
+                            <th>What You're Buying</th>
+                            <th>One-Line Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stocks</strong></td>
+                            <td>Ownership in a company</td>
+                            <td>High growth potential, higher risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bonds</strong></td>
+                            <td>A loan to a company or government</td>
+                            <td>Steady income, lower risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ETFs</strong></td>
+                            <td>A basket of investments traded like a stock</td>
+                            <td>Instant diversification, low cost</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mutual Funds</strong></td>
+                            <td>A managed pool of investments</td>
+                            <td>Professional management, higher fees</td>
+                        </tr>
+                        <tr>
+                            <td><strong>REITs</strong></td>
+                            <td>Shares in real estate portfolios</td>
+                            <td>Real estate exposure without buying property</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Commodities</strong></td>
+                            <td>Physical goods (gold, oil, wheat)</td>
+                            <td>Inflation hedge, volatile</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cryptocurrency</strong></td>
+                            <td>Digital tokens on a blockchain</td>
+                            <td>Highly speculative, very volatile</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Understanding these categories is essential because <strong>how you divide your money across asset classes</strong> (called <em>asset allocation</em>) is the single biggest factor determining your portfolio's risk and return. We'll cover allocation in detail in Lesson 8.</p>
+            </section>
+
+            <!-- Section 2: Stocks -->
+            <section id="stocks" class="card">
+                <h2>📊 Stocks (Equities)</h2>
+
+                <p>When you buy a <strong>stock</strong>, you buy a tiny piece of ownership in a company. If the company grows and becomes more profitable, your share becomes more valuable. If the company struggles, your share loses value.</p>
+
+                <h3>How You Make Money with Stocks</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>How It Works</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Capital Appreciation</strong></td>
+                            <td>The stock price goes up and you sell for more than you paid</td>
+                            <td>Buy at $50, sell at $75 = $25 profit per share</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>The company pays you a portion of its profits regularly</td>
+                            <td>$2.00 per share per year = 4% yield on a $50 stock</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Types of Stocks</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Typical Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Large-Cap</strong></td>
+                            <td>Big, established companies (market cap &gt; $10B). Stable, moderate growth.</td>
+                            <td>Apple, Microsoft, Johnson &amp; Johnson</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mid-Cap</strong></td>
+                            <td>Medium-sized companies ($2B–$10B). Balance of growth and stability.</td>
+                            <td>Etsy, DocuSign, Zillow</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Small-Cap</strong></td>
+                            <td>Smaller companies (&lt; $2B). Higher growth potential, higher risk.</td>
+                            <td>Newer or niche companies</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Growth Stocks</strong></td>
+                            <td>Companies reinvesting profits into rapid expansion. Little or no dividend.</td>
+                            <td>Tech companies, disruptors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Value Stocks</strong></td>
+                            <td>Companies trading below estimated worth. Often pay dividends.</td>
+                            <td>Banks, industrials, utilities</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividend Stocks</strong></td>
+                            <td>Companies that regularly pay dividends. Income-oriented.</td>
+                            <td>Coca-Cola, Procter &amp; Gamble, utilities</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Historical Returns</h4>
+                    <p>The U.S. stock market (as measured by the S&amp;P 500) has returned an average of roughly <strong>8–10% per year</strong> over the long term, including dividends. However, in any given year, returns can range from +30% to −40% or more. Stocks reward patience.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Bonds -->
+            <section id="bonds" class="card">
+                <h2>🏦 Bonds (Fixed Income)</h2>
+
+                <p>A <strong>bond</strong> is essentially a loan. When you buy a bond, you're lending money to a government or corporation. In return, they promise to pay you regular interest (called the <strong>coupon</strong>) and return your principal at a set date (the <strong>maturity date</strong>).</p>
+
+                <h3>How Bonds Work</h3>
+
+                <div class="card card-success">
+                    <h4>💡 Bond Example</h4>
+                    <p>You buy a $1,000 bond with a 5% coupon and a 10-year maturity:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Face Value (Par)</strong></td><td>$1,000 — what you get back at maturity</td></tr>
+                            <tr><td><strong>Coupon Rate</strong></td><td>5% — annual interest rate</td></tr>
+                            <tr><td><strong>Annual Interest Payment</strong></td><td>$50/year ($25 every 6 months)</td></tr>
+                            <tr><td><strong>Maturity</strong></td><td>10 years — when you get your $1,000 back</td></tr>
+                            <tr><td><strong>Total Interest Earned</strong></td><td>$500 over 10 years</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Types of Bonds</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Issuer</th>
+                            <th>Risk Level</th>
+                            <th>Key Feature</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>U.S. Treasury Bonds</strong></td>
+                            <td>Federal government</td>
+                            <td>Very low (backed by U.S. government)</td>
+                            <td>Safest bonds available; exempt from state/local taxes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Municipal Bonds</strong></td>
+                            <td>State/local governments</td>
+                            <td>Low to moderate</td>
+                            <td>Often tax-exempt at federal (and sometimes state) level</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corporate Bonds</strong></td>
+                            <td>Companies</td>
+                            <td>Moderate to high</td>
+                            <td>Higher yield to compensate for higher risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High-Yield ("Junk") Bonds</strong></td>
+                            <td>Lower-rated companies</td>
+                            <td>High</td>
+                            <td>Highest yields but significant default risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>I-Bonds (Series I Savings)</strong></td>
+                            <td>U.S. Treasury</td>
+                            <td>Very low</td>
+                            <td>Interest rate adjusts with inflation; great for short-term savings</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Inverse Relationship: Bonds and Interest Rates</h3>
+
+                <p>One critical concept with bonds: <strong>when interest rates go up, existing bond prices go down</strong> (and vice versa). This happens because new bonds issued at higher rates make your older, lower-rate bond less attractive — so its market price drops to compensate.</p>
+
+                <!-- Mermaid Diagram: Bond Price vs Interest Rate -->
+                <div class="mermaid">
+                    graph LR
+                        A["Interest Rates<br/>Go UP ⬆️"] -->|"Existing bonds<br/>less attractive"| B["Bond Prices<br/>Go DOWN ⬇️"]
+                        C["Interest Rates<br/>Go DOWN ⬇️"] -->|"Existing bonds<br/>more attractive"| D["Bond Prices<br/>Go UP ⬆️"]
+                        style A fill:#ef4444,stroke:#dc2626,color:#fff
+                        style B fill:#ef4444,stroke:#dc2626,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <p>This only matters if you sell before maturity. If you hold to maturity, you get your full face value back regardless of rate changes.</p>
+            </section>
+
+            <!-- Section 4: ETFs -->
+            <section id="etfs" class="card">
+                <h2>📦 ETFs (Exchange-Traded Funds)</h2>
+
+                <p>An <strong>ETF</strong> is a basket of investments bundled together and traded on a stock exchange, just like a single stock. Instead of buying 500 individual stocks, you can buy one ETF that holds all 500.</p>
+
+                <div class="card card-info">
+                    <h4>📊 ETF at a Glance</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>How It Trades</strong></td><td>Like a stock — buy/sell anytime during market hours at market price</td></tr>
+                            <tr><td><strong>Minimum Investment</strong></td><td>Price of one share (often $20–$500; fractional shares available at many brokers)</td></tr>
+                            <tr><td><strong>Fees</strong></td><td>Very low expense ratios — often 0.03% to 0.20% per year</td></tr>
+                            <tr><td><strong>Diversification</strong></td><td>Instant — one ETF can hold hundreds or thousands of stocks or bonds</td></tr>
+                            <tr><td><strong>Tax Efficiency</strong></td><td>Generally more tax-efficient than mutual funds (due to creation/redemption mechanism)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Popular ETF Examples</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ETF</th>
+                            <th>What It Tracks</th>
+                            <th>Expense Ratio</th>
+                            <th>Why It's Popular</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>VOO</strong> (Vanguard S&amp;P 500)</td>
+                            <td>500 largest U.S. companies</td>
+                            <td>0.03%</td>
+                            <td>The "classic" broad market ETF</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VTI</strong> (Vanguard Total Stock Market)</td>
+                            <td>Entire U.S. stock market (~4,000 stocks)</td>
+                            <td>0.03%</td>
+                            <td>Even broader than S&amp;P 500; includes small-caps</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VXUS</strong> (Vanguard Total International)</td>
+                            <td>International stocks (non-U.S.)</td>
+                            <td>0.07%</td>
+                            <td>Global diversification outside the U.S.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BND</strong> (Vanguard Total Bond Market)</td>
+                            <td>U.S. investment-grade bonds</td>
+                            <td>0.03%</td>
+                            <td>Core bond holding for stability</td>
+                        </tr>
+                        <tr>
+                            <td><strong>QQQ</strong> (Invesco Nasdaq 100)</td>
+                            <td>100 largest Nasdaq-listed companies</td>
+                            <td>0.20%</td>
+                            <td>Tech-heavy growth exposure</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Why ETFs Are Great for Beginners</h4>
+                    <p>With a single purchase of VTI, you own a piece of virtually every publicly traded company in America. No stock-picking, no research, no guessing which companies will win. You just own <em>all of them</em> — for a fee of 0.03% per year (that's $3 per $10,000 invested).</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Mutual Funds & Index Funds -->
+            <section id="mutual-funds" class="card">
+                <h2>🏛️ Mutual Funds &amp; Index Funds</h2>
+
+                <p><strong>Mutual funds</strong> pool money from many investors and hire a professional manager to pick investments. They were the original "basket of investments" before ETFs existed.</p>
+
+                <h3>Active vs. Passive (Index) Funds</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Actively Managed Mutual Fund</th>
+                            <th>Index Fund (Passive)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Strategy</strong></td>
+                            <td>Manager picks stocks trying to beat the market</td>
+                            <td>Automatically tracks an index (S&amp;P 500, total market, etc.)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expense Ratio</strong></td>
+                            <td>0.50% – 1.50%+ per year</td>
+                            <td>0.03% – 0.20% per year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Performance vs. Index</strong></td>
+                            <td>~85–90% of active funds underperform their index over 15+ years</td>
+                            <td>Matches the index (minus tiny fees)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax Efficiency</strong></td>
+                            <td>Lower — frequent trading creates taxable events</td>
+                            <td>Higher — low turnover means fewer taxable events</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trading</strong></td>
+                            <td>Priced once per day (end of trading day)</td>
+                            <td>Same (mutual fund) or real-time (if ETF version)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Fee Difference Matters Enormously</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Index Fund (0.05% fee)</th>
+                                <th>Active Fund (1.00% fee)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Starting Amount</strong></td>
+                                <td>$100,000</td>
+                                <td>$100,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gross Return</strong></td>
+                                <td>8% per year</td>
+                                <td>8% per year</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Net Return (after fees)</strong></td>
+                                <td>7.95%</td>
+                                <td>7.00%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Value After 30 Years</strong></td>
+                                <td><strong>$971,000</strong></td>
+                                <td><strong>$761,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lost to Fees</strong></td>
+                                <td>$15,000</td>
+                                <td><strong>$225,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>A 0.95% difference in fees cost you <strong>$210,000</strong> over 30 years. This is why fees are one of the most important factors in choosing investments.</p>
+                </div>
+
+                <h3>ETFs vs. Mutual Funds: Quick Comparison</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>ETF</th>
+                            <th>Mutual Fund</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Trading</strong></td><td>Real-time (like stocks)</td><td>End-of-day only</td></tr>
+                        <tr><td><strong>Minimum Investment</strong></td><td>1 share (often $20–$500)</td><td>Often $1,000–$3,000 minimum</td></tr>
+                        <tr><td><strong>Fees</strong></td><td>Generally lower</td><td>Varies widely</td></tr>
+                        <tr><td><strong>Tax Efficiency</strong></td><td>More efficient</td><td>Less efficient</td></tr>
+                        <tr><td><strong>Auto-Invest</strong></td><td>Limited (some brokers support)</td><td>Easy automatic investing in exact dollar amounts</td></tr>
+                    </tbody>
+                </table>
+
+                <p>For most investors today, low-cost index ETFs are the go-to choice. Mutual fund index funds (like Vanguard's VFIAX) are equally good — especially in 401(k) plans where ETFs may not be available.</p>
+            </section>
+
+            <!-- Section 6: REITs -->
+            <section id="reits" class="card">
+                <h2>🏠 REITs (Real Estate Investment Trusts)</h2>
+
+                <p>A <strong>REIT</strong> is a company that owns, operates, or finances income-producing real estate. When you buy shares of a REIT, you're investing in real estate without buying physical property.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>How They Work</strong></td><td>REITs collect rent from properties and distribute most of it as dividends</td></tr>
+                        <tr><td><strong>Dividend Requirement</strong></td><td>Must distribute at least 90% of taxable income as dividends</td></tr>
+                        <tr><td><strong>What They Own</strong></td><td>Apartments, offices, malls, hospitals, data centers, cell towers, warehouses</td></tr>
+                        <tr><td><strong>How to Buy</strong></td><td>Traded on stock exchanges like regular stocks, or through REIT ETFs (e.g., VNQ)</td></tr>
+                        <tr><td><strong>Typical Yield</strong></td><td>3–6% dividend yield (higher than most stocks)</td></tr>
+                        <tr><td><strong>Tax Note</strong></td><td>REIT dividends are usually taxed as ordinary income, not at the lower qualified dividend rate</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Why Consider REITs?</h4>
+                    <p>REITs give you exposure to real estate — an asset class that often moves differently than stocks and bonds. This <strong>low correlation</strong> makes them useful for diversification. Plus, the high dividend yield provides steady income.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Commodities -->
+            <section id="commodities" class="card">
+                <h2>🪙 Commodities</h2>
+
+                <p><strong>Commodities</strong> are raw materials and physical goods — things like gold, silver, oil, natural gas, wheat, corn, and lumber. You can invest in commodities directly (buying physical gold) or indirectly (through commodity ETFs or futures contracts).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Commodity Type</th>
+                            <th>Examples</th>
+                            <th>Common Role in Portfolio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Precious Metals</strong></td>
+                            <td>Gold, silver, platinum</td>
+                            <td>Inflation hedge, "safe haven" during crises</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy</strong></td>
+                            <td>Oil, natural gas</td>
+                            <td>Tied to economic cycles and geopolitics</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agriculture</strong></td>
+                            <td>Wheat, corn, soybeans, coffee</td>
+                            <td>Affected by weather, supply chains, global demand</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Industrial Metals</strong></td>
+                            <td>Copper, lithium, nickel</td>
+                            <td>Tied to manufacturing and technology trends</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Commodities for Beginners</h4>
+                    <p>Commodities are volatile and don't produce income (no dividends, no interest). Gold doesn't grow — it just sits there. Most beginners don't need direct commodity exposure. If you want some, a small allocation (5–10%) through a commodity ETF like GLD (gold) or DJP (broad commodities) can provide diversification without the complexity of futures trading.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Crypto -->
+            <section id="crypto" class="card">
+                <h2>🔗 Cryptocurrency (Brief Overview)</h2>
+
+                <p><strong>Cryptocurrency</strong> is a digital asset that uses blockchain technology. Bitcoin and Ethereum are the most well-known, but thousands of cryptocurrencies exist.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>What It Is</strong></td><td>Digital tokens recorded on a decentralized ledger (blockchain)</td></tr>
+                        <tr><td><strong>Volatility</strong></td><td>Extremely high — 50–80% drops are common, followed by sharp recoveries</td></tr>
+                        <tr><td><strong>Income</strong></td><td>None (no dividends, no interest) — returns come only from price appreciation</td></tr>
+                        <tr><td><strong>Regulation</strong></td><td>Evolving — rules differ by country and change frequently</td></tr>
+                        <tr><td><strong>Tax Treatment</strong></td><td>Treated as property by the IRS — every sale, swap, or spend is a taxable event</td></tr>
+                        <tr><td><strong>How to Access</strong></td><td>Crypto exchanges, or through crypto ETFs (e.g., spot Bitcoin ETFs)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ A Word of Caution</h4>
+                    <p>Crypto is highly speculative. It has no underlying earnings, no cash flow, and no intrinsic value in the traditional sense. Some investors allocate a small amount (1–5% of portfolio) as a speculative position, but it should never be the foundation of a long-term investment plan. Never invest more in crypto than you can afford to lose completely.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Risk/Return Spectrum -->
+            <section id="risk-return" class="card">
+                <h2>⚖️ The Risk/Return Spectrum</h2>
+
+                <p>There's a fundamental rule in investing: <strong>higher potential returns come with higher risk</strong>. There are no free lunches. Here's how the major asset classes line up:</p>
+
+                <!-- Mermaid Diagram: Risk/Return Spectrum -->
+                <div class="mermaid">
+                    graph LR
+                        A["💵 Savings Account<br/>~1-2% return<br/>Very low risk"] --> B["🏦 Bonds<br/>~3-5% return<br/>Low-moderate risk"]
+                        B --> C["🏠 REITs<br/>~6-8% return<br/>Moderate risk"]
+                        C --> D["📊 Stocks<br/>~8-10% return<br/>Moderate-high risk"]
+                        D --> E["🪙 Commodities<br/>Variable return<br/>High risk"]
+                        E --> F["🔗 Crypto<br/>Highly variable<br/>Very high risk"]
+                        style A fill:#22c55e,stroke:#16a34a,color:#fff
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style D fill:#f59e0b,stroke:#d97706,color:#fff
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                        style F fill:#7c3aed,stroke:#6d28d9,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Historical Average Annual Returns (Approximate)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Asset Class</th>
+                                <th>Avg. Annual Return</th>
+                                <th>Worst Single Year</th>
+                                <th>Best Single Year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>U.S. Large-Cap Stocks</strong></td>
+                                <td>~10%</td>
+                                <td>~−37% (2008)</td>
+                                <td>~+54% (1933)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>U.S. Small-Cap Stocks</strong></td>
+                                <td>~12%</td>
+                                <td>~−37% (2008)</td>
+                                <td>~+143% (1933)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>International Stocks</strong></td>
+                                <td>~8%</td>
+                                <td>~−43% (2008)</td>
+                                <td>~+69% (1986)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>U.S. Bonds (Aggregate)</strong></td>
+                                <td>~5%</td>
+                                <td>~−13% (2022)</td>
+                                <td>~+33% (1982)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gold</strong></td>
+                                <td>~7%</td>
+                                <td>~−28% (2013)</td>
+                                <td>~+125% (1979)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cash / Money Market</strong></td>
+                                <td>~3%</td>
+                                <td>~0%</td>
+                                <td>~15% (1981)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><em>Returns are nominal (not inflation-adjusted), long-term historical averages, and rounded. Past performance does not guarantee future results.</em></p>
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The Key Insight</h4>
+                    <p>You don't have to choose just one asset class. The goal is to <strong>combine them</strong> in proportions that match your risk tolerance and timeline. A 25-year-old saving for retirement might hold 90% stocks and 10% bonds. A 60-year-old near retirement might hold 40% stocks and 60% bonds. We'll build actual portfolios in Lesson 8.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stocks</strong></td>
+                            <td>Ownership in companies. Highest long-term returns (~10%/year), but volatile short-term.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bonds</strong></td>
+                            <td>Loans to governments/companies. Steady income, lower risk. Prices move opposite to interest rates.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ETFs</strong></td>
+                            <td>Baskets of investments traded like stocks. Cheap, diversified, tax-efficient. The beginner's best friend.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Index Funds &gt; Active Funds</strong></td>
+                            <td>~85–90% of active managers underperform their index. Low-cost index funds win over time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fees Matter</strong></td>
+                            <td>A 1% fee difference can cost $200,000+ over 30 years. Always check expense ratios.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk = Return</strong></td>
+                            <td>Higher potential returns always come with higher risk. Diversify across asset classes to manage it.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of the major asset classes.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: What are the two ways you can make money from stocks?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Interest payments and maturity value</label>
+                        <label><input type="radio" name="q1" value="1"> Capital appreciation (price going up) and dividends</label>
+                        <label><input type="radio" name="q1" value="2"> Rental income and capital gains</label>
+                        <label><input type="radio" name="q1" value="3"> Coupon payments and capital appreciation</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 2: What happens to existing bond prices when interest rates rise?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> They go down — new higher-rate bonds make existing ones less attractive</label>
+                        <label><input type="radio" name="q2" value="1"> They go up — bonds always increase in value</label>
+                        <label><input type="radio" name="q2" value="2"> They stay the same — bond prices never change</label>
+                        <label><input type="radio" name="q2" value="3"> They are recalled by the issuer</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 3: Why do most financial experts recommend index funds over actively managed funds?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Index funds are guaranteed to make money</label>
+                        <label><input type="radio" name="q3" value="1"> Active funds are illegal in most countries</label>
+                        <label><input type="radio" name="q3" value="2"> Most active managers underperform their benchmark index over time, and charge higher fees</label>
+                        <label><input type="radio" name="q3" value="3"> Index funds only hold government bonds, which are safer</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: What is a REIT?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> A type of bond issued by real estate companies</label>
+                        <label><input type="radio" name="q4" value="1"> A government program that helps you buy a house</label>
+                        <label><input type="radio" name="q4" value="2"> A cryptocurrency focused on real estate</label>
+                        <label><input type="radio" name="q4" value="3"> A company that owns income-producing real estate and distributes most of its income as dividends</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: What is the fundamental rule about risk and return in investing?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Higher risk always means you'll lose money</label>
+                        <label><input type="radio" name="q5" value="1"> Higher potential returns come with higher risk — there are no free lunches</label>
+                        <label><input type="radio" name="q5" value="2"> Low-risk investments always outperform high-risk ones over time</label>
+                        <label><input type="radio" name="q5" value="3"> Risk and return are unrelated</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_02.html" class="btn btn-secondary">← Lesson 2: Investment Accounts</a>
+                <a href="lesson_04.html" class="btn btn-primary">Lesson 4: How the Stock Market Works →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

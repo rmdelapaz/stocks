@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 9: Learn what stock options are — calls, puts, buyers vs sellers, rights vs obligations, and why options exist for hedging, speculation, and income generation.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 9: What Are Stock Options? | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 3: Options Fundamentals</a></li>
+            <li aria-current="page">Lesson 9: What Are Stock Options?</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 3 · Lesson 9 of 23</p>
+                <h1>📈 What Are Stock Options? Calls &amp; Puts Explained</h1>
+                <p class="lead">Options are one of the most powerful — and most misunderstood — tools in investing. At their core, they're simple contracts that give you the right to buy or sell a stock at a specific price. This lesson breaks down exactly how calls and puts work, the difference between buying and selling options, and why investors use them.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 3: Options Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-are-options">What Are Stock Options?</a></li>
+                    <li><a href="#real-world-analogy">The Real-World Analogy</a></li>
+                    <li><a href="#call-options">Call Options: The Right to Buy</a></li>
+                    <li><a href="#put-options">Put Options: The Right to Sell</a></li>
+                    <li><a href="#buyers-vs-sellers">Buyers vs. Sellers: Rights vs. Obligations</a></li>
+                    <li><a href="#options-contract">Anatomy of an Options Contract</a></li>
+                    <li><a href="#why-options-exist">Why Do Options Exist?</a></li>
+                    <li><a href="#options-vs-stocks">Options vs. Stocks: Key Differences</a></li>
+                    <li><a href="#risks-and-rewards">Risks &amp; Rewards at a Glance</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Are Stock Options -->
+            <section id="what-are-options" class="card">
+                <h2>🔍 What Are Stock Options?</h2>
+
+                <p>A <strong>stock option</strong> is a contract that gives the holder the <strong>right, but not the obligation</strong>, to buy or sell a specific stock at a predetermined price within a set time period. That's the entire concept in one sentence — everything else is details.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Option</strong></td>
+                            <td>A contract between a buyer and a seller. The buyer pays a price (the <em>premium</em>) for the contract.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Underlying</strong></td>
+                            <td>The stock that the option is based on. An "AAPL option" is based on Apple's stock price.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike Price</strong></td>
+                            <td>The predetermined price at which the holder can buy or sell the underlying stock.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration Date</strong></td>
+                            <td>The deadline. After this date, the option ceases to exist. It either gets exercised or expires worthless.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>The price paid to purchase the option contract. This is the buyer's maximum risk and the seller's immediate income.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contract Size</strong></td>
+                            <td>One option contract controls <strong>100 shares</strong> of the underlying stock. A $3.00 premium means you pay $300 total ($3 × 100 shares).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Options Are Derivatives</h4>
+                    <p>Options are called <strong>derivatives</strong> because their value is <em>derived from</em> the price of something else — the underlying stock. The option itself isn't ownership in a company (like a stock is). It's a separate contract whose value rises and falls based on what the stock does. Think of a stock as the house, and an option as the insurance policy on that house — the policy's value depends on what happens to the house, but owning the policy isn't the same as owning the house.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Real-World Analogy -->
+            <section id="real-world-analogy" class="card">
+                <h2>🏠 The Real-World Analogy</h2>
+
+                <p>Options can feel abstract, so let's ground them in something tangible: buying a house.</p>
+
+                <h3>The Home Purchase Analogy</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Real Estate Scenario</th>
+                            <th>Options Equivalent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>You find a house listed at <strong>$300,000</strong>. You're interested but need time to arrange financing.</td>
+                            <td>You find a stock trading at <strong>$300/share</strong>. You're bullish but want to limit your risk.</td>
+                        </tr>
+                        <tr>
+                            <td>You pay the seller <strong>$5,000</strong> for the <em>right</em> to buy the house at $300,000 anytime in the next 90 days. This is non-refundable.</td>
+                            <td>You pay <strong>$5 per share</strong> ($500 total) for a <em>call option</em> with a $300 strike price expiring in 90 days.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If the house value rises to $350,000</strong>: You exercise your right and buy at $300,000. You gain $50,000 minus the $5,000 fee = $45,000 profit.</td>
+                            <td><strong>If the stock rises to $350</strong>: Your option is worth at least $50/share. You profit $50 − $5 = $45 per share ($4,500 on the contract).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If the house value drops to $250,000</strong>: You walk away. You lose the $5,000 fee, but you're not forced to buy at $300,000.</td>
+                            <td><strong>If the stock drops to $250</strong>: Your option expires worthless. You lose the $500 premium, but you're not forced to buy at $300.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Key Insight</h4>
+                    <p>The buyer of an option has a <strong>right</strong> — they can choose to exercise or walk away. The seller of the option has an <strong>obligation</strong> — if the buyer exercises, the seller <em>must</em> follow through. This asymmetry between rights and obligations is the foundation of all options trading. The premium is the price the buyer pays for having this asymmetric advantage.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Call Options -->
+            <section id="call-options" class="card">
+                <h2>📈 Call Options: The Right to Buy</h2>
+
+                <p>A <strong>call option</strong> gives the holder the right to <strong>buy</strong> 100 shares of the underlying stock at the strike price before the expiration date. You buy calls when you believe the stock price will <strong>go up</strong>.</p>
+
+                <h3>Call Option Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock</strong></td>
+                            <td>XYZ Corp, currently trading at $100/share</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option type</strong></td>
+                            <td>Call</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>$105</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>60 days from now</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$3.00 per share ($300 total for 1 contract)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Possible Outcomes at Expiration</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Stock Price at Expiration</th>
+                            <th>What Happens</th>
+                            <th>Your Profit/Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock soars</strong></td>
+                            <td>$120</td>
+                            <td>Exercise: buy at $105, stock is worth $120. Gain = $15/share.</td>
+                            <td><strong>+$1,200</strong> ($15 × 100 − $300 premium)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock rises modestly</strong></td>
+                            <td>$108</td>
+                            <td>Exercise: buy at $105, stock is worth $108. Gain = $3/share. But you paid $3 premium.</td>
+                            <td><strong>$0</strong> (breakeven = strike + premium = $108)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock stays flat</strong></td>
+                            <td>$100</td>
+                            <td>Option expires worthless. Why buy at $105 when the stock is $100?</td>
+                            <td><strong>−$300</strong> (lose entire premium)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock drops</strong></td>
+                            <td>$85</td>
+                            <td>Option expires worthless. You walk away — no obligation to buy.</td>
+                            <td><strong>−$300</strong> (lose entire premium, same as above)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Call Buyer's Profile</h4>
+                    <p><strong>Max loss:</strong> The premium paid ($300 in this example). This is fixed and known upfront — you can never lose more.<br>
+                    <strong>Max gain:</strong> Theoretically unlimited. The stock can keep rising with no ceiling.<br>
+                    <strong>Breakeven:</strong> Strike price + premium paid ($105 + $3 = $108).<br>
+                    <strong>Outlook:</strong> Bullish — you believe the stock will rise above your breakeven before expiration.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Put Options -->
+            <section id="put-options" class="card">
+                <h2>📉 Put Options: The Right to Sell</h2>
+
+                <p>A <strong>put option</strong> gives the holder the right to <strong>sell</strong> 100 shares of the underlying stock at the strike price before the expiration date. You buy puts when you believe the stock price will <strong>go down</strong> — or when you want to protect a stock you already own.</p>
+
+                <h3>Put Option Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock</strong></td>
+                            <td>XYZ Corp, currently trading at $100/share</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option type</strong></td>
+                            <td>Put</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>$95</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>60 days from now</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$2.50 per share ($250 total for 1 contract)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Possible Outcomes at Expiration</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Stock Price at Expiration</th>
+                            <th>What Happens</th>
+                            <th>Your Profit/Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock crashes</strong></td>
+                            <td>$75</td>
+                            <td>Exercise: sell at $95 when stock is only $75. Gain = $20/share.</td>
+                            <td><strong>+$1,750</strong> ($20 × 100 − $250 premium)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock drops modestly</strong></td>
+                            <td>$92.50</td>
+                            <td>Exercise: sell at $95, stock is $92.50. Gain = $2.50/share. But you paid $2.50 premium.</td>
+                            <td><strong>$0</strong> (breakeven = strike − premium = $92.50)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock stays flat</strong></td>
+                            <td>$100</td>
+                            <td>Option expires worthless. Why sell at $95 when the stock is $100?</td>
+                            <td><strong>−$250</strong> (lose entire premium)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock rises</strong></td>
+                            <td>$115</td>
+                            <td>Option expires worthless. No reason to sell at $95 when it's worth $115.</td>
+                            <td><strong>−$250</strong> (lose entire premium, same as above)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Put Buyer's Profile</h4>
+                    <p><strong>Max loss:</strong> The premium paid ($250 in this example). Fixed and known upfront.<br>
+                    <strong>Max gain:</strong> Substantial (but not unlimited — the stock can only fall to $0). Max gain = (strike − $0) × 100 − premium = $9,250.<br>
+                    <strong>Breakeven:</strong> Strike price − premium paid ($95 − $2.50 = $92.50).<br>
+                    <strong>Outlook:</strong> Bearish — you believe the stock will fall below your breakeven before expiration. Or, you own the stock and want insurance against a drop.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Buyers vs Sellers -->
+            <section id="buyers-vs-sellers" class="card">
+                <h2>⚖️ Buyers vs. Sellers: Rights vs. Obligations</h2>
+
+                <p>Every options trade has two sides: a <strong>buyer</strong> and a <strong>seller</strong> (also called the "writer"). Understanding this relationship is critical because the risk profiles are completely different.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Also Called</th>
+                            <th>What They Do</th>
+                            <th>What They Receive</th>
+                            <th>What They Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Option Buyer</strong></td>
+                            <td>Holder, "Long"</td>
+                            <td>Pays the premium to acquire the <strong>right</strong> (not obligation) to buy (call) or sell (put).</td>
+                            <td>The right to exercise if profitable</td>
+                            <td>The premium paid — this is the maximum possible loss.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option Seller</strong></td>
+                            <td>Writer, "Short"</td>
+                            <td>Collects the premium and takes on the <strong>obligation</strong> to fulfill the contract if the buyer exercises.</td>
+                            <td>The premium income upfront</td>
+                            <td>Potentially large losses if the trade moves against them.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Four Basic Options Positions</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Action</th>
+                            <th>Outlook</th>
+                            <th>Max Loss</th>
+                            <th>Max Gain</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Long Call</strong></td>
+                            <td>Buy a call option</td>
+                            <td>Bullish (stock goes up)</td>
+                            <td>Premium paid</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Long Put</strong></td>
+                            <td>Buy a put option</td>
+                            <td>Bearish (stock goes down)</td>
+                            <td>Premium paid</td>
+                            <td>Substantial (stock to $0)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Short Call</strong></td>
+                            <td>Sell a call option</td>
+                            <td>Neutral/Bearish</td>
+                            <td>Unlimited (if stock soars)</td>
+                            <td>Premium received</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Short Put</strong></td>
+                            <td>Sell a put option</td>
+                            <td>Neutral/Bullish</td>
+                            <td>Substantial (if stock crashes)</td>
+                            <td>Premium received</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Buyer vs Seller -->
+                <div class="mermaid">
+                    graph LR
+                        A["💰 Option Buyer<br/>Pays Premium"] -->|"Receives"| B["✅ RIGHT<br/>to exercise<br/>(or walk away)"]
+                        C["📝 Option Seller<br/>Collects Premium"] -->|"Takes on"| D["⚠️ OBLIGATION<br/>to fulfill<br/>(if buyer exercises)"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#f59e0b,stroke:#d97706,color:#fff
+                        style D fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Selling Options Is More Dangerous Than Buying</h4>
+                    <p>As a buyer, your worst case is losing the premium — that's it. As a seller, your worst case can be <strong>catastrophic</strong>. A naked (uncovered) call seller faces unlimited loss if the stock skyrockets. This is why beginners should start by <strong>buying</strong> options and only sell options when they understand the risks and use protective strategies (like covered calls, which we'll cover in Lesson 15).</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Anatomy of a Contract -->
+            <section id="options-contract" class="card">
+                <h2>📄 Anatomy of an Options Contract</h2>
+
+                <p>Every options contract has specific attributes that define exactly what the contract covers. Here's how to read an options quote:</p>
+
+                <h3>Example: Reading an Options Quote</h3>
+
+                <div class="card card-info">
+                    <h4>📊 AAPL Jan 17, 2027 $200 Call @ $12.50</h4>
+                    <p>This reads as: "An Apple call option with a $200 strike price, expiring January 17, 2027, trading at a premium of $12.50 per share." Buying one contract costs $1,250 (100 shares × $12.50).</p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>From the Example</th>
+                            <th>What It Means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Underlying</strong></td>
+                            <td>AAPL (Apple Inc.)</td>
+                            <td>The stock this option is based on.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration date</strong></td>
+                            <td>Jan 17, 2027</td>
+                            <td>The last day this option is valid. After this date, it ceases to exist.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>$200</td>
+                            <td>The price at which you can buy (call) or sell (put) the shares if you exercise.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Type</strong></td>
+                            <td>Call</td>
+                            <td>Call = right to buy. Put = right to sell.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$12.50</td>
+                            <td>The price per share to buy this contract. Multiply by 100 for the total cost ($1,250).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contract multiplier</strong></td>
+                            <td>100</td>
+                            <td>Every standard equity option contract controls 100 shares. This is always 100 for stock options.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>American vs. European Style</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Style</th>
+                            <th>When Can You Exercise?</th>
+                            <th>Where You'll See Them</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>American</strong></td>
+                            <td>Anytime before or on the expiration date</td>
+                            <td>Most U.S. stock options. This is what you'll be trading.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>European</strong></td>
+                            <td>Only on the expiration date itself</td>
+                            <td>Most index options (like SPX). Less common for individual stocks.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 You Don't Have to Exercise to Profit</h4>
+                    <p>Most options traders <strong>never exercise</strong> their options. Instead, they sell the contract itself before expiration for a profit. If you bought a call for $3 and the stock moves in your favor, that call might now be worth $8. You simply sell it back on the open market and pocket the $5/share difference. This is how most options profits are actually realized — by trading the contract, not by exercising it.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Why Options Exist -->
+            <section id="why-options-exist" class="card">
+                <h2>🎯 Why Do Options Exist?</h2>
+
+                <p>Options weren't created for gambling — they serve real economic purposes. There are three main reasons investors and institutions use options:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Purpose</th>
+                            <th>How It Works</th>
+                            <th>Who Uses It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hedging (Insurance)</strong></td>
+                            <td>Buying put options on stocks you own to protect against downside. Like buying insurance on your house — you hope you never need it, but you sleep better knowing it's there.</td>
+                            <td>Portfolio managers, institutional investors, and individual investors who want downside protection without selling their shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speculation (Leverage)</strong></td>
+                            <td>Using options to make a directional bet on a stock with less capital than buying shares outright. A $500 option premium can control $10,000 worth of stock.</td>
+                            <td>Traders looking for amplified returns. High reward but also high risk — options can (and frequently do) expire worthless.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Income Generation</strong></td>
+                            <td>Selling options and collecting the premium as income. If the option expires worthless, the seller keeps the entire premium as profit.</td>
+                            <td>Experienced investors who own the underlying stock (covered calls) or have cash reserves (cash-secured puts). A way to earn income from holdings.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Three Purposes -->
+                <div class="mermaid">
+                    graph TD
+                        A["📋 Why Use Options?"] --> B["🛡️ HEDGING<br/>Protect portfolio<br/>from downside"]
+                        A --> C["🎯 SPECULATION<br/>Amplified returns<br/>with less capital"]
+                        A --> D["💰 INCOME<br/>Collect premiums<br/>from selling options"]
+                        B --> E["Buy puts on<br/>stocks you own"]
+                        C --> F["Buy calls or puts<br/>for directional bets"]
+                        D --> G["Sell covered calls<br/>or cash-secured puts"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style C fill:#f59e0b,stroke:#d97706,color:#fff
+                        style D fill:#8b5cf6,stroke:#7c3aed,color:#fff
+                </div>
+
+                <h3>Real-World Examples</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Options Solution</th>
+                            <th>Without Options</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>You own 100 shares of AAPL at $200 and earnings are next week. You're worried about a drop but don't want to sell.</td>
+                            <td><strong>Buy a protective put</strong> with a $195 strike. If AAPL drops below $195, your put protects you. If AAPL goes up, you only lose the small premium.</td>
+                            <td>Sell your shares (miss any upside), or hold and hope (risk the downside).</td>
+                        </tr>
+                        <tr>
+                            <td>You're bullish on NVDA but it's $800/share. Buying 100 shares costs $80,000.</td>
+                            <td><strong>Buy a call option</strong> for maybe $2,000–$4,000. You control 100 shares of exposure with a fraction of the capital.</td>
+                            <td>You either come up with $80,000 or you don't participate in the move at all.</td>
+                        </tr>
+                        <tr>
+                            <td>You own 100 shares of KO (Coca-Cola) and the stock barely moves. You'd like more income from it.</td>
+                            <td><strong>Sell a covered call</strong> at a strike above the current price. Collect the premium as extra income every month.</td>
+                            <td>Wait for dividends (small) and hope for price appreciation (slow).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Options Market Size</h4>
+                    <p>The options market has grown enormously. In recent years, options trading volume has consistently exceeded stock trading volume on some exchanges. This growth has been driven by retail investors gaining access to options through commission-free brokerages. While accessibility is great, it also means many new traders enter the options market without fully understanding the risks — which is exactly why education like this course matters.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Options vs Stocks -->
+            <section id="options-vs-stocks" class="card">
+                <h2>⚡ Options vs. Stocks: Key Differences</h2>
+
+                <p>Understanding how options differ from stocks helps you appreciate both their power and their pitfalls.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Stocks</th>
+                            <th>Options</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ownership</strong></td>
+                            <td>You own a piece of the company. You're a shareholder with voting rights.</td>
+                            <td>You own a contract — the <em>right</em> to buy/sell shares. No ownership stake.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lifespan</strong></td>
+                            <td>Indefinite. You can hold a stock forever.</td>
+                            <td>Finite. Options expire on a specific date. After that, they're worthless.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>Full share price × number of shares. 100 shares of a $200 stock = $20,000.</td>
+                            <td>Just the premium. A contract on the same stock might cost $500–$2,000.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leverage</strong></td>
+                            <td>None (unless you use margin). Your gains and losses match the stock's move.</td>
+                            <td>Built-in leverage. A 5% move in the stock might cause a 50%+ move in the option's value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>You receive dividends if the company pays them.</td>
+                            <td>No dividends. Option holders don't receive dividends (unless they exercise before the ex-dividend date).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay</strong></td>
+                            <td>None. Stocks don't lose value just because time passes.</td>
+                            <td>Constant. Options lose value every day due to <strong>time decay (theta)</strong>. Time works against buyers.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Loss potential</strong></td>
+                            <td>Can lose up to 100% of your investment (stock goes to $0), but only over time.</td>
+                            <td>Buyers: lose up to 100% of premium — and options can reach $0 <em>quickly</em>. Sellers: losses can exceed the premium collected.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Time Is the Option Buyer's Enemy</h4>
+                    <p>This is the most important difference for beginners to internalize: <strong>options lose value every single day</strong>, even if the stock doesn't move. This is called <strong>time decay</strong> (we'll explore it in depth in Lesson 10). Being right about the direction isn't enough — you also have to be right about the <em>timing</em>. A stock might eventually reach your target price, but if it doesn't get there before your option expires, you still lose. This is why many options expire worthless.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Risks and Rewards -->
+            <section id="risks-and-rewards" class="card">
+                <h2>📊 Risks &amp; Rewards at a Glance</h2>
+
+                <p>Here's a consolidated view of what you're getting into with each basic options position:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>You Want the Stock To…</th>
+                            <th>You Pay/Receive</th>
+                            <th>Best Case</th>
+                            <th>Worst Case</th>
+                            <th>Beginner Friendly?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buy a Call</strong></td>
+                            <td>Go up significantly</td>
+                            <td>Pay premium</td>
+                            <td>Unlimited profit</td>
+                            <td>Lose premium (fixed)</td>
+                            <td>✅ Yes — defined risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buy a Put</strong></td>
+                            <td>Go down significantly</td>
+                            <td>Pay premium</td>
+                            <td>Large profit (stock to $0)</td>
+                            <td>Lose premium (fixed)</td>
+                            <td>✅ Yes — defined risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell a Covered Call</strong></td>
+                            <td>Stay flat or rise slightly</td>
+                            <td>Receive premium</td>
+                            <td>Keep premium + stock gains up to strike</td>
+                            <td>Miss upside above strike</td>
+                            <td>✅ Yes — low risk if you own the stock</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell a Naked Call</strong></td>
+                            <td>Stay flat or go down</td>
+                            <td>Receive premium</td>
+                            <td>Keep premium</td>
+                            <td>Unlimited loss</td>
+                            <td>❌ No — extremely dangerous</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell a Cash-Secured Put</strong></td>
+                            <td>Stay flat or go up</td>
+                            <td>Receive premium</td>
+                            <td>Keep premium</td>
+                            <td>Forced to buy stock at strike (could drop further)</td>
+                            <td>⚠️ Moderate — if you're willing to own the stock</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Beginner's Path -->
+                <div class="mermaid">
+                    graph TD
+                        A["🎓 Options Beginner?<br/>Start here"] --> B{"What's your goal?"}
+                        B -->|"Bet on a stock<br/>going UP"| C["📈 Buy a Call<br/>Defined risk<br/>Unlimited upside"]
+                        B -->|"Protect stock<br/>you own"| D["🛡️ Buy a Put<br/>Insurance against<br/>a drop"]
+                        B -->|"Earn income<br/>from stocks you own"| E["💰 Sell Covered Calls<br/>Collect premium<br/>Cap upside"]
+                        B -->|"Bet on a stock<br/>going DOWN"| F["📉 Buy a Put<br/>Defined risk<br/>Profit from decline"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style D fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style E fill:#8b5cf6,stroke:#7c3aed,color:#fff
+                        style F fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The Golden Rule for Beginners</h4>
+                    <p>When starting out with options, <strong>only use strategies with defined (limited) risk</strong>. That means buying calls, buying puts, and selling covered calls. Never sell naked options until you have significant experience and fully understand the risks. Many successful options traders use nothing more than these three basic strategies their entire careers.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Call option</strong></td>
+                            <td>The right to <strong>buy</strong> 100 shares at the strike price. Buy calls when bullish. Breakeven = strike + premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Put option</strong></td>
+                            <td>The right to <strong>sell</strong> 100 shares at the strike price. Buy puts when bearish or as insurance. Breakeven = strike − premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buyer vs. seller</strong></td>
+                            <td>Buyers have <strong>rights</strong> (limited risk). Sellers have <strong>obligations</strong> (potentially unlimited risk). The premium is the price of this asymmetry.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contract = 100 shares</strong></td>
+                            <td>One contract controls 100 shares. Multiply the quoted premium by 100 to get the actual dollar cost.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay</strong></td>
+                            <td>Options lose value every day. You must be right about <em>direction</em> and <em>timing</em>. Stocks don't have this problem.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Three purposes</strong></td>
+                            <td>Options exist for hedging (protection), speculation (leveraged bets), and income (selling premium). All three are legitimate uses.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Start with defined risk</strong></td>
+                            <td>Beginners should buy calls, buy puts, or sell covered calls. Avoid naked/uncovered positions until experienced.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of options fundamentals.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: A call option gives the holder the right to:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Sell 100 shares at the strike price</label>
+                        <label><input type="radio" name="q1" value="1"> Buy 100 shares at the strike price</label>
+                        <label><input type="radio" name="q1" value="2"> Borrow 100 shares from the broker</label>
+                        <label><input type="radio" name="q1" value="3"> Vote at the shareholder meeting</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 2: What is the maximum loss for someone who BUYS a put option?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> The premium paid for the option</label>
+                        <label><input type="radio" name="q2" value="1"> The full value of the underlying stock</label>
+                        <label><input type="radio" name="q2" value="2"> Unlimited — there's no cap on losses</label>
+                        <label><input type="radio" name="q2" value="3"> The strike price minus the stock price</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 3: You buy a call with a $50 strike price for a $3 premium. What is your breakeven?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> $50</label>
+                        <label><input type="radio" name="q3" value="1"> $47</label>
+                        <label><input type="radio" name="q3" value="2"> $53</label>
+                        <label><input type="radio" name="q3" value="3"> $3</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: Why is selling a "naked call" considered extremely risky?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> You might have to pay a large premium</label>
+                        <label><input type="radio" name="q4" value="1"> The option might expire worthless</label>
+                        <label><input type="radio" name="q4" value="2"> Time decay works against you</label>
+                        <label><input type="radio" name="q4" value="3"> The stock can rise without limit, creating unlimited potential losses</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: An investor owns 100 shares of a stock and wants to earn extra income without selling. Which strategy fits?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Buy a call option</label>
+                        <label><input type="radio" name="q5" value="1"> Sell a covered call</label>
+                        <label><input type="radio" name="q5" value="2"> Buy a put option</label>
+                        <label><input type="radio" name="q5" value="3"> Sell a naked put</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_08.html" class="btn btn-secondary">← Lesson 8: Building a Portfolio</a>
+                <a href="lesson_10.html" class="btn btn-primary">Lesson 10: Options Terminology →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

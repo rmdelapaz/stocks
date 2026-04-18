@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 14: Learn the long put strategy — when to buy puts, profit/loss diagrams, hedging with puts, puts vs short selling, and real-world examples.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 14: Buying Puts (Long Put) | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 4: Basic Options Strategies</a></li>
+            <li aria-current="page">Lesson 14: Buying Puts (Long Put)</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 4 · Lesson 14 of 23</p>
+                <h1>📉 Buying Puts (Long Put)</h1>
+                <p class="lead">The long put is the mirror image of the long call: you think a stock is going <em>down</em>, so you buy a put option for the right to sell shares at a set price. But puts aren't just for speculation — they're one of the most powerful <strong>hedging</strong> tools in an investor's toolkit. Whether you're betting on a decline or protecting a portfolio you already own, understanding puts is essential.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 4: Basic Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-long-put">What Is a Long Put?</a></li>
+                    <li><a href="#when-to-buy">When to Buy Puts</a></li>
+                    <li><a href="#anatomy-of-trade">Anatomy of a Long Put Trade</a></li>
+                    <li><a href="#profit-loss">Profit &amp; Loss at Expiration</a></li>
+                    <li><a href="#breakeven">Breakeven Calculation</a></li>
+                    <li><a href="#hedging">Hedging with Puts — Portfolio Insurance</a></li>
+                    <li><a href="#example-winning">Real-World Example: A Winning Trade</a></li>
+                    <li><a href="#example-losing">Real-World Example: A Losing Trade</a></li>
+                    <li><a href="#puts-vs-shorting">Puts vs. Short Selling</a></li>
+                    <li><a href="#managing-the-trade">Managing the Trade</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes with Long Puts</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is a Long Put -->
+            <section id="what-is-long-put" class="card">
+                <h2>📉 What Is a Long Put?</h2>
+
+                <p>A <strong>long put</strong> is the most straightforward bearish options strategy. You <em>buy</em> a put option, which gives you the <strong>right (but not the obligation)</strong> to sell 100 shares of the underlying stock at the strike price, on or before the expiration date.</p>
+
+                <p>Think of it this way: if a long call is a bet that a stock will go <em>up</em>, a long put is a bet that a stock will go <em>down</em>. But unlike short selling (which we'll compare later in this lesson), your risk is strictly limited to the premium you paid.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Bearish — you profit when the stock goes down</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Buy to open a put option</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>Substantial (strike price − premium paid) × 100. Maximized if stock goes to $0.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>Limited to the premium paid. This is your entire investment at risk.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven at expiration</strong></td>
+                            <td>Strike price − premium paid</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay effect</strong></td>
+                            <td>Works against you — the option loses value every day (negative theta)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatility effect</strong></td>
+                            <td>Rising IV helps you (positive vega). Falling IV hurts you.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Long Put Concept -->
+                <div class="mermaid">
+                    graph LR
+                        A["🤔 You believe<br/>stock will fall"] --> B["📉 Buy a Put Option<br/>Pay the premium"]
+                        B --> C{"Stock drops below<br/>breakeven?"}
+                        C -->|"Yes ✅"| D["💰 Profit!<br/>Gains increase as<br/>stock falls further"]
+                        C -->|"No ❌"| E["📈 Loss<br/>Max loss = premium paid<br/>Option expires worthless"]
+                        style A fill:#ef4444,stroke:#dc2626,color:#fff
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Calls vs. Puts — Quick Comparison</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Long Call (Lesson 13)</th>
+                                <th>Long Put (This Lesson)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Outlook</strong></td>
+                                <td>Bullish (stock goes up)</td>
+                                <td>Bearish (stock goes down)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Right granted</strong></td>
+                                <td>Right to <em>buy</em> shares at strike</td>
+                                <td>Right to <em>sell</em> shares at strike</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Breakeven</strong></td>
+                                <td>Strike + premium</td>
+                                <td>Strike − premium</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max profit</strong></td>
+                                <td>Unlimited</td>
+                                <td>(Strike − premium) × 100</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max loss</strong></td>
+                                <td>Premium paid</td>
+                                <td>Premium paid</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 2: When to Buy Puts -->
+            <section id="when-to-buy" class="card">
+                <h2>🎯 When to Buy Puts</h2>
+
+                <p>Puts serve two distinct purposes — <strong>speculation</strong> (betting a stock will fall) and <strong>hedging</strong> (protecting a stock you already own). The ideal conditions differ slightly for each use case.</p>
+
+                <h3>For Speculation (Bearish Bet)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condition</th>
+                            <th>Why It Matters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>You have a clear bearish thesis</strong></td>
+                            <td>A specific reason: bad earnings expected, broken support level, regulatory risk, overvaluation, sector downturn, product failure, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You expect the decline within a defined timeframe</strong></td>
+                            <td>Just like with calls, you need a timeline. "This company will fail eventually" isn't a trade — it's a prediction without an expiration date.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV is low to moderate</strong></td>
+                            <td>Cheap premiums = better entry. High IV means you're overpaying for the option, and if IV drops, your put loses value even if the stock falls.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You want defined risk</strong></td>
+                            <td>Unlike short selling (which has theoretically unlimited risk), your maximum loss is capped at the premium you paid.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>For Hedging (Portfolio Protection)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condition</th>
+                            <th>Why It Matters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>You own stock and want downside protection</strong></td>
+                            <td>Buying a put on a stock you own is like buying insurance. If the stock drops, the put increases in value, offsetting your losses.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market uncertainty is elevated</strong></td>
+                            <td>Elections, Fed decisions, geopolitical tensions, pandemic fears — any event that could cause a sudden decline.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You don't want to sell your stock</strong></td>
+                            <td>Maybe the stock has large unrealized gains and selling would trigger taxes. A put lets you stay invested while limiting downside.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You accept the cost of insurance</strong></td>
+                            <td>Hedging isn't free. The premium is the cost of protection. If the stock doesn't fall, you "lose" the premium — just like paying for homeowner's insurance on a house that didn't burn down.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>When NOT to Buy Puts</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Why It's a Bad Idea</th>
+                            <th>Better Alternative</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IV is very high (IVR &gt; 60%)</strong></td>
+                            <td>Puts are expensive when IV is high. Even if the stock drops, IV crush can eat your gains.</td>
+                            <td>Use a bear put spread (Lesson 17) to reduce vega exposure, or wait for IV to settle.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The stock is already in freefall</strong></td>
+                            <td>By the time everyone is panicking, puts are extremely expensive. IV spikes during selloffs, inflating premiums.</td>
+                            <td>Buy puts <em>before</em> panic, not during. If you missed it, consider spreads or wait for a bounce.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No specific timeline</strong></td>
+                            <td>Time decay works against you every day. "It'll crash someday" is not a trade plan.</td>
+                            <td>If you're long-term bearish, use LEAPS puts (Lesson 20) or simply avoid owning the stock.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strong uptrend with no reversal signals</strong></td>
+                            <td>"It's gone up too much, it has to come down" is the most expensive assumption in trading. Stocks can stay irrational longer than you can stay solvent.</td>
+                            <td>Wait for actual technical or fundamental deterioration before betting against a trend.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3: Anatomy of a Trade -->
+            <section id="anatomy-of-trade" class="card">
+                <h2>🔬 Anatomy of a Long Put Trade</h2>
+
+                <p>Let's walk through building a bearish put trade step by step, using the same disciplined thought process from Lesson 13.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Setup: You're Bearish on ABC</h4>
+                    <p><strong>Stock:</strong> ABC is trading at $80</p>
+                    <p><strong>Thesis:</strong> ABC just lost a major contract and has broken below its 200-day moving average. You expect a move to $68–$70 within the next 6 weeks.</p>
+                    <p><strong>IV Rank:</strong> 30% (low — premiums are reasonable)</p>
+                </div>
+
+                <h3>Trade Construction</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Decision</th>
+                            <th>Choice</th>
+                            <th>Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>50 days out</td>
+                            <td>Your thesis is ~6 weeks. Adding a buffer, 50 DTE gives a comfortable window. If the breakdown accelerates, you profit sooner.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>$80 (ATM)</td>
+                            <td>Delta ≈ −0.50. Balanced cost and probability. ATM puts offer the most liquidity and a ~50% probability of being ITM at expiration.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$4.00 per share ($400 per contract)</td>
+                            <td>This is your total risk. You cannot lose more than $400.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contracts</strong></td>
+                            <td>1 contract (100 shares of exposure)</td>
+                            <td>Start small. One contract gives you downside exposure on 100 shares of ABC.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Order type</strong></td>
+                            <td>Limit order at $4.00 (the mid price)</td>
+                            <td>Never use a market order. Place a limit at the mid and adjust if needed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Position Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Total cost (max loss)</strong></td>
+                            <td>$4.00 × 100 = <strong>$400</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven at expiration</strong></td>
+                            <td>$80 − $4.00 = <strong>$76.00</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>($80 − $4.00) × 100 = <strong>$7,600</strong> (if stock goes to $0 — theoretical)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit at $70</strong></td>
+                            <td>($76 breakeven − $70) × 100 = <strong>$600</strong> (150% return)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit at $68</strong></td>
+                            <td>($76 breakeven − $68) × 100 = <strong>$800</strong> (200% return)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Profit & Loss -->
+            <section id="profit-loss" class="card">
+                <h2>📊 Profit &amp; Loss at Expiration</h2>
+
+                <p>The P/L diagram for a long put is a mirror image of the long call — flat loss on the right (capped at premium paid), then a sharp downward slope of <em>profit</em> as the stock drops below the breakeven point. Think of it as the hockey stick flipped horizontally.</p>
+
+                <h3>P/L Table: $80 Strike Put, $4.00 Premium</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Option Intrinsic Value</th>
+                            <th>Profit / Loss per Share</th>
+                            <th>Profit / Loss per Contract</th>
+                            <th>Return on Investment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$60</td>
+                            <td>$20.00</td>
+                            <td>+$16.00</td>
+                            <td><strong>+$1,600</strong></td>
+                            <td>+400%</td>
+                        </tr>
+                        <tr>
+                            <td>$65</td>
+                            <td>$15.00</td>
+                            <td>+$11.00</td>
+                            <td><strong>+$1,100</strong></td>
+                            <td>+275%</td>
+                        </tr>
+                        <tr>
+                            <td>$68</td>
+                            <td>$12.00</td>
+                            <td>+$8.00</td>
+                            <td><strong>+$800</strong></td>
+                            <td>+200%</td>
+                        </tr>
+                        <tr>
+                            <td>$72</td>
+                            <td>$8.00</td>
+                            <td>+$4.00</td>
+                            <td><strong>+$400</strong></td>
+                            <td>+100%</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$76 (breakeven)</td>
+                            <td>$4.00</td>
+                            <td>$0.00</td>
+                            <td><strong>$0</strong></td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td>$78</td>
+                            <td>$2.00</td>
+                            <td>−$2.00</td>
+                            <td><strong>−$200</strong></td>
+                            <td>−50%</td>
+                        </tr>
+                        <tr>
+                            <td>$80 (strike)</td>
+                            <td>$0.00</td>
+                            <td>−$4.00</td>
+                            <td><strong>−$400</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$85</td>
+                            <td>$0.00</td>
+                            <td>−$4.00</td>
+                            <td><strong>−$400</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$90</td>
+                            <td>$0.00</td>
+                            <td>−$4.00</td>
+                            <td><strong>−$400</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                        <tr>
+                            <td>$100</td>
+                            <td>$0.00</td>
+                            <td>−$4.00</td>
+                            <td><strong>−$400</strong></td>
+                            <td>−100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Asymmetric Payoff — Flipped</h4>
+                    <p>Notice the same attractive asymmetry from long calls, but in reverse: your loss is capped at $400 no matter how far the stock <em>rises</em>, but your profit grows dollar-for-dollar with every point below breakeven. At $60, you've quadrupled your money. At $90 or $100, you've lost the same $400 as at $80. The key difference from calls: <strong>a stock can only fall to $0</strong>, so your maximum profit is theoretically capped (though a 100% decline would be extraordinarily rare). In practice, even a 15–25% drop generates huge returns on a long put.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Breakeven -->
+            <section id="breakeven" class="card">
+                <h2>🎯 Breakeven Calculation</h2>
+
+                <p>For a long put, the breakeven is <em>below</em> the strike price — the stock has to fall far enough to cover the premium you paid.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Formula</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Breakeven = Strike Price − Premium Paid</strong></td>
+                            <td>For our example: $80 − $4.00 = <strong>$76.00</strong>. The stock must fall 5% just for you to break even.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Breakeven as a Reality Check</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Strike</th>
+                            <th>Premium</th>
+                            <th>Breakeven</th>
+                            <th>Required Move</th>
+                            <th>Realistic?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ATM put, moderate IV</strong></td>
+                            <td>$80</td>
+                            <td>$4.00</td>
+                            <td>$76</td>
+                            <td>−5% in 50 days</td>
+                            <td>✅ Reasonable for a stock showing weakness</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OTM put, moderate IV</strong></td>
+                            <td>$72</td>
+                            <td>$1.80</td>
+                            <td>$70.20</td>
+                            <td>−12.3% in 50 days</td>
+                            <td>⚠️ Possible during a selloff, but needs a sharp move</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Far OTM put, low IV</strong></td>
+                            <td>$65</td>
+                            <td>$0.80</td>
+                            <td>$64.20</td>
+                            <td>−19.8% in 50 days</td>
+                            <td>🚩 Very unlikely absent a crisis — "crash insurance"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM put, high IV</strong></td>
+                            <td>$80</td>
+                            <td>$7.50</td>
+                            <td>$72.50</td>
+                            <td>−9.4% in 50 days</td>
+                            <td>⚠️ Expensive — IV is inflated. A big drop is already priced in.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The "Crash Insurance" Trap</h4>
+                    <p>Far OTM puts are cheap in absolute dollars, which makes them tempting as "portfolio insurance." But they have an extremely low probability of paying off. Buying far OTM puts month after month as insurance will slowly bleed your portfolio. If you want ongoing protection, consider puts closer to ATM with longer expirations — or look at collar strategies (Lesson 16) that partially offset the insurance cost.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Hedging with Puts -->
+            <section id="hedging" class="card">
+                <h2>🛡️ Hedging with Puts — Portfolio Insurance</h2>
+
+                <p>This is where puts truly shine and where they differ most from long calls. A long call is almost always a speculative trade. A long put can be <em>either</em> speculative (betting on a decline) or <strong>protective</strong> (insurance for stock you own). Let's focus on the hedging use case.</p>
+
+                <h3>How a Protective Put Works</h3>
+
+                <p>Imagine you own 100 shares of XYZ at $100 ($10,000 position). You're long-term bullish but worried about a potential pullback over the next 3 months. You buy a $95 put for $3.00 ($300).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Stock Position</th>
+                            <th>Put Position</th>
+                            <th>Net Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock rises to $115</strong></td>
+                            <td>+$1,500 gain</td>
+                            <td>−$300 (put expires worthless)</td>
+                            <td><strong>+$1,200 net gain</strong>. The put was "wasted" like unused insurance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock stays at $100</strong></td>
+                            <td>$0</td>
+                            <td>−$300 (put expires worthless)</td>
+                            <td><strong>−$300 net loss</strong>. You paid for insurance you didn't need.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock drops to $85</strong></td>
+                            <td>−$1,500 loss</td>
+                            <td>+$700 gain ($95 − $85 − $3 premium) × 100</td>
+                            <td><strong>−$800 net loss</strong> (instead of −$1,500 without the put)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock drops to $70</strong></td>
+                            <td>−$3,000 loss</td>
+                            <td>+$2,200 gain ($95 − $70 − $3 premium) × 100</td>
+                            <td><strong>−$800 net loss</strong> (instead of −$3,000 without the put)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Insurance Floor</h4>
+                    <p>Notice the last two rows: whether the stock drops to $85 or $70, your maximum loss is capped at $800. That's because the $95 put creates a <strong>floor</strong> under your position. Your worst-case loss = (stock price − put strike + premium paid) × 100 = ($100 − $95 + $3) × 100 = $800. Below $95, every dollar the stock drops, the put gains a dollar — they cancel out. This is exactly how insurance works: you pay a known, small cost (the premium) to cap an unknown, potentially large loss.</p>
+                </div>
+
+                <!-- Mermaid: Hedging Decision -->
+                <div class="mermaid">
+                    graph TD
+                        A["🏠 You own 100 shares<br/>of XYZ at $100"] --> B{"Worried about<br/>a near-term decline?"}
+                        B -->|"No"| C["Hold shares<br/>No action needed"]
+                        B -->|"Yes"| D{"Willing to pay<br/>for protection?"}
+                        D -->|"No"| E["Accept the risk<br/>or reduce position"]
+                        D -->|"Yes"| F["🛡️ Buy a protective put<br/>Choose strike & expiration"]
+                        F --> G["Strike = your 'deductible'<br/>Lower strike = cheaper premium<br/>but more risk before coverage kicks in"]
+                        style A fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style F fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <h3>Choosing the Right Strike for Hedging</h3>
+
+                <p>Think of the put's strike price like an insurance deductible. A higher strike (closer to the current stock price) gives you more protection but costs more. A lower strike is cheaper but means you absorb more loss before the protection kicks in.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strike Choice</th>
+                            <th>Premium</th>
+                            <th>"Deductible"</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ATM ($100)</strong></td>
+                            <td>~$5.00 ($500)</td>
+                            <td>Very small — protected almost immediately</td>
+                            <td>Maximum protection. Use when you're very concerned about a near-term risk.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5% OTM ($95)</strong></td>
+                            <td>~$3.00 ($300)</td>
+                            <td>Absorb the first 5% decline</td>
+                            <td>Balanced. The most common hedge — protects against a significant drop while keeping costs reasonable.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10% OTM ($90)</strong></td>
+                            <td>~$1.50 ($150)</td>
+                            <td>Absorb the first 10% decline</td>
+                            <td>Disaster insurance only. Won't help with a normal pullback, but saves you in a crash.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 7: Winning Example -->
+            <section id="example-winning" class="card">
+                <h2>✅ Real-World Example: A Winning Trade</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Speculative Put on an Overvalued Stock</h4>
+                    <p><strong>Stock:</strong> HYPE Corp at $120. Trades at a P/E of 85x with decelerating revenue growth. Just lost a key partnership. Broke below its 50-day moving average.</p>
+                    <p><strong>Thesis:</strong> Fundamental overvaluation + technical breakdown. Target: $100–$105 within 8 weeks.</p>
+                    <p><strong>IV Rank:</strong> 32% (moderate-low — puts are fairly priced)</p>
+                </div>
+
+                <h3>Trade Execution</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Buy 1 HYPE $120 put, 55 days to expiration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium paid</strong></td>
+                            <td>$5.50 per share ($550 total)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Delta</strong></td>
+                            <td>−0.48</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$120 − $5.50 = $114.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Happened</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Stock Price</th>
+                            <th>Option Value</th>
+                            <th>P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Day 0 (entry)</strong></td>
+                            <td>$120.00</td>
+                            <td>$5.50</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 10 (analyst downgrade)</strong></td>
+                            <td>$113.00</td>
+                            <td>$9.40</td>
+                            <td>+$390 (+71%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 22 (selling accelerates)</strong></td>
+                            <td>$105.00</td>
+                            <td>$16.20</td>
+                            <td>+$1,070 (+195%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 28 (hits target — exit)</strong></td>
+                            <td>$102.00</td>
+                            <td>$18.80</td>
+                            <td><strong>+$1,330 (+242%)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Why This Trade Worked</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>How It Helped</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Multi-factor thesis</strong></td>
+                            <td>Both fundamental (overvaluation, lost partnership) and technical (broken MA) evidence pointed bearish. Not just "it went up too much."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low IV at entry</strong></td>
+                            <td>Premiums were reasonable. As the stock sold off, IV actually increased — adding vega gains on top of delta gains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adequate time</strong></td>
+                            <td>55 DTE gave plenty of room. The move happened in 28 days, well before theta became a major drag.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disciplined exit</strong></td>
+                            <td>Sold at the target ($100–$105 zone) rather than holding for a potential $90 or lower. Captured 242% and moved on.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 8: Losing Example -->
+            <section id="example-losing" class="card">
+                <h2>❌ Real-World Example: A Losing Trade</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Fighting the Trend</h4>
+                    <p><strong>Stock:</strong> BULL Inc at $200. In a strong uptrend for 6 months. Just hit an all-time high. You think it's "due for a pullback." No fundamental or technical evidence of weakness — just a feeling.</p>
+                    <p><strong>Thesis:</strong> "It can't keep going up like this."</p>
+                </div>
+
+                <h3>Trade Execution</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Buy 1 BULL $195 put (slightly OTM), 30 days to expiration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium paid</strong></td>
+                            <td>$4.50 per share ($450 total)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$195 − $4.50 = $190.50 (stock needs to drop 4.75%)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Happened</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th>Stock Price</th>
+                            <th>Option Value</th>
+                            <th>P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Day 0 (entry)</strong></td>
+                            <td>$200.00</td>
+                            <td>$4.50</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 7 (stock barely moves)</strong></td>
+                            <td>$201.50</td>
+                            <td>$3.10</td>
+                            <td>−$140 (−31%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 15 (rally continues)</strong></td>
+                            <td>$208.00</td>
+                            <td>$1.20</td>
+                            <td>−$330 (−73%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 25 (slight dip, but too late)</strong></td>
+                            <td>$205.00</td>
+                            <td>$0.30</td>
+                            <td>−$420 (−93%)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 30 (expiration)</strong></td>
+                            <td>$207.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$450 (−100%)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What Went Wrong</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"It has to come down" is not a thesis</strong></td>
+                            <td>There was no fundamental weakness, no technical breakdown, no catalyst. Just a feeling that a stock at all-time highs was "too high." Stocks at all-time highs tend to keep going higher — that's what momentum means.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fighting the trend</strong></td>
+                            <td>BULL was in a strong, sustained uptrend. The trend is your friend, and betting against it requires specific evidence, not intuition.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Too short an expiration (30 DTE)</strong></td>
+                            <td>Even if a pullback eventually happened, 30 days wasn't enough time. Theta ate the position alive while the stock drifted higher.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No stop-loss</strong></td>
+                            <td>The position was down 73% by Day 15. A 50% stop-loss on Day 10 would have saved ~$100.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Contrarian Trap</h4>
+                    <p>It <em>feels</em> smart to bet against something that's gone up a lot. After all, "what goes up must come down," right? But markets don't follow Newton's laws. Strong stocks can stay strong for months or years beyond what feels rational. <strong>Only buy puts when you have specific evidence of a decline — not when you have a vague sense that "it's gone up too much."</strong> Contrarian trading works, but only when backed by data, not gut feelings.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Puts vs Shorting -->
+            <section id="puts-vs-shorting" class="card">
+                <h2>📊 Puts vs. Short Selling</h2>
+
+                <p>Both long puts and short selling profit from a stock decline. But they differ dramatically in risk, mechanics, and suitability. Understanding the differences is critical for choosing the right tool.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Buy a Put</th>
+                            <th>Short Sell the Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>How it works</strong></td>
+                            <td>Buy the right to sell shares at the strike price</td>
+                            <td>Borrow shares and sell them, hoping to buy them back cheaper</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td><strong>Limited</strong> — premium paid only</td>
+                            <td><strong>Unlimited</strong> — if the stock rises, your losses are theoretically infinite</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>(Strike − premium) × 100. Capped at stock going to $0.</td>
+                            <td>(Short price × shares). Also capped at stock going to $0.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital required</strong></td>
+                            <td>Just the premium ($400 in our example)</td>
+                            <td>Margin account required. Must post 50%+ of the position value. Often $5,000+ in margin.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margin calls</strong></td>
+                            <td>None — you've paid in full</td>
+                            <td>Yes — if the stock rises, your broker demands more collateral. You can be forced to close at the worst time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Borrowing costs</strong></td>
+                            <td>None</td>
+                            <td>You pay a borrow fee (can be 1–50%+ annually for hard-to-borrow stocks)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>Not your concern</td>
+                            <td>You must <em>pay</em> dividends to the lender. Short a stock that pays a $2 dividend? You owe $200 per 100 shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time limit</strong></td>
+                            <td>Expires on a set date</td>
+                            <td>No expiration — but borrow can be recalled at any time</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Short squeeze risk</strong></td>
+                            <td>None — you can only lose the premium</td>
+                            <td>Severe — if the stock rockets, short sellers panic-buy, driving it even higher</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Account requirements</strong></td>
+                            <td>Options approval (usually Level 2+)</td>
+                            <td>Margin account + short selling approval</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best for</strong></td>
+                            <td>Defined-risk bearish bets, hedging, event-driven declines</td>
+                            <td>Longer-term bearish positions, income from borrow fees, paired trades</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Why Most Retail Traders Prefer Puts</h4>
+                    <p>For most individual investors, long puts are far safer than short selling. The defined risk (you can't lose more than the premium), no margin calls, no borrow fees, and no short squeeze exposure make puts the cleaner choice. Short selling has its place — particularly for professional traders running hedged portfolios — but for a directional bearish bet, <strong>buying a put gives you the same profit potential with dramatically less risk.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 10: Managing the Trade -->
+            <section id="managing-the-trade" class="card">
+                <h2>🛠️ Managing the Trade</h2>
+
+                <p>Managing a long put is similar to managing a long call — the same core principles apply. Let's tailor them to the bearish side.</p>
+
+                <h3>Exit Strategies</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>When to Use</th>
+                            <th>How It Works</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Take profit at target</strong></td>
+                            <td>Stock reaches your downside price target</td>
+                            <td>Sell the put to close. Don't wait for "more" — stocks can bounce violently from oversold conditions. Capture the gain at your target.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time-based exit</strong></td>
+                            <td>30 DTE remaining</td>
+                            <td>If the stock hasn't fallen meaningfully by 30 DTE, consider closing. Theta accelerates rapidly from here. Salvage what value remains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stop-loss at 50%</strong></td>
+                            <td>Option loses half its value</td>
+                            <td>If your $4.00 put drops to $2.00, exit. You've preserved $200 that would otherwise melt away. A 50% stop is a common rule for long options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thesis invalidated</strong></td>
+                            <td>Bearish catalyst no longer holds</td>
+                            <td>If the company announces great news, a new contract, or a buyout rumor — exit immediately. The reason for the trade is gone.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roll the position</strong></td>
+                            <td>Still bearish but running low on time</td>
+                            <td>Sell the current put, buy a new one with a later expiration. Resets the theta clock but costs additional premium.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Put Trade Management -->
+                <div class="mermaid">
+                    graph TD
+                        A["📉 You own a long put"] --> B{"Check daily:<br/>Has anything changed?"}
+                        B -->|"Stock hit downside target"| C["✅ Sell to close<br/>Take the win"]
+                        B -->|"Thesis still intact"| D{"How much time left?"}
+                        D -->|"> 30 DTE"| E["Hold and monitor"]
+                        D -->|"< 30 DTE"| F["⚠️ Consider closing<br/>Theta is accelerating"]
+                        B -->|"Down 50%"| G["🛑 Stop-loss exit<br/>Preserve remaining capital"]
+                        B -->|"Bullish reversal / thesis broken"| H["❌ Exit immediately<br/>Regardless of P/L"]
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#ef4444,stroke:#dc2626,color:#fff
+                        style H fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Special Note: Puts During Panic Selloffs</h4>
+                    <p>If the stock crashes hard and fast (down 15%+ in a few days), you may be sitting on a huge unrealized gain. This is the most dangerous moment — your natural instinct will be to hold for even more profit. But sharp selloffs often produce equally sharp <strong>snap-back rallies</strong>. Consider taking at least partial profits (sell half your position) to lock in gains while keeping some exposure in case the decline continues. Greed during a crash can turn a winning trade into a breakeven or losing one.</p>
+                </div>
+            </section>
+
+            <!-- Section 11: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes with Long Puts</h2>
+
+                <p>Many of these overlap with long call mistakes (Lesson 13), but some are unique to bearish trading.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"It's gone up too much"</strong></td>
+                            <td>Contrarian bias. The human brain looks for reversals, even when the trend is strong. Stocks at all-time highs tend to keep going higher.</td>
+                            <td>Demand specific evidence: broken support, fundamental deterioration, insider selling, sector rotation. "Too high" is not evidence.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buying puts after the crash</strong></td>
+                            <td>After a big drop, it feels like it'll keep going. But puts are now expensive (IV spikes during selloffs) and much of the move is already done.</td>
+                            <td>Buy puts <em>before</em> the decline, when IV is low and premiums are cheap. If you missed the move, wait for a bounce to re-enter.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holding through a bounce</strong></td>
+                            <td>"It's just a dead cat bounce, it'll keep falling." Maybe, but bounces can be violent and erase your gains. A 3-day rally can destroy a week of put profits.</td>
+                            <td>Take partial profits on sharp declines. Use trailing stops. Don't let big winners become losers.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Far OTM "lottery" puts</strong></td>
+                            <td>They're cheap! But they almost never pay off. You're betting on a crash-level move.</td>
+                            <td>Use ATM or slightly OTM puts (delta −0.30 to −0.50). Pay more per contract but have a realistic probability of profit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring IV (especially on meme stocks)</strong></td>
+                            <td>Volatile stocks have expensive options. Buying puts on a stock with 100%+ IV means you need a massive decline just to break even.</td>
+                            <td>Check IV Rank before buying. If IVR is above 50%, consider a bear put spread (Lesson 17) instead.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Using puts as a permanent hedge</strong></td>
+                            <td>Rolling puts month after month as "portfolio insurance" slowly drains your returns. Over time, the cost of insurance can exceed the losses it prevents.</td>
+                            <td>Use puts tactically — during specific risk periods. For ongoing protection, consider collars (Lesson 16) or simply hold more cash/bonds.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emotional revenge trading</strong></td>
+                            <td>A stock burned you, so you buy puts to "get back at it." Revenge trading is one of the most reliable ways to compound losses.</td>
+                            <td>Step away after a loss. Come back with a clear thesis, not an emotional grudge. The market doesn't know or care about your feelings.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Long put basics</strong></td>
+                            <td>Buy a put when bearish. Max loss = premium paid. Max profit = (strike − premium) × 100. Breakeven = strike − premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Two use cases</strong></td>
+                            <td><strong>Speculation:</strong> directional bet on a decline. <strong>Hedging:</strong> insurance for stock you own. Same instrument, different purpose.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>When to buy</strong></td>
+                            <td>Clear bearish thesis + defined timeframe + low-to-moderate IV. Avoid buying after crashes (IV is inflated) or fighting strong uptrends without evidence.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hedging power</strong></td>
+                            <td>A protective put creates a "floor" under your stock position. Your max loss is defined and capped. The trade-off is the premium cost.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Puts vs. short selling</strong></td>
+                            <td>Puts: defined risk, no margin calls, no borrow fees. Short selling: unlimited risk, margin calls, borrow costs. For most retail traders, puts are the better choice.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trade management</strong></td>
+                            <td>Same framework as calls: pre-plan profit target, 50% stop-loss, 30 DTE time exit. Take partial profits on sharp declines to protect against snap-back rallies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biggest mistakes</strong></td>
+                            <td>Fighting trends without evidence, buying after the crash, holding through bounces, far OTM "lottery" puts, ignoring IV, revenge trading.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of the long put strategy.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: You buy a $60 strike put for $3.50. What is your breakeven at expiration?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $63.50</label>
+                        <label><input type="radio" name="q1" value="1"> $56.50</label>
+                        <label><input type="radio" name="q1" value="2"> $60.00</label>
+                        <label><input type="radio" name="q1" value="3"> $53.50</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 2: What is the maximum profit on a long put with a $50 strike bought for $4.00?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Unlimited</label>
+                        <label><input type="radio" name="q2" value="1"> $5,000 (the stock goes to $0)</label>
+                        <label><input type="radio" name="q2" value="2"> $4,600 — ($50 − $4) × 100</label>
+                        <label><input type="radio" name="q2" value="3"> $400 — the premium paid</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: You own 100 shares of a stock at $100 and buy a $95 put for $3.00. If the stock drops to $80 at expiration, what is your net loss?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> $800 — the stock loss is offset by the put gain, minus the premium</label>
+                        <label><input type="radio" name="q3" value="1"> $2,000 — just the stock loss from $100 to $80</label>
+                        <label><input type="radio" name="q3" value="2"> $300 — just the put premium</label>
+                        <label><input type="radio" name="q3" value="3"> $500 — the deductible only</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: Compared to short selling, buying a long put has which key advantage?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Higher profit potential</label>
+                        <label><input type="radio" name="q4" value="1"> No time limit on the position</label>
+                        <label><input type="radio" name="q4" value="2"> Lower cost in all scenarios</label>
+                        <label><input type="radio" name="q4" value="3"> Risk is limited to the premium paid — no margin calls or unlimited losses</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: Which is the WORST time to buy a speculative long put?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> IV is low, the stock just broke below its 200-day moving average, and you have 55 DTE</label>
+                        <label><input type="radio" name="q5" value="1"> IV is extremely high after a 15% crash, and you're buying weekly puts because "it'll keep dropping"</label>
+                        <label><input type="radio" name="q5" value="2"> IV is moderate, earnings missed expectations, and you have 50 DTE</label>
+                        <label><input type="radio" name="q5" value="3"> IV is low, the company just lost a major contract, and you have 60 DTE</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_13.html" class="btn btn-secondary">← Lesson 13: Buying Calls (Long Call)</a>
+                <a href="lesson_15.html" class="btn btn-primary">Lesson 15: Covered Calls →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

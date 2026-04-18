@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 20: Learn LEAPS — Long-Term Equity Anticipation Securities. Use deep ITM calls as stock replacement, leverage long-term investing with options, and understand when LEAPS beat buying shares outright.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 20: LEAPS &amp; Long-Term Options Investing | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 5: Advanced Options Strategies</a></li>
+            <li aria-current="page">Lesson 20: LEAPS &amp; Long-Term Options</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 5 · Lesson 20 of 23</p>
+                <h1>📅 LEAPS &amp; Long-Term Options Investing</h1>
+                <p class="lead">Every options strategy so far has focused on short-term trades — 30 to 45 days, maybe 60. But what if you're bullish on a stock for the <em>next two years</em>? <strong>LEAPS</strong> (Long-Term Equity Anticipation Securities) are options with expiration dates one to three years in the future. They let you control 100 shares of a stock for a fraction of the cost of buying shares outright — making them a powerful tool for long-term investors who want leverage without margin accounts. LEAPS blur the line between options trading and investing.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Advanced</span>
+                    <span>📅 Module 5: Advanced Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-are-leaps">What Are LEAPS?</a></li>
+                    <li><a href="#leaps-vs-short">LEAPS vs. Short-Term Options</a></li>
+                    <li><a href="#stock-replacement">The Stock Replacement Strategy</a></li>
+                    <li><a href="#stock-replacement-example">Real-World Example: Stock Replacement</a></li>
+                    <li><a href="#choosing-strikes">Choosing the Right Strike Price</a></li>
+                    <li><a href="#time-decay">Time Decay and LEAPS</a></li>
+                    <li><a href="#rolling-leaps">Rolling LEAPS Forward</a></li>
+                    <li><a href="#leaps-puts">LEAPS Puts: Long-Term Hedging</a></li>
+                    <li><a href="#leaps-vs-shares">LEAPS vs. Shares: Complete Comparison</a></li>
+                    <li><a href="#when-to-use">When to Use LEAPS</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Are LEAPS -->
+            <section id="what-are-leaps" class="card">
+                <h2>📅 What Are LEAPS?</h2>
+
+                <p><strong>LEAPS</strong> are simply options with expiration dates more than one year away. They work exactly like regular options — same rights, same obligations, same Greeks — but the long time horizon changes how they behave and how traders use them.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Regular Options</th>
+                            <th>LEAPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>Days to months (typically 7–90 DTE)</td>
+                            <td>1–3 years out (365–1,095 DTE)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay (theta)</strong></td>
+                            <td>Rapid — accelerates as expiration approaches</td>
+                            <td>Slow — barely noticeable day-to-day for the first year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primary use</strong></td>
+                            <td>Short-term trades, income generation, hedging</td>
+                            <td>Long-term bullish positions, stock replacement, portfolio hedging</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium cost</strong></td>
+                            <td>Lower (less time value)</td>
+                            <td>Higher (more time value) — but still far less than buying shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Delta behavior</strong></td>
+                            <td>Changes rapidly as stock moves (high gamma)</td>
+                            <td>More stable — deep ITM LEAPS have delta near 0.80–0.90, behaving almost like stock</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 LEAPS Availability</h4>
+                    <p>Not all stocks have LEAPS — typically only liquid, large-cap stocks and major ETFs. LEAPS are usually issued in January expirations (e.g., January 2028, January 2029). As time passes and a LEAPS contract gets within 9 months of expiration, it's no longer technically a LEAPS — it becomes a regular long-dated option. But the strategy doesn't change just because of the label.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: LEAPS vs Short-Term -->
+            <section id="leaps-vs-short" class="card">
+                <h2>⏱️ LEAPS vs. Short-Term Options</h2>
+
+                <p>Understanding why LEAPS behave differently from short-term options is critical to using them properly.</p>
+
+                <h3>The Time Value Curve</h3>
+
+                <p>Time value doesn't decay linearly — it decays proportionally to the <strong>square root of time</strong>. This means:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time to Expiration</th>
+                            <th>Relative Time Value</th>
+                            <th>Daily Theta Decay</th>
+                            <th>Implication</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>2 years (730 days)</strong></td>
+                            <td>~100% (baseline)</td>
+                            <td>Very small — pennies per day</td>
+                            <td>You can hold for months with minimal time decay cost</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 year (365 days)</strong></td>
+                            <td>~71%</td>
+                            <td>Small — still manageable</td>
+                            <td>Lost ~29% of original time value over the first year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6 months (180 days)</strong></td>
+                            <td>~50%</td>
+                            <td>Moderate — starting to matter</td>
+                            <td>Half the time value gone — consider rolling or closing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3 months (90 days)</strong></td>
+                            <td>~35%</td>
+                            <td>Accelerating rapidly</td>
+                            <td>Time decay is now working against you hard</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 month (30 days)</strong></td>
+                            <td>~20%</td>
+                            <td>Aggressive — bleeding daily</td>
+                            <td>If you're still holding a LEAPS here, you waited too long to roll</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Key Insight: Buy Time When It's Cheap</h4>
+                    <p>Going from 2 years to 1 year costs you ~29% of the time value. Going from 3 months to expiration costs you ~35%. <strong>The first year of a 2-year LEAPS is "cheap" time — you lose relatively little to decay. The last 3 months are "expensive" time — decay accelerates dramatically.</strong> This is why smart LEAPS traders buy 2-year options and roll them forward when they hit 6–9 months remaining. You're always holding the "cheap" part of the time curve and never the "expensive" end.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Stock Replacement -->
+            <section id="stock-replacement" class="card">
+                <h2>🔄 The Stock Replacement Strategy</h2>
+
+                <p>The most popular LEAPS strategy is <strong>stock replacement</strong> — buying a deep in-the-money (ITM) LEAPS call instead of buying 100 shares. The deep ITM call behaves almost identically to owning stock, but costs a fraction of the price.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Buying 100 Shares</th>
+                            <th>Deep ITM LEAPS Call</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>Full share price × 100 (e.g., $100 stock = $10,000)</td>
+                            <td>Premium only (e.g., $25 premium = $2,500)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upside participation</strong></td>
+                            <td>$1 for $1 (delta = 1.0)</td>
+                            <td>Nearly $1 for $1 (delta = 0.80–0.90 for deep ITM)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Downside risk</strong></td>
+                            <td>Full stock-to-zero risk ($10,000)</td>
+                            <td>Limited to premium paid ($2,500) — no matter how far the stock drops</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>Yes — you receive dividends</td>
+                            <td>No — LEAPS holders don't receive dividends</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Voting rights</strong></td>
+                            <td>Yes</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time limit</strong></td>
+                            <td>None — hold indefinitely</td>
+                            <td>Expires — must be rolled or exercised before expiration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leverage</strong></td>
+                            <td>1:1 (no leverage)</td>
+                            <td>~4:1 in this example ($10,000 exposure for $2,500)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Why Deep ITM?</h4>
+                    <p>For stock replacement, you want a LEAPS call with a <strong>delta of 0.80 or higher</strong> — typically 15–20% in the money. Why so deep? Because high delta means the LEAPS moves nearly dollar-for-dollar with the stock. An ATM LEAPS (delta ~0.55) only captures 55 cents of every $1 move — that's not a stock replacement, it's a bet. Deep ITM LEAPS also have the <strong>highest proportion of intrinsic value</strong> (real value) vs. extrinsic value (time value), which means you're paying less for "air" and more for actual stock exposure.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Stock Replacement Example -->
+            <section id="stock-replacement-example" class="card">
+                <h2>✅ Real-World Example: Stock Replacement</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Long-Term Bullish on GROWTH Corp</h4>
+                    <p><strong>Stock:</strong> GROWTH Corp at $150. Strong revenue growth, expanding market, you believe the stock will reach $180–$200 within 18 months. You have $15,000 to invest.</p>
+                </div>
+
+                <h3>Option A: Buy 100 Shares</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>$15,000 (100 shares × $150)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock reaches $190</strong></td>
+                            <td>Profit: $4,000 (26.7% return)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock drops to $120</strong></td>
+                            <td>Loss: $3,000 (20% loss)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital at risk</strong></td>
+                            <td>$15,000 (stock could go to $0)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Option B: Buy 1 Deep ITM LEAPS Call</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Contract</strong></td>
+                            <td>$120 strike call, January 2028 expiration (22 months out)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$38.00 ($3,800 total). Intrinsic value: $30. Extrinsic (time) value: $8.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Delta</strong></td>
+                            <td>0.85 (moves $0.85 for every $1 the stock moves)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock reaches $190</strong></td>
+                            <td>LEAPS value: ~$72 ($70 intrinsic + ~$2 time value). Profit: ~$3,400 (<strong>89.5% return</strong>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock drops to $120</strong></td>
+                            <td>LEAPS value: ~$6 (time value only — $0 intrinsic). Loss: ~$3,200 (84% loss)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital at risk</strong></td>
+                            <td>$3,800 (maximum possible loss, no matter what)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Option C: Buy 3 LEAPS (Leveraged Position)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>3 × $3,800 = $11,400 (still less than 100 shares)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exposure</strong></td>
+                            <td>300 shares worth of upside (3 contracts × 100 shares each)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock reaches $190</strong></td>
+                            <td>Profit: ~$10,200 (<strong>89.5% return — on 3× the exposure</strong>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock drops to $120</strong></td>
+                            <td>Loss: ~$9,600 (but max loss is $11,400 — still less than 100 shares' $15,000 risk)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Remaining cash</strong></td>
+                            <td>$3,600 (earning interest in a money market)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Power of LEAPS Leverage</h4>
+                    <p>With Option C, you control 300 shares of exposure for $11,400 instead of $45,000 (300 × $150). Your max loss is $11,400 vs. $45,000. If you're right, you earn $10,200 instead of $4,000. If you're wrong, you can't lose more than $11,400 — whereas owning 300 shares risks $45,000. <strong>LEAPS give you asymmetric risk: magnified upside with capped downside.</strong> The tradeoff? No dividends, an expiration date you must manage, and the $8 of time value per contract that you'll lose to time decay.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Choosing Strikes -->
+            <section id="choosing-strikes" class="card">
+                <h2>🎯 Choosing the Right Strike Price</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strike Selection</th>
+                            <th>Delta</th>
+                            <th>Cost</th>
+                            <th>Intrinsic vs. Extrinsic</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Deep ITM (20%+ below stock price)</strong></td>
+                            <td>0.85–0.95</td>
+                            <td>Highest</td>
+                            <td>Mostly intrinsic value. Very little time premium "wasted."</td>
+                            <td><strong>Stock replacement.</strong> Behaves most like owning shares. Least affected by time decay as a percentage of value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderately ITM (10% below stock price)</strong></td>
+                            <td>0.70–0.85</td>
+                            <td>Moderate</td>
+                            <td>Mix of intrinsic and extrinsic. More leverage than deep ITM.</td>
+                            <td>Balanced approach. Good leverage with reasonable stock-like behavior.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM (at current stock price)</strong></td>
+                            <td>0.50–0.60</td>
+                            <td>Lower</td>
+                            <td>Almost entirely extrinsic (time) value. Maximum leverage.</td>
+                            <td>Speculative — you're paying mostly for time. High percentage loss if stock doesn't move.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OTM (above current stock price)</strong></td>
+                            <td>0.20–0.40</td>
+                            <td>Cheapest</td>
+                            <td>100% extrinsic value. Maximum leverage but maximum risk.</td>
+                            <td><strong>Not recommended for LEAPS.</strong> You're betting on a large move. If the stock doesn't reach the strike, you lose everything.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Strike Selection Guide -->
+                <div class="mermaid">
+                    graph TD
+                        A["🎯 Choosing a LEAPS Strike"] --> B{"What's your goal?"}
+                        B -->|"Replace stock ownership"| C["Deep ITM<br/>Delta 0.85+<br/>20%+ below stock price"]
+                        B -->|"Leveraged long-term bet"| D["Moderately ITM<br/>Delta 0.70–0.85<br/>10% below stock price"]
+                        B -->|"Maximum leverage / speculative"| E["ATM<br/>Delta ~0.55<br/>At current price"]
+                        C --> F["✅ Best for most investors<br/>Lowest time decay cost<br/>Most stock-like behavior"]
+                        D --> G["⚠️ More leverage<br/>Moderate time decay risk<br/>Good balance"]
+                        E --> H["❌ High time decay risk<br/>Loses value fast if stock<br/>moves sideways"]
+                        style F fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#f59e0b,stroke:#d97706,color:#fff
+                        style H fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The "80 Delta" Rule of Thumb</h4>
+                    <p>For stock replacement, target a <strong>delta of 0.80 or higher</strong>. This ensures: (1) your LEAPS moves at least $0.80 for every $1 the stock moves, (2) most of what you pay is intrinsic value (real money you can reclaim), and (3) time decay as a percentage of your investment is minimized. At 0.80+ delta, a LEAPS call is functionally equivalent to owning shares with a built-in stop-loss at the premium paid.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Time Decay -->
+            <section id="time-decay" class="card">
+                <h2>⏳ Time Decay and LEAPS</h2>
+
+                <p>Time decay is the LEAPS trader's primary cost. Understanding how it works over long periods is critical to managing the position.</p>
+
+                <h3>Deep ITM LEAPS: Time Decay in Dollar Terms</h3>
+
+                <p>Example: $120 strike LEAPS call on a $150 stock, purchased for $38.00 (22 months to expiration).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time Remaining</th>
+                            <th>Approx. Time Value</th>
+                            <th>Time Value Lost Since Purchase</th>
+                            <th>Intrinsic Value (if stock still $150)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>22 months (purchase)</strong></td>
+                            <td>$8.00</td>
+                            <td>$0 (starting point)</td>
+                            <td>$30.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>18 months</strong></td>
+                            <td>$7.20</td>
+                            <td>$0.80 (~$0.20/month)</td>
+                            <td>$30.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12 months</strong></td>
+                            <td>$5.90</td>
+                            <td>$2.10 (~$0.21/month)</td>
+                            <td>$30.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>9 months</strong></td>
+                            <td>$5.10</td>
+                            <td>$2.90 (~$0.22/month)</td>
+                            <td>$30.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6 months</strong></td>
+                            <td>$4.00</td>
+                            <td>$4.00 (~$0.25/month)</td>
+                            <td>$30.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3 months</strong></td>
+                            <td>$2.30</td>
+                            <td>$5.70 (~$0.30/month)</td>
+                            <td>$30.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>$0.00</td>
+                            <td>$8.00 (all time value gone)</td>
+                            <td>$30.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Practical Cost of Time</h4>
+                    <p>If the stock goes absolutely nowhere for 22 months, you lose the $8.00 of time value — that's your "rent" for controlling 100 shares at leveraged cost. That works out to about <strong>$0.36/month or $4.36/year</strong>, which is roughly <strong>2.9% of the stock price annually</strong>. Compare this to margin interest (often 8–12% annually) and you can see why LEAPS are a cheaper form of leverage for long-term positions. Of course, if the stock rises, the intrinsic value gains more than offset the time decay.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Rolling LEAPS -->
+            <section id="rolling-leaps" class="card">
+                <h2>🔁 Rolling LEAPS Forward</h2>
+
+                <p><strong>Rolling</strong> means closing your current LEAPS and simultaneously opening a new one with a later expiration. This keeps you in the position without ever entering the dangerous "fast decay" zone.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>Monitor time remaining</td>
+                            <td>When your LEAPS reaches 6–9 months to expiration, start planning the roll</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td>Sell current LEAPS</td>
+                            <td>Close your existing position — it still has intrinsic value plus some remaining time value</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td>Buy new LEAPS</td>
+                            <td>Open a new position with a later expiration (typically the next January cycle, 1–2 years out)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td>Pay the "roll cost"</td>
+                            <td>The new LEAPS costs more than what you sell the old one for. The difference is the cost of extending your time — usually $3–$8 per share for another year.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Roll Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$120 call, January 2028 (now 7 months out). Stock at $165. Sell for $48.00 ($45 intrinsic + $3 time value).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buy</strong></td>
+                            <td>$130 call, January 2029 (19 months out). Buy for $43.00 ($35 intrinsic + $8 time value).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net cost</strong></td>
+                            <td>$43 − $48 = <strong>$5.00 credit</strong>. In this case, because the stock rose significantly, the roll actually puts money back in your pocket — the old LEAPS gained enough to more than cover the new one.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Rolls Aren't Always Free</h4>
+                    <p>The example above shows a favorable roll where the stock appreciated. If the stock is flat or down, the roll will cost money — you'll pay more for the new LEAPS than you receive from the old one. <strong>The roll cost is the ongoing "price" of maintaining a LEAPS position long-term.</strong> Budget for it. A roll typically costs 2–4% of the stock price per year, which is your effective "carrying cost" for the leveraged position. It's still usually cheaper than margin interest, but it's not free.</p>
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 Adjusting the Strike When Rolling</h4>
+                    <p>Notice that in the example above, the new LEAPS has a higher strike ($130 vs. $120). If the stock has risen from $150 to $165, the $120 strike is now very deep ITM (delta ~0.95). You can roll to a higher strike that's still deep ITM (delta ~0.85) and free up capital. This is called <strong>"rolling up and out"</strong> — moving to a higher strike and a later expiration simultaneously. It locks in some profit and resets the position.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: LEAPS Puts -->
+            <section id="leaps-puts" class="card">
+                <h2>🛡️ LEAPS Puts: Long-Term Hedging</h2>
+
+                <p>While LEAPS calls are used for bullish positions, <strong>LEAPS puts</strong> serve as long-term portfolio insurance. Buying a LEAPS put protects your stock holdings against a major downturn for 1–2 years.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Use Case</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Portfolio hedge</strong></td>
+                            <td>Buy LEAPS puts on SPY or QQQ to protect against a broad market crash. Costs 2–4% of portfolio value annually but provides peace of mind for 1–2 years.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Individual stock hedge</strong></td>
+                            <td>Own 500 shares of a stock with big unrealized gains? Buy 5 LEAPS puts at your "pain threshold" price. If the stock crashes, the puts offset the loss.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Concentrated position protection</strong></td>
+                            <td>If you have a large position in your employer's stock (common after IPO or RSU vesting), LEAPS puts protect against a single-stock blowup while you gradually diversify.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 LEAPS Puts vs. Protective Puts</h4>
+                    <p>A protective put (Lesson 16) typically lasts 30–60 days and needs to be renewed constantly — the cumulative cost of rolling monthly puts adds up fast. A LEAPS put covers 1–2 years in a single purchase, often at a <strong>lower total cost than 12 monthly puts</strong>. If you're a long-term investor who wants crash protection without monthly maintenance, a LEAPS put is more efficient. The tradeoff: you pay a larger upfront premium, and if nothing bad happens for 2 years, that premium is lost.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: LEAPS vs Shares -->
+            <section id="leaps-vs-shares" class="card">
+                <h2>⚖️ LEAPS vs. Shares: Complete Comparison</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>LEAPS Calls</th>
+                            <th>Buying Shares</th>
+                            <th>Winner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Capital required</strong></td>
+                            <td>20–35% of share price</td>
+                            <td>100% of share price</td>
+                            <td>LEAPS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upside exposure</strong></td>
+                            <td>80–90% of stock's movement (delta)</td>
+                            <td>100% of stock's movement</td>
+                            <td>Shares (slight edge)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maximum loss</strong></td>
+                            <td>Premium paid (defined)</td>
+                            <td>Full investment (stock to $0)</td>
+                            <td>LEAPS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>None</td>
+                            <td>Yes</td>
+                            <td>Shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holding period</strong></td>
+                            <td>Limited by expiration (must roll)</td>
+                            <td>Unlimited</td>
+                            <td>Shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ongoing cost</strong></td>
+                            <td>Time decay + roll costs (~2–4%/year)</td>
+                            <td>None (if purchased with cash)</td>
+                            <td>Shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax treatment</strong></td>
+                            <td>Short-term gains on each roll; complex tracking</td>
+                            <td>Long-term gains if held 1+ year; simple</td>
+                            <td>Shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leverage</strong></td>
+                            <td>3:1 to 5:1 without margin</td>
+                            <td>1:1 (or 2:1 with margin)</td>
+                            <td>LEAPS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Return on flat stock</strong></td>
+                            <td>Negative (time decay erodes value)</td>
+                            <td>$0 (or positive with dividends)</td>
+                            <td>Shares</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 When LEAPS Beat Shares</h4>
+                    <p>LEAPS shine when: (1) you're highly convicted the stock will rise significantly (not just 5%), (2) you want to control more shares with less capital, (3) you want built-in risk management (can't lose more than premium), or (4) the freed-up capital can be deployed elsewhere. LEAPS struggle when the stock moves sideways for years (time decay eats you alive) or when dividends are significant (you miss out). <strong>LEAPS are for conviction — shares are for patience.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 10: When to Use -->
+            <section id="when-to-use" class="card">
+                <h2>✅ When to Use LEAPS</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>LEAPS Appropriate?</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Strong conviction, limited capital</strong></td>
+                            <td>✅ Ideal</td>
+                            <td>You can't afford 100 shares of a $300 stock ($30,000), but you can afford a LEAPS call for $7,000. LEAPS solve the capital problem.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Want leverage without margin</strong></td>
+                            <td>✅ Ideal</td>
+                            <td>LEAPS provide 3–5× leverage with no margin interest, no margin calls, and capped downside. Better terms than margin in most cases.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Long-term portfolio hedge</strong></td>
+                            <td>✅ Good</td>
+                            <td>LEAPS puts on SPY/QQQ give you 1–2 years of crash protection in a single purchase.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low IV environment</strong></td>
+                            <td>✅ Good</td>
+                            <td>When IV is low, LEAPS are cheap. You're buying time value at a discount. If IV later increases, your LEAPS gains value from vega alone.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sideways or uncertain market</strong></td>
+                            <td>❌ Poor</td>
+                            <td>LEAPS need the stock to move to overcome time decay. A stock that goes nowhere for 2 years will slowly bleed your LEAPS to zero.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High-dividend stock</strong></td>
+                            <td>❌ Poor</td>
+                            <td>You miss all dividends with LEAPS. For a stock yielding 4%, that's 8% lost over 2 years — a significant drag vs. owning shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High IV environment</strong></td>
+                            <td>⚠️ Caution</td>
+                            <td>LEAPS are expensive when IV is high. You're overpaying for time value. If IV drops, your LEAPS loses value even if the stock moves in your favor.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buying OTM LEAPS calls</strong></td>
+                            <td>"They're so much cheaper!" Yes, because they're 100% time value — if the stock doesn't rally above the strike, you lose everything. The "cheap" OTM LEAPS is the most common money-losing LEAPS trade.</td>
+                            <td>For stock replacement, buy deep ITM (delta 0.80+). You pay more upfront, but most of what you pay is intrinsic value you can reclaim. <strong>Cheap premium ≠ cheap trade.</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holding too close to expiration</strong></td>
+                            <td>"There's still 4 months left." But theta is now destroying your position daily. The last 6 months of a LEAPS are the most expensive per unit of time.</td>
+                            <td>Roll at 6–9 months remaining. Never let a LEAPS reach 3 months to expiration unless you plan to exercise or close.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Treating LEAPS as short-term trades</strong></td>
+                            <td>Panic-selling after a 5% stock dip. LEAPS are long-term instruments — normal stock volatility is expected and priced in.</td>
+                            <td>Set a thesis for 12–24 months and stick to it. Don't react to daily moves. If your fundamental thesis hasn't changed, the LEAPS strategy shouldn't change either.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring dividends in the comparison</strong></td>
+                            <td>"LEAPS cost $3,800 vs. $15,000 for shares — obvious winner!" But if the stock pays a 3% dividend, that's $450/year in missed income. Over 2 years, $900 — almost 25% of the LEAPS premium.</td>
+                            <td>Always factor in missed dividends when comparing LEAPS to shares. For high-dividend stocks, shares often win the total return comparison.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over-leveraging with multiple LEAPS</strong></td>
+                            <td>"I can control 500 shares for the price of 100!" True, but if the stock drops 30%, you lose a much larger dollar amount on 5 LEAPS than on 100 shares.</td>
+                            <td>Start with the same dollar exposure as you'd invest in shares. Use the freed-up capital for diversification, not for buying more LEAPS on the same stock.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What are LEAPS</strong></td>
+                            <td>Options with 1–3 year expirations. Same mechanics as regular options, but slow time decay and near-stock behavior when deep ITM.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock replacement</strong></td>
+                            <td>Buy deep ITM LEAPS calls (delta 0.80+) instead of shares. Control 100 shares for 20–35% of the cost. Max loss = premium paid.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay profile</strong></td>
+                            <td>The first year of a 2-year LEAPS is "cheap" — minimal decay. The last 6 months are "expensive" — rapid decay. Roll at 6–9 months remaining.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rolling</strong></td>
+                            <td>Sell current LEAPS, buy a new one with later expiration. Costs 2–4% of stock price per year — your "carrying cost" for leverage.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LEAPS puts</strong></td>
+                            <td>Long-term portfolio insurance. One purchase covers 1–2 years. More cost-effective than rolling monthly protective puts.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>When to use</strong></td>
+                            <td>High conviction, limited capital, want leverage without margin, low IV. Avoid for sideways markets, high-dividend stocks, or high IV.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biggest mistake</strong></td>
+                            <td>Buying cheap OTM LEAPS. "Cheap" means 100% time value — if the stock doesn't rally big, you lose everything. Deep ITM is safer and more capital-efficient.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of LEAPS.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: For a stock replacement strategy, which LEAPS call should you buy?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Out-of-the-money call (cheapest premium)</label>
+                        <label><input type="radio" name="q1" value="1"> At-the-money call (delta ~0.50)</label>
+                        <label><input type="radio" name="q1" value="2"> Deep in-the-money call (delta 0.80+)</label>
+                        <label><input type="radio" name="q1" value="3"> The call with the highest open interest</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: Why is time decay less of a concern for LEAPS in their first year?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> LEAPS don't have theta</label>
+                        <label><input type="radio" name="q2" value="1"> Time decay follows a square root curve — the first year decays slowly while the last months decay rapidly</label>
+                        <label><input type="radio" name="q2" value="2"> Brokers waive time decay fees for long-term options</label>
+                        <label><input type="radio" name="q2" value="3"> Deep ITM options are immune to time decay</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: When should you roll a LEAPS position?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> When it reaches 6–9 months to expiration, before the steep decay zone</label>
+                        <label><input type="radio" name="q3" value="1"> Only at expiration</label>
+                        <label><input type="radio" name="q3" value="2"> Every month to maximize time value</label>
+                        <label><input type="radio" name="q3" value="3"> Never — always hold to expiration and exercise</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: What is a major disadvantage of LEAPS calls compared to owning shares?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> LEAPS calls have unlimited downside risk</label>
+                        <label><input type="radio" name="q4" value="1"> LEAPS calls can only be traded on penny stocks</label>
+                        <label><input type="radio" name="q4" value="2"> LEAPS calls require margin approval</label>
+                        <label><input type="radio" name="q4" value="3"> LEAPS calls don't receive dividends and have an expiration date</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: A $100 stock has a 2-year LEAPS call at the $75 strike priced at $32. How much of the premium is intrinsic value vs. time value?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> $32 intrinsic, $0 time value</label>
+                        <label><input type="radio" name="q5" value="1"> $25 intrinsic ($100 − $75), $7 time value</label>
+                        <label><input type="radio" name="q5" value="2"> $0 intrinsic, $32 time value</label>
+                        <label><input type="radio" name="q5" value="3"> $16 intrinsic, $16 time value</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_19.html" class="btn btn-secondary">← Lesson 19: The Wheel Strategy</a>
+                <a href="lesson_21.html" class="btn btn-primary">Lesson 21: Position Sizing &amp; Risk Management →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 11: Learn to read an options chain — understand bid/ask prices, open interest, volume, implied volatility, and how to select the right strike and expiration for your trades.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 11: Reading an Options Chain | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 3: Options Fundamentals</a></li>
+            <li aria-current="page">Lesson 11: Reading an Options Chain</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 3 · Lesson 11 of 23</p>
+                <h1>📈 Reading an Options Chain</h1>
+                <p class="lead">An options chain is the master dashboard for every available option on a stock. Learning to read one is like learning to read a map before you travel — once it clicks, you can navigate any options trade with confidence. This lesson walks you through every column, every number, and how to use them to make smarter choices.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 3: Options Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-chain">What Is an Options Chain?</a></li>
+                    <li><a href="#anatomy">Anatomy of an Options Chain</a></li>
+                    <li><a href="#calls-vs-puts-side">Calls Side vs. Puts Side</a></li>
+                    <li><a href="#bid-ask">Bid &amp; Ask Prices: Where the Action Happens</a></li>
+                    <li><a href="#volume-oi">Volume &amp; Open Interest in the Chain</a></li>
+                    <li><a href="#implied-volatility">Implied Volatility Column</a></li>
+                    <li><a href="#greeks-in-chain">Greeks in the Chain</a></li>
+                    <li><a href="#selecting-expiration">Selecting an Expiration Date</a></li>
+                    <li><a href="#selecting-strike">Selecting a Strike Price</a></li>
+                    <li><a href="#walkthrough">Full Walkthrough: Picking a Trade</a></li>
+                    <li><a href="#platform-tips">Platform Tips &amp; Customization</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is an Options Chain? -->
+            <section id="what-is-chain" class="card">
+                <h2>🔗 What Is an Options Chain?</h2>
+
+                <p>An <strong>options chain</strong> (also called an <strong>option matrix</strong> or <strong>option board</strong>) is a listing of all available option contracts for a given stock, organized by expiration date and strike price. Every brokerage platform has one, and it's the primary tool you'll use to find, evaluate, and select options to trade.</p>
+
+                <p>Think of it like a restaurant menu: the expiration date is which meal you're ordering (lunch, dinner, late night), and the strike prices are the specific dishes available. The columns — bid, ask, volume, open interest, Greeks — are the nutritional info and reviews that help you decide what to order.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Where to Find an Options Chain</h4>
+                    <p>On most platforms, you search for a stock ticker (e.g., AAPL), then click an <strong>"Options"</strong> or <strong>"Option Chain"</strong> tab. Free options chains are also available on sites like Yahoo Finance, CBOE.com, and Nasdaq.com — though these may have delayed data. For real-time data, you'll need a brokerage account (most are free to open).</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Anatomy -->
+            <section id="anatomy" class="card">
+                <h2>🔬 Anatomy of an Options Chain</h2>
+
+                <p>At first glance, an options chain looks overwhelming — dozens of rows and columns packed with numbers. But once you understand the layout, it follows a consistent, logical structure across every platform.</p>
+
+                <!-- Mermaid: Options Chain Layout -->
+                <div class="mermaid">
+                    graph TD
+                        A["📊 Options Chain for AAPL"] --> B["Step 1: Select Expiration Date<br/>(tabs or dropdown at top)"]
+                        B --> C["Step 2: View the Chain Table"]
+                        C --> D["⬅️ CALLS Side<br/>(left half)"]
+                        C --> E["🎯 STRIKE PRICE<br/>(center column)"]
+                        C --> F["➡️ PUTS Side<br/>(right half)"]
+                        D --> G["Bid | Ask | Last<br/>Volume | OI | IV<br/>Delta | Gamma | Theta"]
+                        F --> H["Bid | Ask | Last<br/>Volume | OI | IV<br/>Delta | Gamma | Theta"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <h3>Standard Columns in an Options Chain</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>What It Shows</th>
+                            <th>Why It Matters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Strike</strong></td>
+                            <td>The exercise price of the option</td>
+                            <td>This is the center column that divides calls (left) from puts (right). The current stock price is usually highlighted.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bid</strong></td>
+                            <td>The highest price a buyer is willing to pay right now</td>
+                            <td>This is what you'll receive (approximately) if you <em>sell</em> the option.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ask</strong></td>
+                            <td>The lowest price a seller is willing to accept right now</td>
+                            <td>This is what you'll pay (approximately) if you <em>buy</em> the option.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last</strong></td>
+                            <td>The price of the most recent trade</td>
+                            <td>Can be misleading if the option hasn't traded recently — the market may have moved since the last trade.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Change / % Change</strong></td>
+                            <td>How much the option price has moved today</td>
+                            <td>Quick snapshot of today's movement. Green = up, red = down.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>Number of contracts traded today</td>
+                            <td>Higher volume = more actively traded today. Resets to zero each morning.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open Interest (OI)</strong></td>
+                            <td>Total outstanding contracts</td>
+                            <td>Higher OI = more established liquidity. Updated once daily (after market close).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implied Volatility (IV)</strong></td>
+                            <td>Market's expected future volatility for this specific contract</td>
+                            <td>Higher IV = more expensive premiums. Helps you assess whether you're overpaying.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Highlighted Row</h4>
+                    <p>Most platforms highlight or shade the rows near the current stock price. This separates <strong>in-the-money</strong> options (typically shaded) from <strong>out-of-the-money</strong> options (unshaded). For calls, strikes <em>below</em> the current price are ITM. For puts, strikes <em>above</em> the current price are ITM. This visual cue makes it easy to spot the ATM strike at a glance.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Calls vs Puts Side -->
+            <section id="calls-vs-puts-side" class="card">
+                <h2>⚖️ Calls Side vs. Puts Side</h2>
+
+                <p>The options chain is split into two halves with the strike price column in the center. Understanding how to read each side is essential.</p>
+
+                <h3>Sample Options Chain — AAPL at $185.00 (Simplified)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="4" style="text-align: center; background: var(--accent-color); color: #fff;">CALLS</th>
+                            <th style="text-align: center;">Strike</th>
+                            <th colspan="4" style="text-align: center; background: var(--accent-color); color: #fff;">PUTS</th>
+                        </tr>
+                        <tr>
+                            <th>Bid</th>
+                            <th>Ask</th>
+                            <th>Vol</th>
+                            <th>OI</th>
+                            <th></th>
+                            <th>Bid</th>
+                            <th>Ask</th>
+                            <th>Vol</th>
+                            <th>OI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="opacity: 0.8; font-style: italic;">
+                            <td>12.40</td>
+                            <td>12.70</td>
+                            <td>1,204</td>
+                            <td>8,320</td>
+                            <td><strong>$175</strong></td>
+                            <td>0.85</td>
+                            <td>0.95</td>
+                            <td>3,410</td>
+                            <td>15,200</td>
+                        </tr>
+                        <tr style="opacity: 0.85; font-style: italic;">
+                            <td>7.80</td>
+                            <td>8.05</td>
+                            <td>4,560</td>
+                            <td>22,100</td>
+                            <td><strong>$180</strong></td>
+                            <td>1.90</td>
+                            <td>2.10</td>
+                            <td>5,230</td>
+                            <td>19,800</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>4.10</td>
+                            <td>4.30</td>
+                            <td>12,800</td>
+                            <td>45,600</td>
+                            <td><strong>$185 ★</strong></td>
+                            <td>3.90</td>
+                            <td>4.15</td>
+                            <td>11,500</td>
+                            <td>42,300</td>
+                        </tr>
+                        <tr>
+                            <td>1.85</td>
+                            <td>2.00</td>
+                            <td>8,900</td>
+                            <td>38,200</td>
+                            <td><strong>$190</strong></td>
+                            <td>6.50</td>
+                            <td>6.80</td>
+                            <td>3,100</td>
+                            <td>14,600</td>
+                        </tr>
+                        <tr>
+                            <td>0.65</td>
+                            <td>0.75</td>
+                            <td>6,200</td>
+                            <td>28,400</td>
+                            <td><strong>$195</strong></td>
+                            <td>10.20</td>
+                            <td>10.60</td>
+                            <td>890</td>
+                            <td>6,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p><strong>★</strong> marks the at-the-money strike (closest to the current stock price of $185).</p>
+
+                <h3>Reading This Chain</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Observation</th>
+                            <th>What It Tells You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Call premiums decrease as strike goes up</strong></td>
+                            <td>Higher strikes are further OTM for calls — less likely to be profitable, so they're cheaper.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Put premiums increase as strike goes up</strong></td>
+                            <td>Higher strikes are deeper ITM for puts — they have more intrinsic value, so they're more expensive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM options ($185) have the highest volume and OI</strong></td>
+                            <td>Most trading activity concentrates near the current stock price. This is where liquidity is best.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ITM calls ($175, $180) are in italics</strong></td>
+                            <td>Platforms shade or highlight ITM options. Their premiums are higher because they contain intrinsic value.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Bid & Ask -->
+            <section id="bid-ask" class="card">
+                <h2>💰 Bid &amp; Ask Prices: Where the Action Happens</h2>
+
+                <p>The <strong>bid</strong> and <strong>ask</strong> are the two most important numbers in the chain for executing trades. The difference between them — the <strong>spread</strong> — directly affects your profitability.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Definition</th>
+                            <th>Real-World Analogy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bid</strong></td>
+                            <td>The most someone is willing to <em>pay</em> for the option right now</td>
+                            <td>Like a buyer at an auction — "I'll pay this much."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ask (Offer)</strong></td>
+                            <td>The least someone is willing to <em>sell</em> the option for right now</td>
+                            <td>Like a seller at an auction — "I won't accept less than this."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spread</strong></td>
+                            <td>Ask − Bid. The gap between the two prices.</td>
+                            <td>The "toll" you pay to enter a trade. Narrower is better.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mid (Mark)</strong></td>
+                            <td>(Bid + Ask) ÷ 2. The midpoint between bid and ask.</td>
+                            <td>The estimated "fair value." Most traders place limit orders near the mid price.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Spread Impact on Your Trade</h3>
+
+                <div class="card card-info">
+                    <h4>📊 The Hidden Cost of Wide Spreads</h4>
+                    <p><strong>Tight spread example:</strong> Bid $4.10 / Ask $4.30 → Spread = $0.20</p>
+                    <p>You buy at $4.30, and the option is immediately "worth" about $4.20 (the mid). You're down $0.10 per share, or <strong>$10 per contract</strong> from the start.</p>
+                    <p><strong>Wide spread example:</strong> Bid $3.00 / Ask $5.00 → Spread = $2.00</p>
+                    <p>You buy at $5.00, and the option is immediately "worth" about $4.00 (the mid). You're down $1.00 per share, or <strong>$100 per contract</strong> from the start — before the stock even moves!</p>
+                </div>
+
+                <h3>Tips for Dealing with the Spread</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>How It Helps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Use limit orders, never market orders</strong></td>
+                            <td>A market order fills at the ask (if buying) — the worst price. A limit order lets you specify a price, typically near the mid.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trade liquid options</strong></td>
+                            <td>High-volume underlyings like SPY, AAPL, and QQQ have penny-wide spreads. Low-volume stocks can have spreads of $1–$3+.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trade during market hours (10 AM – 3 PM ET)</strong></td>
+                            <td>Spreads widen at the open (9:30–10:00 AM) and near the close (3:45–4:00 PM). Mid-day generally offers the tightest spreads.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Check the spread before placing a trade</strong></td>
+                            <td>If the spread is more than 10% of the option's price, think twice. You're starting the trade with a significant handicap.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Never Use Market Orders for Options</h4>
+                    <p>This is one of the most important practical rules in options trading. A <strong>market order</strong> tells your broker "fill me at whatever price is available," and in a fast-moving or illiquid options market, that can be shockingly far from the price you expected. <strong>Always use limit orders.</strong> Start at the mid price, and if you don't get filled, adjust by small increments ($0.05 at a time) toward the ask (if buying) or bid (if selling).</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Volume & Open Interest -->
+            <section id="volume-oi" class="card">
+                <h2>📊 Volume &amp; Open Interest in the Chain</h2>
+
+                <p>You learned about volume and open interest conceptually in Lesson 10. Now let's see how to use them practically when reading the chain.</p>
+
+                <h3>Quick Comparison</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Updates</th>
+                            <th>What High Numbers Mean</th>
+                            <th>Minimum to Look For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>Continuously during trading day (resets daily)</td>
+                            <td>Lots of traders are actively trading this contract <em>today</em></td>
+                            <td>At least 50–100 contracts traded today</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open Interest</strong></td>
+                            <td>Once per day (after market close)</td>
+                            <td>Large number of outstanding positions exist — established liquidity</td>
+                            <td>At least 100–500 open contracts</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Reading Volume and OI Patterns</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>What It Suggests</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>High volume + high OI</strong></td>
+                            <td>Very liquid contract. Tight spreads, easy to enter and exit. Ideal for trading.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High volume + low OI</strong></td>
+                            <td>New interest is building today — possibly reacting to news or an event. Could signal a big move developing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low volume + high OI</strong></td>
+                            <td>Positions were established in the past but no one is actively trading today. Still liquid enough to trade, but may have wider spreads right now.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low volume + low OI</strong></td>
+                            <td>Illiquid. Avoid unless you have a very specific reason. Wide spreads will eat into profits.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Unusual Volume as a Signal</h4>
+                    <p>When today's volume dramatically exceeds the open interest (e.g., OI is 500 but volume is 5,000), it means <strong>many new positions are being opened</strong>. This is called <strong>"unusual options activity"</strong> and is closely watched by traders. It can indicate that institutional investors or well-informed traders are making large bets. Tools like Unusual Whales, Barchart, and your brokerage's screener can filter for these signals. Unusual activity isn't a guaranteed indicator — but it's worth investigating <em>why</em> it's happening.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Implied Volatility -->
+            <section id="implied-volatility" class="card">
+                <h2>🌡️ Implied Volatility Column</h2>
+
+                <p>The <strong>IV column</strong> in the options chain shows the implied volatility for each individual contract. This is one of the most powerful columns in the chain because it tells you how expensive or cheap an option is relative to the expected move of the stock.</p>
+
+                <h3>How to Use IV in the Chain</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>What You'll See</th>
+                            <th>What to Do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IV is high vs. historical average</strong></td>
+                            <td>Premiums are expensive. You're paying extra for volatility.</td>
+                            <td>Favor <strong>selling</strong> strategies (covered calls, cash-secured puts). IV tends to revert to the mean — you'll profit as it drops.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV is low vs. historical average</strong></td>
+                            <td>Premiums are cheap. You're getting a discount.</td>
+                            <td>Favor <strong>buying</strong> strategies (long calls, long puts). If IV increases, your option gains value from vega.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV spikes suddenly</strong></td>
+                            <td>Something is happening — earnings coming, news, FDA decision.</td>
+                            <td>Be cautious buying. Premium is inflated. Consider waiting for the event to pass (and IV to crush) before entering.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>IV Rank and IV Percentile</h3>
+
+                <p>Raw IV (like "35%") doesn't tell you much unless you know what's normal for that stock. A 35% IV might be sky-high for a utility stock but rock-bottom for a meme stock. That's where context tools come in.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>What It Measures</th>
+                            <th>How to Use It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IV Rank (IVR)</strong></td>
+                            <td>Where today's IV falls within the stock's 52-week IV range. <em>IVR = (Current IV − 52w Low) ÷ (52w High − 52w Low)</em></td>
+                            <td>IVR above 50% → IV is elevated. Below 50% → IV is low. Helps you decide whether to buy or sell premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV Percentile (IVP)</strong></td>
+                            <td>What percentage of days in the past year had <em>lower</em> IV than today.</td>
+                            <td>IVP of 85% means today's IV is higher than 85% of the past year. Even more useful than IVR for identifying extremes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Where to Find IV Context</h4>
+                    <p>Most brokerage platforms show IV somewhere in the chain or in the option's detail view. For IV Rank and IV Percentile, check tools like <strong>tastytrade</strong> (built into their platform), <strong>Barchart.com</strong>, <strong>Market Chameleon</strong>, or the <strong>options analytics</strong> section of platforms like Thinkorswim (TOS). These context metrics turn raw IV numbers into actionable intelligence.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Greeks in the Chain -->
+            <section id="greeks-in-chain" class="card">
+                <h2>🏛️ Greeks in the Chain</h2>
+
+                <p>Many platforms let you add Greek columns to the options chain display. This turns the chain from a simple price list into a powerful analytics tool. Here's how each Greek column helps when you're comparing contracts side by side.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Greek Column</th>
+                            <th>What to Look For</th>
+                            <th>Practical Use When Scanning the Chain</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Delta (Δ)</strong></td>
+                            <td>Ranges from ~0.05 (deep OTM) to ~0.95 (deep ITM) for calls</td>
+                            <td>Use delta to quickly gauge probability. Want a 70% chance of expiring ITM? Look for delta ≈ 0.70. Want a cheap lotto play? Look for delta ≈ 0.10–0.15.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gamma (Γ)</strong></td>
+                            <td>Highest for ATM options; peaks near expiration</td>
+                            <td>High gamma means your position's delta will change rapidly. Good for buyers wanting leverage, risky for sellers who need stability.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Theta (Θ)</strong></td>
+                            <td>Negative for all options (from the buyer's perspective); larger near ATM and near expiration</td>
+                            <td>Compare the daily cost of holding different strikes. If two options have similar delta but different theta, the one with lower theta is cheaper to hold.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vega (ν)</strong></td>
+                            <td>Highest for ATM options; highest for longer-dated options</td>
+                            <td>If you're making a volatility bet (expecting IV to rise or fall), compare vega across strikes to find the contracts most sensitive to IV changes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Customizing Your Chain View</h4>
+                    <p>You don't need to display every column at once. Most platforms let you customize which columns appear. A good <strong>beginner setup</strong> is: <strong>Bid, Ask, Volume, OI, Delta, Theta</strong>. As you gain experience, add IV and Gamma. Keep the display clean and focused on what you actually use for decisions — too many columns creates analysis paralysis.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Selecting an Expiration -->
+            <section id="selecting-expiration" class="card">
+                <h2>📅 Selecting an Expiration Date</h2>
+
+                <p>Before you even look at strike prices, you need to choose an expiration. This is the first decision in any options trade, and it has a massive impact on cost, risk, and probability of success.</p>
+
+                <!-- Mermaid: Expiration Selection Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["🤔 What's your<br/>time horizon?"] --> B{"How long do you expect<br/>the stock to make its move?"}
+                        B -->|"Days"| C["⚡ Weeklys<br/>Cheap but high theta<br/>For experienced traders"]
+                        B -->|"1–3 weeks"| D["📅 Next monthly<br/>Good balance<br/>Most popular"]
+                        B -->|"1–3 months"| E["📅 30–90 DTE<br/>Sweet spot for buyers<br/>Moderate theta"]
+                        B -->|"6+ months"| F["📅 LEAPS<br/>Low theta, high cost<br/>Stock replacement"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <h3>Expiration Selection Guidelines</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy Type</th>
+                            <th>Recommended DTE</th>
+                            <th>Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buying calls or puts</strong></td>
+                            <td>45–60 days</td>
+                            <td>Gives your trade time to work without excessive time decay. You can always sell early if the trade moves in your favor.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selling covered calls</strong></td>
+                            <td>30–45 days</td>
+                            <td>Captures the steepest part of the theta decay curve. Monthly expirations are most popular.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Income strategies (iron condors, etc.)</strong></td>
+                            <td>30–45 days</td>
+                            <td>Same reasoning — you want time decay working for you at maximum speed.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Long-term conviction plays</strong></td>
+                            <td>6–12 months (LEAPS)</td>
+                            <td>Minimal theta decay. Acts like a leveraged stock position. Higher cost but much more time for the thesis to play out.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Don't Pick Expiration by Price Alone</h4>
+                    <p>It's tempting to buy weeklys because they're cheap — "$0.50 per contract, I can buy 10!" But cheap expirations are cheap for a reason: they expire quickly and have aggressive time decay. A stock needs to make a <strong>big, fast move</strong> for weeklys to pay off. The cost savings rarely compensate for the drastically reduced probability of profit. Choose your expiration based on <strong>how long you think the move will take</strong>, not how little you want to spend.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Selecting a Strike -->
+            <section id="selecting-strike" class="card">
+                <h2>🎯 Selecting a Strike Price</h2>
+
+                <p>With your expiration chosen, you now need to pick a strike. The right strike depends on your outlook, risk tolerance, and whether you're buying or selling.</p>
+
+                <h3>Strike Selection for Buyers</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Strike</th>
+                            <th>Delta</th>
+                            <th>Tradeoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Conservative</strong></td>
+                            <td>Slightly ITM</td>
+                            <td>0.55–0.70</td>
+                            <td>Higher cost, higher probability. Option has intrinsic value as a cushion. Behaves more like the stock.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate</strong></td>
+                            <td>ATM</td>
+                            <td>~0.50</td>
+                            <td>Balanced cost and probability. Most liquid. Good default choice for beginners.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aggressive</strong></td>
+                            <td>Slightly OTM</td>
+                            <td>0.30–0.45</td>
+                            <td>Lower cost, lower probability. Needs a meaningful stock move to profit. Higher percentage returns if right.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speculative</strong></td>
+                            <td>Far OTM</td>
+                            <td>0.05–0.20</td>
+                            <td>Very cheap, very unlikely. "Lottery ticket." Most expire worthless. Only use with money you can afford to lose entirely.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Strike Selection for Sellers</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Strike</th>
+                            <th>Delta</th>
+                            <th>Tradeoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Conservative</strong></td>
+                            <td>Far OTM</td>
+                            <td>0.10–0.20</td>
+                            <td>Low premium collected, but very high probability of keeping it. The stock has to move a lot against you.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate</strong></td>
+                            <td>OTM by 1–2 strikes</td>
+                            <td>0.25–0.35</td>
+                            <td>Better premium with still-good probability. Popular choice for covered calls and cash-secured puts.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aggressive</strong></td>
+                            <td>ATM or slightly ITM</td>
+                            <td>0.45–0.55</td>
+                            <td>Highest premium, but ~50% chance of assignment. Maximum income, maximum risk.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Delta Shortcut</h4>
+                    <p>Instead of agonizing over which strike to pick, many traders simply <strong>choose by delta</strong>. "I want to buy a 0.40 delta call" immediately narrows you to one or two strikes. This approach bakes in probability, cost, and directional exposure all at once. As a beginner buying calls, <strong>start with the 0.50 delta (ATM) strike</strong> until you develop a feel for how different deltas behave.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Full Walkthrough -->
+            <section id="walkthrough" class="card">
+                <h2>🚶 Full Walkthrough: Picking a Trade</h2>
+
+                <p>Let's put it all together. Here's the complete process for reading an options chain and selecting a trade, from start to finish.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: You're Bullish on XYZ (Currently at $150)</h4>
+                    <p>You believe XYZ will rise over the next 1–2 months based on strong earnings expectations. You want to buy a call option. Walk through these steps:</p>
+                </div>
+
+                <!-- Mermaid: Trade Selection Process -->
+                <div class="mermaid">
+                    graph TD
+                        A["1️⃣ Open the options chain<br/>for XYZ"] --> B["2️⃣ Select expiration<br/>~45–60 DTE<br/>(e.g., 50 days out)"]
+                        B --> C["3️⃣ Check overall IV<br/>Is IV Rank high or low?<br/>Low IVR = good for buying"]
+                        C --> D["4️⃣ Find the ATM strike<br/>($150 in this case)"]
+                        D --> E["5️⃣ Look at delta<br/>ATM ≈ 0.50 delta<br/>50% chance of profit"]
+                        E --> F["6️⃣ Check bid/ask spread<br/>Want spread < 10%<br/>of option price"]
+                        F --> G["7️⃣ Check volume & OI<br/>Want OI > 100<br/>Volume > 50 today"]
+                        G --> H["8️⃣ Review theta<br/>Know your daily cost<br/>of holding"]
+                        H --> I["9️⃣ Place a limit order<br/>at the mid price<br/>Never market orders!"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style I fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <h3>Step-by-Step Decision Table</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>What You Check</th>
+                            <th>What You Want to See</th>
+                            <th>Red Flag 🚩</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Expiration</strong></td>
+                            <td>Time horizon matches your thesis</td>
+                            <td>45–60 DTE for buying calls</td>
+                            <td>Picking weeklys just because they're cheap</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. IV Level</strong></td>
+                            <td>IV Rank or IV Percentile</td>
+                            <td>IVR below 50% (premiums aren't inflated)</td>
+                            <td>IVR above 70% — you're overpaying for volatility</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Strike / Delta</strong></td>
+                            <td>Delta of the strike you're considering</td>
+                            <td>~0.50 for ATM (balanced) or 0.40 for slightly OTM (more leverage)</td>
+                            <td>Buying 0.05 delta options expecting them to pay off</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Bid-Ask Spread</strong></td>
+                            <td>Spread relative to the mid price</td>
+                            <td>Spread &lt; 10% of the option's price</td>
+                            <td>Spread wider than $1.00 on a $3.00 option (33%!)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Liquidity</strong></td>
+                            <td>Volume and open interest</td>
+                            <td>Volume &gt; 50, OI &gt; 100</td>
+                            <td>OI in single digits, volume = 0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Theta</strong></td>
+                            <td>Daily cost of holding</td>
+                            <td>Know exactly how much you lose per day</td>
+                            <td>Ignoring theta and being surprised by time decay</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. Order Type</strong></td>
+                            <td>Limit order at mid price</td>
+                            <td>Get filled near the fair value</td>
+                            <td>Using a market order and getting filled at the ask</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: Platform Tips -->
+            <section id="platform-tips" class="card">
+                <h2>🛠️ Platform Tips &amp; Customization</h2>
+
+                <p>Each brokerage displays the options chain slightly differently, but they all show the same data. Here are tips to get the most out of the major platforms.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Platform Feature</th>
+                            <th>What It Does</th>
+                            <th>Tip</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Column customization</strong></td>
+                            <td>Add/remove columns from the chain view</td>
+                            <td>Start with Bid, Ask, Volume, OI, Delta, Theta. Add more as you learn.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike range filter</strong></td>
+                            <td>Show only strikes within X% of the current price</td>
+                            <td>Filter to ±10–15% of the stock price to reduce clutter. You rarely need to see deep OTM/ITM strikes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration tabs</strong></td>
+                            <td>Quickly switch between expiration dates</td>
+                            <td>Compare the same strike across multiple expirations to see how time affects premium and Greeks.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Call/Put toggle</strong></td>
+                            <td>Show only calls, only puts, or both side-by-side</td>
+                            <td>Start with the side-by-side view to understand the full picture. Switch to single-side when you know what you're looking for.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit/Loss calculator</strong></td>
+                            <td>Visualize potential outcomes at different stock prices and dates</td>
+                            <td>Use this <em>before</em> every trade. It shows your max gain, max loss, and breakeven — don't trade blind.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Paper trading mode</strong></td>
+                            <td>Trade with fake money using real market data</td>
+                            <td>Practice reading chains and placing trades for at least 2–4 weeks before using real money. Most major brokerages offer free paper trading.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Learning Sequence</h4>
+                    <p>When you first start reading options chains, everything looks like noise. Here's a progression that works: <strong>Week 1:</strong> Just look at chains for stocks you know. Notice how premiums change across strikes. <strong>Week 2:</strong> Start tracking bid/ask spreads and volume. Notice which strikes are most liquid. <strong>Week 3:</strong> Add the delta column and practice selecting strikes by delta. <strong>Week 4:</strong> Paper trade. Place limit orders at the mid price and see how quickly they fill. Within a month, reading a chain will feel as natural as checking a stock quote.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Options chain layout</strong></td>
+                            <td>Calls on the left, puts on the right, strike prices in the center. Expiration date selected at the top.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bid &amp; Ask</strong></td>
+                            <td>Bid = what buyers pay. Ask = what sellers accept. The spread is your entry cost. Always use limit orders at the mid price.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume &amp; OI</strong></td>
+                            <td>High volume + high OI = liquid and easy to trade. Low volume + low OI = avoid (wide spreads will eat your profits).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implied volatility</strong></td>
+                            <td>High IV = expensive premiums (favor selling). Low IV = cheap premiums (favor buying). Use IV Rank/Percentile for context.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selecting expiration</strong></td>
+                            <td>Match to your time horizon. 45–60 DTE for buying options. 30–45 DTE for selling. Don't buy weeklys just because they're cheap.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selecting strike</strong></td>
+                            <td>Use delta as your guide. ~0.50 for ATM (balanced). Higher delta = more conservative. Lower delta = more speculative.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Before every trade</strong></td>
+                            <td>Check: spread width, volume/OI, IV level, delta, theta. Use the P/L calculator. Place a limit order. Never market order.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your ability to read and interpret an options chain.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: In an options chain, the bid price represents:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> The price you'll pay to buy the option</label>
+                        <label><input type="radio" name="q1" value="1"> The last price the option traded at</label>
+                        <label><input type="radio" name="q1" value="2"> The highest price a buyer is currently willing to pay</label>
+                        <label><input type="radio" name="q1" value="3"> The average of the last 10 trades</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: An option has a bid of $2.10 and an ask of $2.50. What is the mid price and what should you do?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> $2.50 — place a market order to ensure you get filled</label>
+                        <label><input type="radio" name="q2" value="1"> $2.30 — place a limit order near this price</label>
+                        <label><input type="radio" name="q2" value="2"> $2.10 — always buy at the bid price</label>
+                        <label><input type="radio" name="q2" value="3"> $4.60 — add bid and ask together</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: You see an option with volume of 5,000 today but open interest of only 200. This suggests:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> The option is illiquid and should be avoided</label>
+                        <label><input type="radio" name="q3" value="1"> The data is an error — volume can't exceed open interest</label>
+                        <label><input type="radio" name="q3" value="2"> The option is about to expire</label>
+                        <label><input type="radio" name="q3" value="3"> Unusual activity — many new positions are being opened today</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: When buying a call option, a good default DTE (days to expiration) for beginners is:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> 45–60 days — balances cost with manageable time decay</label>
+                        <label><input type="radio" name="q4" value="1"> 3–5 days — weeklys are cheapest</label>
+                        <label><input type="radio" name="q4" value="2"> 365+ days — LEAPS always outperform</label>
+                        <label><input type="radio" name="q4" value="3"> It doesn't matter — just pick the cheapest option available</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: IV Rank is at 75% for a stock you want to trade. This means:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Premiums are cheap — great time to buy options</label>
+                        <label><input type="radio" name="q5" value="1"> The stock is 75% likely to go up</label>
+                        <label><input type="radio" name="q5" value="2"> IV is elevated relative to the past year — premiums are expensive, favoring selling strategies</label>
+                        <label><input type="radio" name="q5" value="3"> 75% of traders are bullish on this stock</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_10.html" class="btn btn-secondary">← Lesson 10: Options Terminology</a>
+                <a href="lesson_12.html" class="btn btn-primary">Lesson 12: How Options Are Priced →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

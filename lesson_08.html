@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 8: Learn how to build a diversified investment portfolio — asset allocation strategies, diversification principles, rebalancing, and dollar-cost averaging for long-term wealth building.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 8: Building a Portfolio | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 2: Stock Fundamentals</a></li>
+            <li aria-current="page">Lesson 8: Building a Portfolio</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 2 · Lesson 8 of 23</p>
+                <h1>📈 Building a Portfolio (Diversification &amp; Allocation)</h1>
+                <p class="lead">Picking individual stocks is only half the equation — how you combine them into a portfolio determines your actual results. This lesson teaches you the principles of diversification, asset allocation strategies based on your goals and risk tolerance, when and how to rebalance, and the power of dollar-cost averaging.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 2: Stock Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-portfolio">What Is a Portfolio &amp; Why Does It Matter?</a></li>
+                    <li><a href="#diversification">Diversification: Don't Put All Your Eggs in One Basket</a></li>
+                    <li><a href="#correlation">Correlation: The Secret Ingredient</a></li>
+                    <li><a href="#asset-allocation">Asset Allocation Strategies</a></li>
+                    <li><a href="#allocation-by-age">Allocation by Age &amp; Risk Tolerance</a></li>
+                    <li><a href="#model-portfolios">Model Portfolios</a></li>
+                    <li><a href="#rebalancing">Rebalancing Your Portfolio</a></li>
+                    <li><a href="#dca">Dollar-Cost Averaging (DCA)</a></li>
+                    <li><a href="#common-mistakes">Common Portfolio Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is a Portfolio -->
+            <section id="what-is-portfolio" class="card">
+                <h2>🏗️ What Is a Portfolio &amp; Why Does It Matter?</h2>
+
+                <p>A <strong>portfolio</strong> is simply the collection of all your investments — stocks, bonds, ETFs, cash, and anything else you own for the purpose of growing wealth. While picking good individual investments matters, <strong>how you combine them matters even more</strong> for long-term results.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What It Means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Portfolio construction</strong></td>
+                            <td>The deliberate process of selecting and combining investments to achieve your financial goals while managing risk. It's like building a team — each player has a role.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk vs. return tradeoff</strong></td>
+                            <td>Higher potential returns always come with higher risk. A well-built portfolio balances the two based on your personal situation — there's no "one size fits all."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Systematic vs. unsystematic risk</strong></td>
+                            <td><strong>Systematic risk</strong> affects the entire market (recessions, interest rate changes) — you can't diversify it away. <strong>Unsystematic risk</strong> is specific to one company or sector — you <em>can</em> diversify it away.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Power of Portfolio Thinking</h4>
+                    <p>Studies consistently show that <strong>asset allocation</strong> — how you divide your money among stocks, bonds, and other asset classes — explains roughly 90% of a portfolio's long-term return variability. Individual stock picks matter far less than most people think. Getting your overall mix right is the single most important investment decision you'll make.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Diversification -->
+            <section id="diversification" class="card">
+                <h2>🥚 Diversification: Don't Put All Your Eggs in One Basket</h2>
+
+                <p><strong>Diversification</strong> means spreading your investments across different assets so that a loss in one area doesn't devastate your entire portfolio. It's the closest thing to a "free lunch" in investing — you can reduce risk without necessarily reducing expected returns.</p>
+
+                <h3>Dimensions of Diversification</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Diversify Across…</th>
+                            <th>Why It Helps</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Asset classes</strong></td>
+                            <td>Stocks, bonds, and real estate don't always move together. When stocks fall, bonds often rise, cushioning the blow.</td>
+                            <td>60% stocks, 30% bonds, 10% REITs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sectors</strong></td>
+                            <td>Different industries perform well at different times. Tech might boom while energy slumps, and vice versa.</td>
+                            <td>Tech + Healthcare + Financials + Consumer Staples</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Geography</strong></td>
+                            <td>The U.S. market doesn't always outperform. International exposure captures growth elsewhere and reduces country-specific risk.</td>
+                            <td>70% U.S. + 20% International Developed + 10% Emerging Markets</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Company size</strong></td>
+                            <td>Large-caps are stable; small-caps offer higher growth potential. Mixing captures different return drivers.</td>
+                            <td>Large-cap core + mid-cap growth + small-cap value</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time (via DCA)</strong></td>
+                            <td>Investing at different times smooths out the impact of buying at market highs or lows.</td>
+                            <td>Investing $500 every month regardless of market conditions</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>How Many Stocks Is Enough?</h3>
+
+                <p>Research shows that holding around <strong>20–30 individual stocks</strong> across different sectors eliminates most unsystematic (company-specific) risk. Beyond that, the diversification benefit levels off rapidly. However, most individual investors are better served by <strong>index funds or ETFs</strong>, which provide instant diversification across hundreds or thousands of stocks in a single purchase.</p>
+
+                <div class="card card-success">
+                    <h4>💡 The Easiest Way to Diversify</h4>
+                    <p>A single <strong>total stock market index fund</strong> (like VTI or ITOT) holds thousands of stocks across all sectors and company sizes. Add a <strong>total international fund</strong> (like VXUS) and a <strong>total bond fund</strong> (like BND), and you have a globally diversified portfolio in just three funds. This "three-fund portfolio" is the foundation many experienced investors recommend.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Correlation -->
+            <section id="correlation" class="card">
+                <h2>🔗 Correlation: The Secret Ingredient</h2>
+
+                <p>Diversification only works if your investments don't all move in the same direction at the same time. The statistical measure of how two investments move relative to each other is called <strong>correlation</strong>.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Correlation Value</th>
+                            <th>What It Means</th>
+                            <th>Diversification Benefit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>+1.0</strong></td>
+                            <td>Perfect positive — both assets always move in the same direction by the same amount</td>
+                            <td>None. Owning both is like owning one twice.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>+0.5 to +0.8</strong></td>
+                            <td>Moderately positive — they tend to move together but not perfectly</td>
+                            <td>Some benefit. This is typical of stocks within different sectors.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>0</strong></td>
+                            <td>No correlation — movements are completely independent</td>
+                            <td>Good diversification. Each asset's movements offset the other's randomness.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>−0.5 to −1.0</strong></td>
+                            <td>Negative — they tend to move in opposite directions</td>
+                            <td>Excellent diversification. When one falls, the other tends to rise, smoothing your overall returns.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Real-World Correlation Examples</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pair</th>
+                            <th>Typical Correlation</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Apple vs. Microsoft</td>
+                            <td>~+0.7 to +0.8</td>
+                            <td>Both are large-cap tech — they respond similarly to tech sentiment and economic conditions.</td>
+                        </tr>
+                        <tr>
+                            <td>U.S. Stocks vs. U.S. Bonds</td>
+                            <td>~−0.2 to +0.2</td>
+                            <td>Historically low or negative correlation — bonds often rally during stock selloffs (flight to safety).</td>
+                        </tr>
+                        <tr>
+                            <td>U.S. Stocks vs. International Stocks</td>
+                            <td>~+0.6 to +0.8</td>
+                            <td>Somewhat correlated (global events affect all markets) but different enough to add diversification.</td>
+                        </tr>
+                        <tr>
+                            <td>Stocks vs. Gold</td>
+                            <td>~0 to +0.2</td>
+                            <td>Low correlation — gold is a "safe haven" that often moves independently of equities.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Correlations Change During Crises</h4>
+                    <p>During severe market crashes, correlations between asset classes tend to <strong>spike toward +1</strong> — meaning everything falls together. This happened in 2008 and briefly in March 2020. This is why true diversification also includes <strong>bonds and cash</strong> — they're the assets most likely to hold their value (or even rise) when panic hits. Don't rely solely on diversifying across different stock sectors.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Asset Allocation Strategies -->
+            <section id="asset-allocation" class="card">
+                <h2>🎯 Asset Allocation Strategies</h2>
+
+                <p><strong>Asset allocation</strong> is how you divide your portfolio among different asset classes — primarily stocks (equities), bonds (fixed income), and cash/equivalents. It's the single most important decision in building your portfolio.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>How It Works</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Strategic (Static)</strong></td>
+                            <td>Set a target allocation (e.g., 70/30 stocks/bonds) and stick with it, rebalancing periodically to maintain the percentages.</td>
+                            <td>Most investors. Simple, disciplined, and proven effective over decades. "Set it and forget it."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tactical</strong></td>
+                            <td>Actively adjust allocations based on market conditions — overweight stocks when you expect growth, overweight bonds when you expect trouble.</td>
+                            <td>Experienced investors with strong market views. Warning: most people who try this underperform a static allocation.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Age-Based (Lifecycle)</strong></td>
+                            <td>Gradually shift from stocks to bonds as you get older and closer to needing the money. More aggressive when young, more conservative near retirement.</td>
+                            <td>Long-term retirement investors. Target-date funds automate this approach.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Core-Satellite</strong></td>
+                            <td>The "core" (70–80%) is broad index funds for stability and low cost. The "satellite" (20–30%) is individual stocks, sector ETFs, or alternative investments for potential outperformance.</td>
+                            <td>Investors who want simplicity at the core but enjoy picking some individual investments on the side.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Allocation Strategy Decision -->
+                <div class="mermaid">
+                    graph TD
+                        A["🤔 How involved<br/>do you want to be?"] -->|"Hands-off"| B["📊 Strategic Allocation<br/>Set target mix<br/>Rebalance yearly"]
+                        A -->|"Somewhat active"| C["🎯 Core-Satellite<br/>Index fund core<br/>+ hand-picked satellites"]
+                        A -->|"Very active"| D["⚡ Tactical Allocation<br/>Adjust mix based on<br/>market conditions"]
+                        B --> E["✅ Best for<br/>most investors"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 5: Allocation by Age -->
+            <section id="allocation-by-age" class="card">
+                <h2>📅 Allocation by Age &amp; Risk Tolerance</h2>
+
+                <p>Your ideal asset allocation depends on two main factors: <strong>time horizon</strong> (how many years until you need the money) and <strong>risk tolerance</strong> (how much volatility you can emotionally handle without panic-selling).</p>
+
+                <h3>The Classic Age-Based Rule</h3>
+
+                <div class="card card-success">
+                    <h4>💡 The "110 Minus Your Age" Rule</h4>
+                    <p>A commonly cited guideline: <strong>subtract your age from 110</strong> — that's your target stock percentage. The rest goes to bonds. Example: a 30-year-old would hold 80% stocks, 20% bonds. A 60-year-old would hold 50% stocks, 50% bonds. This is a starting point, not a hard rule — adjust based on your personal risk tolerance and circumstances.</p>
+                </div>
+
+                <h3>Sample Allocations by Life Stage</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Age Range</th>
+                            <th>Time Horizon</th>
+                            <th>Suggested Stock %</th>
+                            <th>Suggested Bond %</th>
+                            <th>Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>20s–30s</strong></td>
+                            <td>30–40+ years</td>
+                            <td>80–90%</td>
+                            <td>10–20%</td>
+                            <td>Decades to recover from downturns. Maximize growth with heavy stock exposure. Can afford volatility.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>40s</strong></td>
+                            <td>20–30 years</td>
+                            <td>70–80%</td>
+                            <td>20–30%</td>
+                            <td>Still growth-oriented but starting to add stability. Peak earning years — contributions are high.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50s</strong></td>
+                            <td>10–20 years</td>
+                            <td>60–70%</td>
+                            <td>30–40%</td>
+                            <td>Retirement is approaching. Start shifting toward preservation while maintaining some growth.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>60s+</strong></td>
+                            <td>5–15 years</td>
+                            <td>40–60%</td>
+                            <td>40–60%</td>
+                            <td>Preservation and income become priorities. Still need some stocks to outpace inflation over a 20–30 year retirement.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Risk Tolerance Self-Assessment</h3>
+
+                <p>Age is only half the picture. Your <strong>emotional tolerance for volatility</strong> matters just as much:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>If the Market Drops 30%…</th>
+                            <th>Your Risk Profile</th>
+                            <th>Allocation Adjustment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"Great — buying opportunity! I'll invest more."</td>
+                            <td><strong>Aggressive</strong></td>
+                            <td>You can handle the higher end of stock allocations for your age.</td>
+                        </tr>
+                        <tr>
+                            <td>"I'm nervous but I'll stay the course."</td>
+                            <td><strong>Moderate</strong></td>
+                            <td>Stick with the standard allocation for your age range.</td>
+                        </tr>
+                        <tr>
+                            <td>"I'm losing sleep. I want to sell everything."</td>
+                            <td><strong>Conservative</strong></td>
+                            <td>Shift 10–20% more toward bonds than the typical recommendation. The best portfolio is one you can actually stick with.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Don't Overestimate Your Risk Tolerance</h4>
+                    <p>Almost everyone thinks they're more risk-tolerant than they actually are — until a real crash happens. A 30% portfolio drop is easy to handle in a textbook example. It's much harder when it's <em>your</em> $300,000 that just became $210,000, headlines are screaming doom, and your friends are panic-selling. <strong>Build a portfolio you'll actually stick with during the worst times</strong>, not just the good times.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Model Portfolios -->
+            <section id="model-portfolios" class="card">
+                <h2>📁 Model Portfolios</h2>
+
+                <p>Here are some well-known model portfolios that range from simple to moderately detailed. Each uses low-cost index funds and has been widely discussed in the investing community.</p>
+
+                <h3>The Three-Fund Portfolio</h3>
+
+                <p>Popularized by the Bogleheads investing community (followers of Vanguard founder John Bogle), this is arguably the simplest effective portfolio:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fund</th>
+                            <th>Allocation</th>
+                            <th>Purpose</th>
+                            <th>Example ETF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>U.S. Total Stock Market</strong></td>
+                            <td>50–60%</td>
+                            <td>Core growth engine — large, mid, and small-cap U.S. stocks</td>
+                            <td>VTI, ITOT, SWTSX</td>
+                        </tr>
+                        <tr>
+                            <td><strong>International Total Stock</strong></td>
+                            <td>20–30%</td>
+                            <td>International diversification — developed and emerging markets</td>
+                            <td>VXUS, IXUS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>U.S. Total Bond Market</strong></td>
+                            <td>20–30%</td>
+                            <td>Stability, income, and ballast during stock market downturns</td>
+                            <td>BND, AGG, SCHZ</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Lazy Portfolio Variations</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Portfolio</th>
+                            <th>Mix</th>
+                            <th>Philosophy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>60/40 Classic</strong></td>
+                            <td>60% stocks / 40% bonds</td>
+                            <td>The traditional balanced portfolio. Good for moderate-risk investors or those nearing retirement. Has historically provided solid returns with manageable volatility.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>80/20 Growth</strong></td>
+                            <td>80% stocks / 20% bonds</td>
+                            <td>Growth-oriented with a cushion. Good for investors in their 30s–40s who want growth but also some downside protection.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>All-in-One Target Date</strong></td>
+                            <td>Varies by retirement year</td>
+                            <td>A single fund that holds stocks and bonds and automatically becomes more conservative as you approach the target retirement date. Maximum simplicity.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Best Portfolio Is One You'll Stick With</h4>
+                    <p>A "perfect" portfolio that you abandon during a downturn will underperform a "good enough" portfolio that you maintain through thick and thin. Simplicity, low costs, and discipline beat complexity every time. If a three-fund portfolio feels too simple, that's actually a feature — fewer decisions means fewer chances to make emotional mistakes.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Rebalancing -->
+            <section id="rebalancing" class="card">
+                <h2>⚖️ Rebalancing Your Portfolio</h2>
+
+                <p><strong>Rebalancing</strong> is the process of bringing your portfolio back to its target allocation after market movements have shifted the percentages. It's essential for maintaining your intended risk level over time.</p>
+
+                <h3>Why Rebalancing Is Necessary</h3>
+
+                <div class="card card-info">
+                    <h4>📊 How Drift Happens</h4>
+                    <p>Imagine you start with a 70/30 stock/bond split. After a great year for stocks, your portfolio might drift to 80/20. You now have more stock market risk than you intended. Rebalancing means selling some stocks and buying bonds to get back to 70/30. Without rebalancing, a portfolio naturally becomes riskier over time because stocks tend to grow faster than bonds.</p>
+                </div>
+
+                <h3>Rebalancing Methods</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>How It Works</th>
+                            <th>Pros &amp; Cons</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Calendar-based</strong></td>
+                            <td>Rebalance on a fixed schedule — quarterly, semi-annually, or annually.</td>
+                            <td><strong>Pro:</strong> Simple, no monitoring needed. <strong>Con:</strong> May rebalance when unnecessary (small drift) or miss large drifts between dates.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Threshold-based</strong></td>
+                            <td>Rebalance whenever any asset class drifts more than 5% from its target (e.g., 70% stocks drifts to 75%+).</td>
+                            <td><strong>Pro:</strong> Only acts when drift is meaningful. <strong>Con:</strong> Requires monitoring your allocation periodically.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cash flow rebalancing</strong></td>
+                            <td>Direct new contributions to the underweight asset class instead of selling anything.</td>
+                            <td><strong>Pro:</strong> No selling = no capital gains taxes. <strong>Con:</strong> Only works if contributions are large enough relative to portfolio size.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Rebalancing in Practice</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Check current allocation</strong></td>
+                            <td>Log into your brokerage account and see what percentage each asset class represents. Most platforms show this on a dashboard.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Compare to target</strong></td>
+                            <td>Is stocks at 78% when your target is 70%? That's an 8% drift — time to rebalance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Adjust</strong></td>
+                            <td>Sell the overweight position and buy the underweight one. Or, direct new money to the underweight class (tax-friendlier in taxable accounts).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Consider tax implications</strong></td>
+                            <td>In tax-advantaged accounts (IRA, 401k), rebalance freely — no tax consequences. In taxable accounts, prefer cash flow rebalancing to avoid capital gains taxes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Don't Over-Rebalance</h4>
+                    <p>Rebalancing too frequently (monthly or more) creates unnecessary transaction costs and potential tax events without meaningful benefit. Research suggests that <strong>annual rebalancing</strong> or <strong>5% threshold rebalancing</strong> captures nearly all the benefit. Once or twice a year is plenty for most investors.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Dollar-Cost Averaging -->
+            <section id="dca" class="card">
+                <h2>💰 Dollar-Cost Averaging (DCA)</h2>
+
+                <p><strong>Dollar-cost averaging</strong> means investing a fixed dollar amount at regular intervals — regardless of what the market is doing. It's one of the most powerful and psychologically comfortable strategies for building wealth over time.</p>
+
+                <h3>How DCA Works</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Amount Invested</th>
+                            <th>Share Price</th>
+                            <th>Shares Bought</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>January</td>
+                            <td>$500</td>
+                            <td>$50</td>
+                            <td>10.0</td>
+                        </tr>
+                        <tr>
+                            <td>February</td>
+                            <td>$500</td>
+                            <td>$40</td>
+                            <td>12.5</td>
+                        </tr>
+                        <tr>
+                            <td>March</td>
+                            <td>$500</td>
+                            <td>$25</td>
+                            <td>20.0</td>
+                        </tr>
+                        <tr>
+                            <td>April</td>
+                            <td>$500</td>
+                            <td>$45</td>
+                            <td>11.1</td>
+                        </tr>
+                        <tr>
+                            <td>May</td>
+                            <td>$500</td>
+                            <td>$55</td>
+                            <td>9.1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td><strong>$2,500</strong></td>
+                            <td><strong>Avg: $43</strong></td>
+                            <td><strong>62.7 shares</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Notice what happens: when prices are low, your fixed $500 buys <em>more</em> shares. When prices are high, it buys fewer. Over time, this naturally lowers your <strong>average cost per share</strong> below the simple average of all the prices. In this example, you paid an average of $39.87 per share ($2,500 ÷ 62.7), even though the average price was $43.</p>
+
+                <h3>DCA vs. Lump Sum Investing</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Description</th>
+                            <th>Historical Edge</th>
+                            <th>Psychological Edge</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Lump Sum</strong></td>
+                            <td>Invest all available money immediately</td>
+                            <td>Wins about 65–70% of the time historically because markets trend upward — more time in the market = more growth</td>
+                            <td>Can be terrifying if the market drops right after you invest. Many people freeze and never invest at all.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DCA</strong></td>
+                            <td>Spread the investment over weeks or months</td>
+                            <td>Slightly lower expected returns than lump sum, but reduces the risk of bad timing</td>
+                            <td>Much easier emotionally. Removes the pressure of "when should I invest?" — the answer is always "now, incrementally."</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 You're Probably Already Dollar-Cost Averaging</h4>
+                    <p>If you contribute to a 401(k) from every paycheck, you're already doing DCA. A fixed percentage of each paycheck goes into your investments at whatever price the market is at that day. This is one of the main reasons 401(k) plans are so effective — they automate the habit of consistent investing and remove the temptation to time the market.</p>
+                </div>
+
+                <!-- Mermaid: DCA Decision Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["💰 You have money<br/>to invest"] --> B{"Do you have it<br/>all at once?"}
+                        B -->|"Yes — windfall,<br/>inheritance, bonus"| C{"Can you handle a<br/>30% drop right away?"}
+                        C -->|"Yes"| D["📈 Lump Sum<br/>Invest it all now<br/>Historically optimal"]
+                        C -->|"No / Unsure"| E["📊 DCA It<br/>Spread over 3–12 months<br/>Sleep better at night"]
+                        B -->|"No — paycheck<br/>contributions"| F["✅ DCA Automatically<br/>You're already doing it!<br/>Just keep contributing"]
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#10b981,stroke:#059669,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 9: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Portfolio Mistakes</h2>
+
+                <p>Even with good intentions, investors frequently make portfolio construction errors that cost them returns or expose them to unnecessary risk.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It's a Problem</th>
+                            <th>Better Approach</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Over-concentration</strong></td>
+                            <td>Putting 50%+ in a single stock or sector. If that company/sector crashes, so does your portfolio.</td>
+                            <td>No single stock should be more than 5–10% of your portfolio. Use index funds for broad exposure.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Home country bias</strong></td>
+                            <td>Investing only in U.S. stocks. The U.S. is ~60% of global market cap, but not 100%. Other markets can outperform for long stretches.</td>
+                            <td>Include 20–40% international stocks. International diversification reduces country-specific risk.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chasing past performance</strong></td>
+                            <td>Buying whatever went up the most last year. Last year's winners are often this year's losers. Performance mean-reverts.</td>
+                            <td>Stick to your target allocation. Rebalance by buying what's gone <em>down</em>, not what's gone up.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring costs</strong></td>
+                            <td>Paying 1%+ expense ratios when index funds charge 0.03–0.10%. That difference compounds into tens of thousands over a career.</td>
+                            <td>Use low-cost index funds and ETFs. Every dollar in fees is a dollar not compounding for you.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emotional trading</strong></td>
+                            <td>Panic-selling during crashes and FOMO-buying during rallies. This is the #1 wealth destroyer for individual investors.</td>
+                            <td>Automate your investing. Set up automatic contributions and pretend your brokerage app doesn't exist during volatile periods.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Not investing at all</strong></td>
+                            <td>Waiting for the "perfect time" to invest. Time in the market beats timing the market — every year you wait costs you compounding growth.</td>
+                            <td>Start now with whatever you have, even if it's small. Increase contributions as your income grows. The best time to plant a tree was 20 years ago; the second best time is today.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Cost of Waiting</h4>
+                    <p>If you invest $500/month starting at age 25, you'll have roughly <strong>$1.1 million by age 65</strong> (assuming 8% average returns). If you wait until age 35 to start, you'll have about <strong>$450,000</strong> — less than half — even though you only missed 10 years of contributions. The difference is entirely due to compounding. Time is your most powerful asset.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Portfolio thinking</strong></td>
+                            <td>Asset allocation — how you mix stocks, bonds, and other assets — matters more than individual stock picks. Get the big picture right first.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diversification</strong></td>
+                            <td>Spread across asset classes, sectors, geographies, and company sizes. Index funds provide instant, broad diversification.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Correlation</strong></td>
+                            <td>Diversification only works when assets don't all move together. Stocks + bonds is effective because their correlation is typically low or negative.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Age-based allocation</strong></td>
+                            <td>"110 minus your age" in stocks is a starting point. Adjust based on your actual risk tolerance and financial goals.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rebalancing</strong></td>
+                            <td>Check your allocation once or twice a year. Rebalance when any asset drifts 5%+ from target. Use new contributions to rebalance when possible.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dollar-cost averaging</strong></td>
+                            <td>Invest a fixed amount regularly. You buy more when prices are low, less when high. Removes emotion and builds wealth on autopilot.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Start now</strong></td>
+                            <td>The biggest mistake is not investing at all. Time and compounding are your greatest allies. A simple three-fund portfolio is all most people need.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of portfolio construction principles.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: What explains roughly 90% of a portfolio's long-term return variability?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Individual stock selection</label>
+                        <label><input type="radio" name="q1" value="1"> Market timing</label>
+                        <label><input type="radio" name="q1" value="2"> Asset allocation (the mix of stocks, bonds, etc.)</label>
+                        <label><input type="radio" name="q1" value="3"> The brokerage platform you use</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: Using the "110 minus your age" rule, what stock percentage would a 40-year-old target?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> 60%</label>
+                        <label><input type="radio" name="q2" value="1"> 70%</label>
+                        <label><input type="radio" name="q2" value="2"> 80%</label>
+                        <label><input type="radio" name="q2" value="3"> 40%</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: Why does dollar-cost averaging lower your average cost per share?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Brokerages offer discounts for recurring investments</label>
+                        <label><input type="radio" name="q3" value="1"> You always buy at the lowest price</label>
+                        <label><input type="radio" name="q3" value="2"> You skip months when prices are high</label>
+                        <label><input type="radio" name="q3" value="3"> A fixed dollar amount buys more shares when prices are low and fewer when high</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: Your portfolio has drifted from 70/30 stocks/bonds to 82/18. What should you do?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Rebalance by selling some stocks and buying bonds to return to 70/30</label>
+                        <label><input type="radio" name="q4" value="1"> Keep the new allocation since stocks are performing well</label>
+                        <label><input type="radio" name="q4" value="2"> Sell everything and start over</label>
+                        <label><input type="radio" name="q4" value="3"> Move entirely to bonds since stocks are overvalued</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: What is the main advantage of low or negative correlation between portfolio assets?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> It guarantees positive returns in all market conditions</label>
+                        <label><input type="radio" name="q5" value="1"> It eliminates all investment risk</label>
+                        <label><input type="radio" name="q5" value="2"> When one asset falls, the other may rise, reducing overall portfolio volatility</label>
+                        <label><input type="radio" name="q5" value="3"> It increases the portfolio's expense ratio</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_07.html" class="btn btn-secondary">← Lesson 7: Technical Analysis Basics</a>
+                <a href="lesson_09.html" class="btn btn-primary">Lesson 9: What Are Stock Options? →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

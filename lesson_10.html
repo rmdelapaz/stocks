@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 10: Master options terminology — strike price, premium, expiration dates, in/at/out of the money, and the Greeks (delta, gamma, theta, vega) explained clearly.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 10: Options Terminology | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 3: Options Fundamentals</a></li>
+            <li aria-current="page">Lesson 10: Options Terminology</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 3 · Lesson 10 of 23</p>
+                <h1>📈 Options Terminology (Strike, Premium, Expiration, Greeks)</h1>
+                <p class="lead">Before you can trade options confidently, you need to speak the language. This lesson is your comprehensive glossary — from the basic terms you met in Lesson 9 to the all-important "Greeks" that measure how an option's price changes in response to different factors.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 45 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 3: Options Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#strike-price">Strike Price Deep Dive</a></li>
+                    <li><a href="#premium">Premium: What You're Really Paying For</a></li>
+                    <li><a href="#expiration">Expiration Dates &amp; Cycles</a></li>
+                    <li><a href="#moneyness">Moneyness: ITM, ATM, OTM</a></li>
+                    <li><a href="#open-interest-volume">Open Interest &amp; Volume</a></li>
+                    <li><a href="#greeks-intro">The Greeks: Why They Matter</a></li>
+                    <li><a href="#delta">Delta (Δ) — Directional Sensitivity</a></li>
+                    <li><a href="#gamma">Gamma (Γ) — Rate of Delta Change</a></li>
+                    <li><a href="#theta">Theta (Θ) — Time Decay</a></li>
+                    <li><a href="#vega">Vega (ν) — Volatility Sensitivity</a></li>
+                    <li><a href="#greeks-together">The Greeks Working Together</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Strike Price -->
+            <section id="strike-price" class="card">
+                <h2>🎯 Strike Price Deep Dive</h2>
+
+                <p>The <strong>strike price</strong> (also called the <strong>exercise price</strong>) is the price at which the option holder can buy (call) or sell (put) the underlying stock. It's the most important number in any options contract because it determines when the option becomes profitable.</p>
+
+                <h3>How Strike Prices Are Set</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Exchanges set them</strong></td>
+                            <td>The options exchange (like CBOE) determines which strike prices are available. You can't choose any arbitrary number — you must pick from the listed strikes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike intervals</strong></td>
+                            <td>Stocks under $25 typically have $2.50 intervals. Stocks $25–$200 have $5 intervals. Above $200, intervals are $10. High-volume stocks often have $1 intervals.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>New strikes are added</strong></td>
+                            <td>As the stock price moves, exchanges add new strike prices to keep options available above and below the current price.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Choosing a Strike Price</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strike Selection</th>
+                            <th>Premium Cost</th>
+                            <th>Probability of Profit</th>
+                            <th>Potential Return</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Deep in-the-money</strong></td>
+                            <td>Expensive (lots of intrinsic value)</td>
+                            <td>High — already profitable</td>
+                            <td>Lower percentage returns (big capital outlay)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At-the-money</strong></td>
+                            <td>Moderate</td>
+                            <td>~50% — a coin flip</td>
+                            <td>Moderate returns for moderate cost</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Out-of-the-money</strong></td>
+                            <td>Cheap (all extrinsic value)</td>
+                            <td>Low — stock must move significantly</td>
+                            <td>Highest percentage returns <em>if</em> it works, but most expire worthless</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Strike Price Tradeoff</h4>
+                    <p>There's always a tradeoff between cost and probability. Cheap, far out-of-the-money options are tempting — "It only costs $0.50!" — but they have a very low chance of being profitable. More expensive, closer-to-the-money options cost more but have a much higher probability of paying off. <strong>Think of strike selection like choosing a seat at a concert</strong>: front-row seats cost more but you're guaranteed a great view; nosebleed seats are cheap but you might not see much.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Premium -->
+            <section id="premium" class="card">
+                <h2>💲 Premium: What You're Really Paying For</h2>
+
+                <p>The <strong>premium</strong> is the price of the options contract — what the buyer pays and the seller receives. But the premium isn't an arbitrary number. It's made up of two distinct components, and understanding them is key to evaluating whether an option is fairly priced.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>What It Is</th>
+                            <th>What Drives It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Intrinsic Value</strong></td>
+                            <td>The "real" value — how much the option is worth if exercised right now. For a call: stock price − strike price (if positive). For a put: strike price − stock price (if positive).</td>
+                            <td>Purely the relationship between the stock price and the strike price. If the option is out-of-the-money, intrinsic value = $0.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Extrinsic Value (Time Value)</strong></td>
+                            <td>The "hope" value — the premium above intrinsic value that reflects the possibility of the option becoming more valuable before expiration.</td>
+                            <td>Time remaining until expiration, implied volatility, and interest rates. More time + higher volatility = more extrinsic value.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Premium Breakdown Example</h4>
+                    <p><strong>Stock price:</strong> $105 &nbsp;|&nbsp; <strong>Call strike:</strong> $100 &nbsp;|&nbsp; <strong>Call premium:</strong> $8.00</p>
+                    <p><strong>Intrinsic value:</strong> $105 − $100 = <strong>$5.00</strong> (the option is $5 in-the-money)</p>
+                    <p><strong>Extrinsic value:</strong> $8.00 − $5.00 = <strong>$3.00</strong> (this is what you're paying for time and possibility)</p>
+                    <p>At expiration, extrinsic value goes to zero. The option will be worth only its intrinsic value. This is why options lose value over time — the extrinsic portion is constantly shrinking.</p>
+                </div>
+
+                <h3>What Makes Premiums Go Up or Down?</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Higher Premium When…</th>
+                            <th>Lower Premium When…</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock price moves toward strike</strong></td>
+                            <td>Calls increase as stock rises; puts increase as stock falls</td>
+                            <td>Calls decrease as stock falls; puts decrease as stock rises</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time to expiration</strong></td>
+                            <td>More time = higher premium (more opportunity for the stock to move)</td>
+                            <td>Less time = lower premium (time decay accelerates near expiration)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implied volatility</strong></td>
+                            <td>Higher IV = higher premium (market expects bigger moves)</td>
+                            <td>Lower IV = lower premium (market expects smaller moves)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interest rates</strong></td>
+                            <td>Calls slightly increase; puts slightly decrease with higher rates</td>
+                            <td>Minor effect — usually negligible for most traders</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3: Expiration -->
+            <section id="expiration" class="card">
+                <h2>📅 Expiration Dates &amp; Cycles</h2>
+
+                <p>Every option has an <strong>expiration date</strong> — the last day the option can be exercised or traded. After this date, the contract ceases to exist. Understanding expiration cycles helps you choose the right time frame for your trades.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expiration Type</th>
+                            <th>How Often</th>
+                            <th>Typical Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weekly (Weeklys)</strong></td>
+                            <td>Expire every Friday</td>
+                            <td>Short-term trades, earnings plays, quick directional bets. High time decay — options lose value very rapidly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monthly (Standard)</strong></td>
+                            <td>Third Friday of each month</td>
+                            <td>The most commonly traded. Good balance of time and cost. This is what most beginners should use.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quarterly</strong></td>
+                            <td>End of each calendar quarter</td>
+                            <td>Used mainly by institutional investors for portfolio hedging.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LEAPS (Long-Term)</strong></td>
+                            <td>1–3 years out</td>
+                            <td>Long-term investment strategies. Lower time decay. We'll cover these in Lesson 20.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Key Expiration Rules</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rule</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Options stop trading at market close on expiration day</strong></td>
+                            <td>For standard equity options, trading ends at 4:00 PM ET on the expiration Friday. After that, you can no longer sell to close.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>In-the-money options are auto-exercised</strong></td>
+                            <td>If your option is ITM by $0.01 or more at expiration, your broker will automatically exercise it (unless you instruct otherwise). This means you'll buy or sell 100 shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Out-of-the-money options expire worthless</strong></td>
+                            <td>If your option is OTM at expiration, it simply disappears. No action needed — you just lose the premium you paid.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You can close early</strong></td>
+                            <td>You don't have to hold until expiration. Most traders close their positions before expiration day — either to take profits or to cut losses.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Expiration Week Is Dangerous for Beginners</h4>
+                    <p>In the final week before expiration, time decay accelerates dramatically and option prices can swing wildly. This is called <strong>"gamma risk"</strong> (more on that below). Beginners should generally avoid holding options into expiration week. Consider closing positions with 1–2 weeks remaining, or use monthly/longer-dated options to give your thesis time to play out.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Moneyness -->
+            <section id="moneyness" class="card">
+                <h2>💎 Moneyness: ITM, ATM, OTM</h2>
+
+                <p><strong>Moneyness</strong> describes the relationship between the stock's current price and the option's strike price. It tells you whether the option has intrinsic value right now.</p>
+
+                <h3>For Call Options</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Condition</th>
+                            <th>Example (Strike = $100)</th>
+                            <th>Intrinsic Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>In-the-Money (ITM)</strong></td>
+                            <td>Stock price &gt; strike price</td>
+                            <td>Stock at $110 → call is $10 ITM</td>
+                            <td>$10 (would profit if exercised now)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At-the-Money (ATM)</strong></td>
+                            <td>Stock price ≈ strike price</td>
+                            <td>Stock at $100 → call is ATM</td>
+                            <td>$0 (right at the break point)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Out-of-the-Money (OTM)</strong></td>
+                            <td>Stock price &lt; strike price</td>
+                            <td>Stock at $90 → call is $10 OTM</td>
+                            <td>$0 (would not be exercised)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>For Put Options (It's Reversed)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Condition</th>
+                            <th>Example (Strike = $100)</th>
+                            <th>Intrinsic Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>In-the-Money (ITM)</strong></td>
+                            <td>Stock price &lt; strike price</td>
+                            <td>Stock at $90 → put is $10 ITM</td>
+                            <td>$10 (would profit if exercised now)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At-the-Money (ATM)</strong></td>
+                            <td>Stock price ≈ strike price</td>
+                            <td>Stock at $100 → put is ATM</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Out-of-the-Money (OTM)</strong></td>
+                            <td>Stock price &gt; strike price</td>
+                            <td>Stock at $110 → put is $10 OTM</td>
+                            <td>$0 (would not be exercised)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Moneyness Spectrum -->
+                <div class="mermaid">
+                    graph LR
+                        A["📉 Deep OTM<br/>Low premium<br/>Low probability"] --> B["⬅️ OTM<br/>No intrinsic value<br/>All extrinsic"]
+                        B --> C["🎯 ATM<br/>Strike ≈ Stock Price<br/>Highest extrinsic value"]
+                        C --> D["➡️ ITM<br/>Has intrinsic value<br/>+ some extrinsic"]
+                        D --> E["📈 Deep ITM<br/>Mostly intrinsic<br/>Moves like stock"]
+                        style A fill:#ef4444,stroke:#dc2626,color:#fff
+                        style C fill:#f59e0b,stroke:#d97706,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 Why ATM Options Have the Highest Extrinsic Value</h4>
+                    <p>At-the-money options have the most <strong>uncertainty</strong> — the stock could easily go either way. That uncertainty is valuable, so the market prices it in as extrinsic (time) value. Deep ITM options are almost certain to stay ITM, and deep OTM options are almost certain to stay OTM — less uncertainty means less extrinsic value.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Open Interest & Volume -->
+            <section id="open-interest-volume" class="card">
+                <h2>📊 Open Interest &amp; Volume</h2>
+
+                <p>When evaluating an option, you need to know how <strong>liquid</strong> it is — can you easily buy and sell it without getting a bad price? Two metrics tell you this.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>What It Measures</th>
+                            <th>What to Look For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>The number of contracts traded <em>today</em>. Resets to zero each day.</td>
+                            <td>Higher volume = more active trading = tighter bid/ask spreads. You'll get better fill prices.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open Interest (OI)</strong></td>
+                            <td>The total number of outstanding contracts that are currently open (not yet closed or exercised). Updated once per day.</td>
+                            <td>Higher OI = more liquidity and market participant interest. Look for OI of at least a few hundred for most trades.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Why Liquidity Matters</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Liquid Option</th>
+                            <th>Illiquid Option</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bid: $4.90 / Ask: $5.10 (spread: $0.20)</td>
+                            <td>Bid: $4.00 / Ask: $6.00 (spread: $2.00)</td>
+                        </tr>
+                        <tr>
+                            <td>You pay near fair value</td>
+                            <td>You overpay to get in and underpay to get out</td>
+                        </tr>
+                        <tr>
+                            <td>Easy to exit the trade quickly</td>
+                            <td>May be stuck if no one wants to buy your contract</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Avoid Illiquid Options</h4>
+                    <p>As a rule of thumb, <strong>stick to options with open interest above 100 and a bid-ask spread under $0.50</strong>. The tightest spreads are found in heavily-traded underlyings (SPY, AAPL, QQQ, TSLA) at near-the-money strikes with monthly expirations. Illiquid options are one of the hidden costs that silently eat into returns.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Greeks Intro -->
+            <section id="greeks-intro" class="card">
+                <h2>🏛️ The Greeks: Why They Matter</h2>
+
+                <p>The <strong>Greeks</strong> are a set of measurements that tell you how sensitive an option's price is to various factors. They're called "Greeks" because they use Greek letters as their names. Understanding the Greeks transforms you from someone who <em>guesses</em> about options to someone who <em>understands</em> them.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Greek</th>
+                            <th>Symbol</th>
+                            <th>Measures Sensitivity To…</th>
+                            <th>The Question It Answers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Delta</strong></td>
+                            <td>Δ</td>
+                            <td>Stock price movement</td>
+                            <td>"How much will my option price change if the stock moves $1?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gamma</strong></td>
+                            <td>Γ</td>
+                            <td>Rate of delta change</td>
+                            <td>"How quickly is delta changing as the stock moves?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Theta</strong></td>
+                            <td>Θ</td>
+                            <td>Time passing</td>
+                            <td>"How much value does my option lose each day just from time passing?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vega</strong></td>
+                            <td>ν</td>
+                            <td>Implied volatility changes</td>
+                            <td>"How much will my option price change if implied volatility shifts by 1%?"</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 You Don't Need to Calculate Them</h4>
+                    <p>Every brokerage platform calculates the Greeks for you automatically. You'll see them displayed next to each option in the options chain. Your job is to <strong>understand what they mean</strong> and use them to make better decisions — not to do the math yourself. Think of them as the "dashboard gauges" of your options position.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Delta -->
+            <section id="delta" class="card">
+                <h2>📐 Delta (Δ) — Directional Sensitivity</h2>
+
+                <p><strong>Delta</strong> measures how much the option's price will change for every <strong>$1 move</strong> in the underlying stock. It's the most important Greek for beginners because it tells you the directional exposure of your option.</p>
+
+                <h3>Delta Values</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option Type</th>
+                            <th>Delta Range</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Calls</strong></td>
+                            <td>0 to +1.0</td>
+                            <td>Always positive. Call prices rise when the stock rises.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Puts</strong></td>
+                            <td>0 to −1.0</td>
+                            <td>Always negative. Put prices rise when the stock <em>falls</em>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Delta by Moneyness</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Moneyness</th>
+                            <th>Call Delta</th>
+                            <th>Put Delta</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Deep ITM</strong></td>
+                            <td>~0.90 to 1.0</td>
+                            <td>~−0.90 to −1.0</td>
+                            <td>Moves almost dollar-for-dollar with the stock. Behaves like owning (or shorting) 100 shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ATM</strong></td>
+                            <td>~0.50</td>
+                            <td>~−0.50</td>
+                            <td>Moves about $0.50 for every $1 stock move. Also roughly a 50% probability of expiring ITM.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deep OTM</strong></td>
+                            <td>~0.05 to 0.20</td>
+                            <td>~−0.05 to −0.20</td>
+                            <td>Barely moves with the stock. Low probability of becoming profitable.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Delta as Probability</h3>
+
+                <div class="card card-success">
+                    <h4>💡 Delta ≈ Probability of Expiring ITM</h4>
+                    <p>A call with a delta of 0.30 has roughly a <strong>30% chance</strong> of expiring in-the-money. A call with a delta of 0.70 has roughly a 70% chance. This isn't a perfect probability, but it's a useful approximation that helps you gauge how likely your trade is to work out. It's one of the most practical uses of delta for everyday decision-making.</p>
+                </div>
+
+                <h3>Delta Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Your position</strong></td>
+                            <td>You own 1 call option with a delta of 0.60, currently worth $5.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock moves up $2</strong></td>
+                            <td>Option gains approximately 0.60 × $2 = <strong>$1.20</strong>. New value ≈ $6.20</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock moves down $3</strong></td>
+                            <td>Option loses approximately 0.60 × $3 = <strong>$1.80</strong>. New value ≈ $3.20</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Position Delta = Total Directional Exposure</h4>
+                    <p>If you own 3 call contracts with delta 0.50, your <strong>position delta</strong> is 0.50 × 3 × 100 = <strong>150 shares</strong> of equivalent exposure. This means your position will behave roughly like owning 150 shares of stock. Position delta helps you understand the total risk of your portfolio, especially when you hold multiple options.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Gamma -->
+            <section id="gamma" class="card">
+                <h2>⚡ Gamma (Γ) — Rate of Delta Change</h2>
+
+                <p><strong>Gamma</strong> measures how much delta itself changes when the stock moves $1. If delta is the speed of your option's price change, gamma is the <strong>acceleration</strong>. It tells you how quickly your directional exposure is shifting.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Range</strong></td>
+                            <td>Always positive for both calls and puts (when you're the buyer).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Highest</strong></td>
+                            <td>At-the-money options near expiration have the highest gamma. Small stock moves cause big delta swings.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lowest</strong></td>
+                            <td>Deep ITM and deep OTM options have low gamma. Their deltas are already near their extremes and don't change much.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Gamma Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Call option delta</td>
+                            <td>0.50</td>
+                        </tr>
+                        <tr>
+                            <td>Gamma</td>
+                            <td>0.05</td>
+                        </tr>
+                        <tr>
+                            <td>Stock moves up $1</td>
+                            <td>New delta = 0.50 + 0.05 = <strong>0.55</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Stock moves up another $1</td>
+                            <td>New delta ≈ 0.55 + 0.05 = <strong>0.60</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Notice what's happening: as the stock moves in your favor, your delta <em>increases</em>. You're gaining more directional exposure as the trade works — gamma acts like an accelerant. This is great when you're right, but it works against you just as fast when you're wrong.</p>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Gamma Risk Near Expiration</h4>
+                    <p>In the final days before expiration, gamma for ATM options spikes dramatically. A stock that's right at your strike price can swing your option's value wildly with even small moves. A $1 move might flip your option from worthless to profitable (or vice versa) in minutes. This is why <strong>expiration week is the most dangerous time</strong> to hold ATM options, especially for beginners.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Theta -->
+            <section id="theta" class="card">
+                <h2>⏳ Theta (Θ) — Time Decay</h2>
+
+                <p><strong>Theta</strong> measures how much value an option loses each day purely from the passage of time — with all else held equal. It's expressed as a <strong>negative number</strong> for option buyers because time decay works against them.</p>
+
+                <h3>How Theta Works</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>For buyers</strong></td>
+                            <td>Theta is your enemy. Your option loses value every day, even on weekends and holidays. You're paying rent on time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>For sellers</strong></td>
+                            <td>Theta is your friend. You collect premium, and time decay works in your favor — the option you sold becomes cheaper to buy back.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Acceleration</strong></td>
+                            <td>Time decay is <strong>not linear</strong>. It accelerates as expiration approaches — especially in the last 30 days. An option loses more value per day in its final week than in its first month.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Theta Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Your position</strong></td>
+                            <td>You own a call option worth $4.00 with theta of −0.08</td>
+                        </tr>
+                        <tr>
+                            <td><strong>After 1 day (stock unchanged)</strong></td>
+                            <td>Option value ≈ $4.00 − $0.08 = <strong>$3.92</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>After 5 days (stock unchanged)</strong></td>
+                            <td>Option value ≈ $4.00 − ($0.08 × 5) = <strong>$3.60</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost per contract per day</strong></td>
+                            <td>$0.08 × 100 shares = <strong>$8/day</strong> in time decay</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Time Decay Curve -->
+                <div class="mermaid">
+                    graph LR
+                        A["📅 90+ Days Out<br/>Slow decay<br/>θ is small"] --> B["📅 60 Days<br/>Moderate decay<br/>θ increasing"]
+                        B --> C["📅 30 Days<br/>Decay accelerates<br/>⚠️ Danger zone"]
+                        C --> D["📅 7 Days<br/>Rapid decay<br/>θ is large"]
+                        D --> E["📅 Expiration<br/>All extrinsic<br/>value = $0"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#f59e0b,stroke:#d97706,color:#fff
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                        style D fill:#ef4444,stroke:#dc2626,color:#fff
+                        style E fill:#991b1b,stroke:#7f1d1d,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The 30-Day Rule for Buyers</h4>
+                    <p>Most experienced options buyers avoid holding positions with fewer than 30 days to expiration (unless they have a very specific short-term thesis). The "sweet spot" for buying options is typically <strong>45–60 days to expiration</strong> — enough time for the trade to work without hemorrhaging value to time decay every day. If your trade hasn't worked with 30 days left, consider closing it rather than fighting accelerating theta.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Vega -->
+            <section id="vega" class="card">
+                <h2>🌊 Vega (ν) — Volatility Sensitivity</h2>
+
+                <p><strong>Vega</strong> measures how much the option's price changes when <strong>implied volatility (IV)</strong> moves by 1 percentage point. Technically, "vega" isn't even a Greek letter — but it's universally used in options trading.</p>
+
+                <h3>Implied Volatility Recap</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Implied Volatility (IV)</strong></td>
+                            <td>The market's forecast of how much the stock price will move in the future. Higher IV = market expects bigger moves. IV is embedded in the option's premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV goes up before events</strong></td>
+                            <td>Earnings announcements, FDA decisions, elections — anything uncertain causes IV to spike, making all options more expensive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV drops after events</strong></td>
+                            <td>Once the uncertain event passes, IV collapses — this is called <strong>IV crush</strong>. Options lose value rapidly even if the stock moves in your direction.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>How Vega Works</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Vega Exposure</th>
+                            <th>Effect</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Option buyers (long)</strong></td>
+                            <td>Positive vega</td>
+                            <td>You <em>benefit</em> when IV rises (your option becomes more valuable) and <em>lose</em> when IV falls.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option sellers (short)</strong></td>
+                            <td>Negative vega</td>
+                            <td>You <em>benefit</em> when IV falls (the option you sold becomes cheaper to buy back) and <em>lose</em> when IV rises.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Vega Example</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Your position</strong></td>
+                            <td>Call option worth $5.00 with vega of 0.15. Current IV = 30%.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV rises to 35%</strong></td>
+                            <td>Option gains 0.15 × 5 = <strong>$0.75</strong>. New value ≈ $5.75 (even if the stock didn't move).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV drops to 25%</strong></td>
+                            <td>Option loses 0.15 × 5 = <strong>$0.75</strong>. New value ≈ $4.25 (even if the stock didn't move).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ IV Crush: The Silent Option Killer</h4>
+                    <p>Many beginners buy calls before an earnings announcement expecting a big move. The stock jumps 5% — but their option <em>still loses money</em>. How? Because IV was sky-high before earnings (premiums were inflated) and collapsed afterward. The 5% stock move wasn't enough to overcome the IV crush. <strong>Rule of thumb:</strong> if you're buying options before a known event, you're paying "event premium." The stock has to move <em>more than the market already expects</em> for you to profit.</p>
+                </div>
+            </section>
+
+            <!-- Section 11: Greeks Together -->
+            <section id="greeks-together" class="card">
+                <h2>🧩 The Greeks Working Together</h2>
+
+                <p>In practice, all four Greeks act on your option simultaneously. Here's a scenario that shows how they interact:</p>
+
+                <div class="card card-info">
+                    <h4>📊 Full Scenario: You Buy 1 Call Option</h4>
+                    <p><strong>Stock:</strong> XYZ at $100 &nbsp;|&nbsp; <strong>Strike:</strong> $100 (ATM) &nbsp;|&nbsp; <strong>Premium:</strong> $5.00 &nbsp;|&nbsp; <strong>Expiration:</strong> 45 days</p>
+                    <p><strong>Greeks:</strong> Delta = 0.50 &nbsp;|&nbsp; Gamma = 0.04 &nbsp;|&nbsp; Theta = −0.07 &nbsp;|&nbsp; Vega = 0.12</p>
+                </div>
+
+                <h3>What Happens Over One Day If…</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What Changes</th>
+                            <th>Effect on Option Price</th>
+                            <th>Greek Responsible</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stock rises $2</td>
+                            <td>+$1.00 (delta × $2 = 0.50 × $2)</td>
+                            <td>Delta</td>
+                        </tr>
+                        <tr>
+                            <td>Delta increases because stock moved up</td>
+                            <td>New delta ≈ 0.58 (0.50 + 0.04 × $2)</td>
+                            <td>Gamma</td>
+                        </tr>
+                        <tr>
+                            <td>One day passes</td>
+                            <td>−$0.07</td>
+                            <td>Theta</td>
+                        </tr>
+                        <tr>
+                            <td>IV drops 2% (from 30% to 28%)</td>
+                            <td>−$0.24 (0.12 × 2)</td>
+                            <td>Vega</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net change</strong></td>
+                            <td><strong>+$1.00 − $0.07 − $0.24 = +$0.69</strong></td>
+                            <td>All four</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Even though the stock went up $2, your option only gained $0.69 because time decay and falling IV worked against you. This is why understanding the Greeks is essential — <strong>the stock moving in your direction is not always enough to profit.</strong></p>
+
+                <!-- Mermaid: Greeks Summary -->
+                <div class="mermaid">
+                    graph TD
+                        A["📊 Option Price<br/>Changes Due To..."] --> B["📐 DELTA<br/>Stock moves $1<br/>Option changes by Δ"]
+                        A --> C["⚡ GAMMA<br/>As stock moves<br/>Delta itself changes"]
+                        A --> D["⏳ THETA<br/>Each day that passes<br/>Option loses θ"]
+                        A --> E["🌊 VEGA<br/>IV changes 1%<br/>Option changes by ν"]
+                        B --> F["Buyers want: big moves ↑↓<br/>in your direction"]
+                        D --> G["Buyers: enemy 👎<br/>Sellers: friend 👍"]
+                        E --> H["Buyers: want IV to rise<br/>Sellers: want IV to fall"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 Greek Priority for Beginners</h4>
+                    <p>When starting out, focus on <strong>delta and theta</strong>. Delta tells you your directional exposure — how much you make or lose per dollar of stock movement. Theta tells you the daily cost of holding the position. Together, they answer the two most important questions: "Am I pointed in the right direction?" and "How much is this costing me every day?" Gamma and vega become more important as you trade larger positions and more complex strategies.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>The exercise price. Closer strikes cost more but are more likely to profit. Farther strikes are cheap but rarely pay off.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>Made of intrinsic value (real) + extrinsic value (time/hope). At expiration, only intrinsic value remains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>Monthly (3rd Friday) is best for beginners. Time decay accelerates in the final 30 days. Consider closing before expiration week.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moneyness</strong></td>
+                            <td>ITM = has intrinsic value. ATM = strike ≈ stock price (highest time value). OTM = no intrinsic value, only hope.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Delta (Δ)</strong></td>
+                            <td>$ change per $1 stock move. Also ≈ probability of expiring ITM. Calls: 0 to +1. Puts: 0 to −1.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gamma (Γ)</strong></td>
+                            <td>Rate of delta change. Highest for ATM options near expiration. Creates accelerating gains (or losses).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Theta (Θ)</strong></td>
+                            <td>Daily time decay cost. Negative for buyers, positive for sellers. Accelerates in last 30 days. The 45–60 DTE sweet spot.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vega (ν)</strong></td>
+                            <td>Sensitivity to IV changes. Buyers want IV to rise; sellers want it to fall. Beware IV crush after events.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of options terminology and the Greeks.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: An option's premium is $7.00, with $4.00 of intrinsic value. What is the extrinsic (time) value?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $7.00</label>
+                        <label><input type="radio" name="q1" value="1"> $3.00</label>
+                        <label><input type="radio" name="q1" value="2"> $4.00</label>
+                        <label><input type="radio" name="q1" value="3"> $11.00</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 2: A put option has a strike price of $80. The stock is at $75. The put is:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Out-of-the-money</label>
+                        <label><input type="radio" name="q2" value="1"> At-the-money</label>
+                        <label><input type="radio" name="q2" value="2"> In-the-money</label>
+                        <label><input type="radio" name="q2" value="3"> Expired</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: A call option has a delta of 0.65. If the stock goes up $3, approximately how much does the option gain?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> $1.95</label>
+                        <label><input type="radio" name="q3" value="1"> $3.00</label>
+                        <label><input type="radio" name="q3" value="2"> $0.65</label>
+                        <label><input type="radio" name="q3" value="3"> $6.50</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: Theta is most harmful to option buyers when:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> The stock is rising quickly</label>
+                        <label><input type="radio" name="q4" value="1"> Implied volatility is increasing</label>
+                        <label><input type="radio" name="q4" value="2"> There are 90+ days to expiration</label>
+                        <label><input type="radio" name="q4" value="3"> There are fewer than 30 days to expiration</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: You buy a call before earnings. The stock jumps 4% but your option loses value. What most likely happened?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Delta was too low</label>
+                        <label><input type="radio" name="q5" value="1"> IV crush — implied volatility collapsed after earnings, destroying extrinsic value</label>
+                        <label><input type="radio" name="q5" value="2"> Gamma reversed direction</label>
+                        <label><input type="radio" name="q5" value="3"> The option was exercised early</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_09.html" class="btn btn-secondary">← Lesson 9: What Are Stock Options?</a>
+                <a href="lesson_11.html" class="btn btn-primary">Lesson 11: Reading an Options Chain →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

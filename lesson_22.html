@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 22: Master trading psychology — overcome FOMO, revenge trading, loss aversion, and overtrading. Build a disciplined trading plan and learn the mental frameworks that separate consistent traders from gamblers.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 22: Trading Psychology &amp; Common Mistakes | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 6: Risk, Psychology &amp; Next Steps</a></li>
+            <li aria-current="page">Lesson 22: Trading Psychology &amp; Common Mistakes</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 6 · Lesson 22 of 23</p>
+                <h1>🧠 Trading Psychology &amp; Common Mistakes</h1>
+                <p class="lead">You can know every strategy in this course, size every position perfectly, and still lose money consistently. The reason? <strong>Your own brain is working against you.</strong> Humans evolved to survive on the savanna, not to trade options. The same instincts that kept our ancestors alive — fear of loss, herd following, fight-or-flight responses — are the exact instincts that destroy trading accounts. This lesson is about understanding the psychological traps that every trader faces, recognizing them in yourself, and building systems to override them.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 6: Risk, Psychology &amp; Next Steps</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#why-psychology">Why Psychology Is the Hardest Part</a></li>
+                    <li><a href="#cognitive-biases">The Seven Deadly Biases</a></li>
+                    <li><a href="#fomo">FOMO: Fear of Missing Out</a></li>
+                    <li><a href="#revenge-trading">Revenge Trading</a></li>
+                    <li><a href="#loss-aversion">Loss Aversion &amp; the Disposition Effect</a></li>
+                    <li><a href="#overtrading">Overtrading</a></li>
+                    <li><a href="#confirmation-bias">Confirmation Bias</a></li>
+                    <li><a href="#anchoring">Anchoring &amp; Sunk Cost</a></li>
+                    <li><a href="#overconfidence">Overconfidence After Wins</a></li>
+                    <li><a href="#trading-plan">Building a Trading Plan</a></li>
+                    <li><a href="#trading-journal">The Trading Journal</a></li>
+                    <li><a href="#emotional-rules">Rules for Emotional Discipline</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Why Psychology -->
+            <section id="why-psychology" class="card">
+                <h2>🧠 Why Psychology Is the Hardest Part</h2>
+
+                <p>Ask any experienced trader what separates consistent winners from chronic losers, and the answer is almost never "strategy." It's <strong>discipline, patience, and emotional control</strong>. The strategies in this course — spreads, iron condors, the Wheel — are available to everyone. The math is the same for all traders. What differs is how people <em>execute</em> under pressure.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What You Know You Should Do</th>
+                            <th>What Your Brain Tells You to Do Instead</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Take the loss at your predetermined stop</td>
+                            <td>"It'll come back — I'll hold a little longer"</td>
+                        </tr>
+                        <tr>
+                            <td>Take profit at your target</td>
+                            <td>"It's still going! I should hold for more"</td>
+                        </tr>
+                        <tr>
+                            <td>Wait for your setup</td>
+                            <td>"The market is moving and I'm missing it — I need to get in NOW"</td>
+                        </tr>
+                        <tr>
+                            <td>Follow your position sizing rules</td>
+                            <td>"I'm on a hot streak — time to go bigger"</td>
+                        </tr>
+                        <tr>
+                            <td>Accept the loss and move on</td>
+                            <td>"I need to make back what I lost — let me put on another trade RIGHT NOW"</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Good News</h4>
+                    <p>These psychological traps aren't character flaws — they're <strong>universal human tendencies</strong> rooted in how our brains process risk, reward, and uncertainty. Every single trader faces them. The difference is that consistent traders have built <strong>systems and rules</strong> that override their instincts. This lesson teaches you to build those systems.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Cognitive Biases Overview -->
+            <section id="cognitive-biases" class="card">
+                <h2>🎯 The Seven Deadly Biases</h2>
+
+                <p>These are the cognitive biases that cause the most damage to options traders. We'll examine each one in detail.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Bias</th>
+                            <th>One-Line Summary</th>
+                            <th>Damage Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>FOMO</td>
+                            <td>Chasing trades because others are profiting or the market is running without you</td>
+                            <td>🔴 High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td>Revenge trading</td>
+                            <td>Immediately entering a new trade to "make back" a loss</td>
+                            <td>🔴 Very High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td>Loss aversion</td>
+                            <td>Holding losers too long and cutting winners too early</td>
+                            <td>🔴 High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td>Overtrading</td>
+                            <td>Taking too many trades, often from boredom or adrenaline addiction</td>
+                            <td>🟡 Moderate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td>Confirmation bias</td>
+                            <td>Only seeking information that supports your existing position</td>
+                            <td>🟡 Moderate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6</strong></td>
+                            <td>Anchoring / sunk cost</td>
+                            <td>Making decisions based on your entry price rather than current reality</td>
+                            <td>🟡 Moderate</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7</strong></td>
+                            <td>Overconfidence</td>
+                            <td>Increasing size or abandoning rules after a winning streak</td>
+                            <td>🔴 High</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3: FOMO -->
+            <section id="fomo" class="card">
+                <h2>😰 FOMO: Fear of Missing Out</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What it feels like</strong></td>
+                            <td>A stock is rallying 8% and everyone online is posting gains. You had no position. You feel a physical urge to buy calls RIGHT NOW, even though you haven't analyzed the setup.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why it's dangerous</strong></td>
+                            <td>FOMO trades are entered without analysis, at the worst possible time (after the move has already happened), with oversized positions (desperation = no discipline), and in high-IV environments (options are expensive because the move already occurred).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The truth</strong></td>
+                            <td>The market offers new opportunities every single day. Missing one trade doesn't matter. Missing one trade and then panic-buying at the top? That matters a lot.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The FOMO Antidote</h4>
+                    <p><strong>Rule:</strong> If you didn't have the trade planned before the move, you don't chase it after. Write this on a sticky note. Put it on your monitor. The best traders feel FOMO just like everyone else — they've just trained themselves not to act on it. <strong>A missed opportunity costs you $0. A FOMO trade can cost you thousands.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 4: Revenge Trading -->
+            <section id="revenge-trading" class="card">
+                <h2>😤 Revenge Trading</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What it feels like</strong></td>
+                            <td>You just lost $500 on a trade. Your stomach is tight. You're angry — not at the market, but at yourself. You immediately scan for another trade to "make it back." You find one that looks okay (but not great) and enter with double the position size because you "need" to recover faster.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why it's the most destructive bias</strong></td>
+                            <td>Revenge trades combine every bad behavior at once: no analysis, oversized positions, emotional entry, and a timeframe determined by anger rather than the market. A revenge trade that also loses creates a spiral — you revenge-trade the revenge trade, doubling down into a catastrophe.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The pattern</strong></td>
+                            <td>Loss → anger → impulsive trade → bigger loss → more anger → bigger impulsive trade → account destruction. This sequence can happen in a single day.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Revenge Trading Spiral -->
+                <div class="mermaid">
+                    graph TD
+                        A["😐 Normal loss<br/>−$300"] --> B["😤 Emotional response<br/>'I need to make it back'"]
+                        B --> C["🎲 Revenge trade<br/>Double size, no plan"]
+                        C --> D{"Outcome?"}
+                        D -->|"Win (lucky)"| E["😃 False confidence<br/>'See, I can recover fast'<br/>Reinforces bad behavior"]
+                        D -->|"Lose (likely)"| F["😡 Now down −$900<br/>Anger intensifies"]
+                        F --> G["🎲🎲 Even bigger revenge trade<br/>Triple size, desperation"]
+                        G --> H["💀 Account damage<br/>−$2,000+ in one day"]
+                        style H fill:#ef4444,stroke:#dc2626,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                        style A fill:#3b82f6,stroke:#2563eb,color:#fff
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Revenge Trading Circuit Breaker</h4>
+                    <p><strong>Rule: After any loss, wait a minimum of 24 hours before entering a new trade.</strong> This is non-negotiable. No exceptions. Not even if the "perfect setup" appears 5 minutes later. If you can't trust yourself to wait, close your trading platform for the rest of the day. The market will be there tomorrow. Your account might not be if you revenge-trade today. Some traders use a daily loss limit — if they lose more than a set amount (e.g., 2% of account in one day), they stop trading for the rest of the day, period.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Loss Aversion -->
+            <section id="loss-aversion" class="card">
+                <h2>😖 Loss Aversion &amp; the Disposition Effect</h2>
+
+                <p><strong>Loss aversion</strong> is the most well-documented bias in behavioral economics: the pain of losing $1 is psychologically about <strong>twice as intense</strong> as the pleasure of gaining $1. This asymmetry causes a devastating pattern called the <strong>disposition effect</strong>: traders sell winners too early (to lock in the pleasure of a gain) and hold losers too long (to avoid the pain of realizing a loss).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What You Should Do</th>
+                            <th>What Loss Aversion Makes You Do</th>
+                            <th>The Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Let winners run to your profit target</td>
+                            <td>Close the trade the moment it shows any profit — "I can't let this green turn to red!"</td>
+                            <td>Many small wins, but you never capture the big moves that offset your losses</td>
+                        </tr>
+                        <tr>
+                            <td>Cut losses at your predetermined stop</td>
+                            <td>Hold the losing trade — "It's only a loss if I sell. It'll come back."</td>
+                            <td>Small losses become large losses. A $200 loss you should have taken becomes a $600 loss you can't ignore</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Fix: Make Exits Automatic</h4>
+                    <p>The solution isn't willpower — it's <strong>pre-committed rules</strong>. Before you enter any trade, write down your profit target and your stop-loss. Then execute them mechanically. "When the spread reaches 50% of max profit, I close." "When the loss reaches $300, I close." No deliberation, no "let me think about it." The decision was already made. <strong>You made the decision when you were calm and rational (before the trade). Don't overrule that decision when you're emotional (during the trade).</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 6: Overtrading -->
+            <section id="overtrading" class="card">
+                <h2>📈 Overtrading</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What it looks like</strong></td>
+                            <td>Placing 3–5 trades per day. Having 15+ open positions. Constantly scanning for setups. Feeling anxious if you don't have a trade on. Checking your portfolio every 10 minutes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why it happens</strong></td>
+                            <td>Trading triggers dopamine — the same chemical involved in gambling. Each trade is a "pull of the slot machine." Some traders get addicted to the action itself, not the profits. Boredom also drives overtrading — "I should be doing something."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The cost</strong></td>
+                            <td>Commissions and fees add up. Bid-ask slippage on each trade bleeds capital. More positions = more monitoring stress = more emotional decisions. Quality of analysis drops with quantity of trades.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Overtrading Test</h4>
+                    <p>Ask yourself: "If this trade didn't exist, would I go out of my way to find it — or am I entering it because it's there?" Most overtrading happens because a setup is "good enough," not because it's genuinely compelling. <strong>The best traders are remarkably selective.</strong> They might only take 2–4 trades per month, but each one is well-researched, properly sized, and high-conviction. Trading less often almost always improves results.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Confirmation Bias -->
+            <section id="confirmation-bias" class="card">
+                <h2>🔍 Confirmation Bias</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What it is</strong></td>
+                            <td>Once you take a position, you unconsciously seek out information that confirms your thesis and ignore or dismiss information that contradicts it. You're no longer analyzing — you're rationalizing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>How it shows up</strong></td>
+                            <td>You're long a stock. You read five bullish articles and one bearish one. You remember the bullish ones and dismiss the bearish one as "FUD." You follow analysts who agree with you and unfollow those who don't. You interpret neutral news as positive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why it's dangerous</strong></td>
+                            <td>It prevents you from updating your thesis when conditions change. You hold a losing position because you've surrounded yourself with confirming voices, even as the original thesis has broken down.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Antidote: Steel-Man the Opposition</h4>
+                    <p>Before entering any trade, write down the <strong>best case for the opposite side</strong>. If you're bullish, write the strongest bearish argument you can construct. If you can't articulate a compelling bear case, you don't understand the trade well enough. If you can — and the bullish case still wins — you've pressure-tested your thesis and can trade with genuine confidence, not blind hope.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Anchoring -->
+            <section id="anchoring" class="card">
+                <h2>⚓ Anchoring &amp; Sunk Cost</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bias</th>
+                            <th>How It Appears in Trading</th>
+                            <th>The Fix</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Anchoring</strong></td>
+                            <td>"I bought at $50, so I won't sell until it gets back to $50." Your entry price is irrelevant to where the stock is going next. The market doesn't know or care what you paid.</td>
+                            <td>Ask: "If I didn't own this position, would I enter it today at the current price?" If the answer is no, close it. Your entry price is history — make decisions based on the present.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sunk cost fallacy</strong></td>
+                            <td>"I've already lost $400 on this position — I can't close it now, that would mean the $400 is wasted." The $400 is already gone whether you close or hold. Holding a losing position doesn't un-lose the $400.</td>
+                            <td>The $400 is gone. The question is: "What gives me the best expected return from this point forward — holding or closing?" If closing and redeploying the remaining capital elsewhere is better, close.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 9: Overconfidence -->
+            <section id="overconfidence" class="card">
+                <h2>🏆 Overconfidence After Wins</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What it feels like</strong></td>
+                            <td>You've won 7 trades in a row. You feel invincible. "I've figured this out." You start increasing position sizes. You skip your checklist. You take trades that don't meet your usual criteria because "my instincts are on fire."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why it's a trap</strong></td>
+                            <td>Winning streaks in options trading are often a product of favorable market conditions (bull market, low volatility, sector rotation in your favor) — not necessarily superior skill. When conditions change, the same approach that produced 7 winners can produce 7 losers. And if you've tripled your position size during the streak, those losses are devastating.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The pattern</strong></td>
+                            <td>Small wins with proper sizing → bigger wins with bigger sizing → "I'm a genius" → one large loss at inflated size wipes out all previous gains. The math: seven wins of $300 each = $2,100. One loss at 3× size = $2,400. Net result: negative.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Winning Streak Rule</h4>
+                    <p><strong>Never increase position size during a winning streak.</strong> If anything, winning streaks are when you should be most disciplined — because they're when you're most likely to abandon your rules. Keep the same position sizes, the same checklist, the same stop-losses. Let the compounding of consistent, properly-sized wins grow your account. Don't let one oversized trade give it all back.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Trading Plan -->
+            <section id="trading-plan" class="card">
+                <h2>📋 Building a Trading Plan</h2>
+
+                <p>A <strong>trading plan</strong> is a written document that defines your rules <em>before</em> you're in the heat of the moment. It's your playbook — and following it consistently is the single best predictor of long-term success.</p>
+
+                <h3>Trading Plan Template</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>What to Include</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Strategies I trade</strong></td>
+                            <td>List only the strategies you've studied and practiced. Don't trade strategies you don't understand.</td>
+                            <td>"I trade: vertical spreads, iron condors, and the Wheel. I do not trade: strangles, butterflies, or anything I haven't paper-traded for 30 days."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Position sizing rules</strong></td>
+                            <td>Max risk per trade, max portfolio risk, max per underlying, cash reserve target.</td>
+                            <td>"Max 2% per trade. Max 8% total risk. Max 2 positions per underlying. Minimum 40% cash."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Entry criteria</strong></td>
+                            <td>Specific conditions that must be met before you enter. IV level, delta target, DTE range, technical levels.</td>
+                            <td>"Iron condors: IVR > 40%, 30–45 DTE, short strikes at 16 delta, no earnings within expiration."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Exit rules</strong></td>
+                            <td>Profit target, stop-loss, time-based exit. Written in advance.</td>
+                            <td>"Close at 50% max profit. Close if loss reaches 2× credit. Close all positions at 21 DTE."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Daily loss limit</strong></td>
+                            <td>Maximum loss per day before you stop trading.</td>
+                            <td>"If I lose more than 3% of my account in one day, I close all positions and stop for the day."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Review schedule</strong></td>
+                            <td>When you review trades, update the journal, and evaluate performance.</td>
+                            <td>"Weekly review every Sunday. Monthly performance review on the 1st. Quarterly strategy review."</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Plan's Purpose</h4>
+                    <p>The trading plan isn't about being rigid — it's about <strong>making decisions when you're rational</strong> (while writing the plan) instead of when you're emotional (while in a trade). Think of it as "past-you" giving instructions to "future-you." Past-you is calm, analytical, and objective. Future-you is panicking because the stock just dropped 4% in 20 minutes. <strong>Future-you should follow past-you's instructions.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 11: Trading Journal -->
+            <section id="trading-journal" class="card">
+                <h2>📓 The Trading Journal</h2>
+
+                <p>A <strong>trading journal</strong> records every trade you make — the setup, your reasoning, the outcome, and what you learned. It's the most powerful tool for improving your trading over time, and almost no beginners use one.</p>
+
+                <h3>What to Record for Every Trade</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Date and time</strong></td>
+                            <td>Track when you trade. Are you making worse decisions at certain times of day?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Underlying and strategy</strong></td>
+                            <td>What did you trade and what strategy did you use?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entry thesis (3–4 sentences)</strong></td>
+                            <td>Why did you enter? What was the setup? Be specific — "I think it'll go up" isn't a thesis.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entry price and strikes</strong></td>
+                            <td>Exact details of the position.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Position size and max risk</strong></td>
+                            <td>How many contracts? What's the max loss? What percentage of account?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Planned exit (profit target and stop)</strong></td>
+                            <td>Where will you take profit? Where will you cut losses?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emotional state at entry</strong></td>
+                            <td>Were you calm and following your plan? Or were you excited, anxious, or revenge-trading?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exit date and price</strong></td>
+                            <td>When and why did you close?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>P/L (dollar and percentage)</strong></td>
+                            <td>What was the result?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lessons learned</strong></td>
+                            <td>What would you do differently? What worked? What didn't?</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Journal's Real Value: Patterns</h4>
+                    <p>After 50–100 trades, your journal becomes a goldmine. You'll discover patterns you'd never see otherwise: "I lose money 80% of the time when I trade on Mondays." "My iron condors on tech stocks win 70% but my iron condors on small-caps only win 40%." "Every trade I enter while feeling angry loses money." These insights are worth more than any strategy. <strong>The journal turns your trading history into a feedback loop for continuous improvement.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 12: Emotional Rules -->
+            <section id="emotional-rules" class="card">
+                <h2>🧘 Rules for Emotional Discipline</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Rule</th>
+                            <th>Why It Works</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td><strong>24-hour rule after a loss:</strong> Don't enter a new trade for 24 hours after closing a losing position.</td>
+                            <td>Prevents revenge trading. Forces you to cool down and return to your plan before acting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td><strong>Daily loss limit:</strong> If you lose 2–3% of your account in a day, stop trading until tomorrow.</td>
+                            <td>Caps worst-case daily damage. Prevents emotional spirals.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td><strong>Checklist before every trade:</strong> Complete the pre-trade checklist (Lesson 21) before entering any position. No exceptions.</td>
+                            <td>Forces analytical thinking. Makes it harder to enter impulsive trades when you have to justify them on paper.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td><strong>No trading during the first and last 15 minutes:</strong> Market open and close are the most volatile and emotional periods.</td>
+                            <td>Avoids getting caught in opening-bell FOMO or end-of-day panic. Let the dust settle.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td><strong>Never trade while upset, tired, or intoxicated:</strong> If your emotional or physical state is compromised, step away.</td>
+                            <td>Your brain can't make good decisions when it's impaired. Trading is cognitive work — treat it accordingly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6</strong></td>
+                            <td><strong>Review your plan every Monday:</strong> Re-read your trading plan at the start of every week.</td>
+                            <td>Keeps rules fresh in your mind. Prevents gradual rule drift ("I'll just skip the checklist this once...").</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7</strong></td>
+                            <td><strong>Celebrate process, not profits:</strong> Congratulate yourself for following your plan — even on losing trades. Discipline is what you're building, not luck.</td>
+                            <td>Reinforces the right behavior. A loss where you followed your plan is a success. A win where you broke all your rules is a failure — you just don't know it yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Psychology > Strategy</strong></td>
+                            <td>The best strategy in the world fails if you can't execute it under pressure. Emotional discipline is the edge most traders lack.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FOMO</strong></td>
+                            <td>If you didn't plan the trade before the move, don't chase it after. A missed trade costs $0; a FOMO trade can cost thousands.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenge trading</strong></td>
+                            <td>The most destructive bias. Mandatory 24-hour cooldown after any loss. Daily loss limits as a circuit breaker.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Loss aversion</strong></td>
+                            <td>Pre-define exits before entry. Execute them mechanically. "Past-you" gives orders; "future-you" follows them.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trading plan</strong></td>
+                            <td>A written document defining strategies, sizing, entry criteria, exit rules, and loss limits. Created when calm, followed when emotional.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trading journal</strong></td>
+                            <td>Record every trade including thesis, emotional state, and lessons learned. After 50+ trades, the patterns you discover will transform your results.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Core truth</strong></td>
+                            <td>A disciplined loss where you followed your plan is a success. A lucky win where you broke every rule is a failure waiting to be revealed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of trading psychology.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: You just lost $400 on a trade and immediately feel the urge to enter a new trade to "win it back." This is an example of:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Confirmation bias</label>
+                        <label><input type="radio" name="q1" value="1"> FOMO</label>
+                        <label><input type="radio" name="q1" value="2"> Revenge trading</label>
+                        <label><input type="radio" name="q1" value="3"> Anchoring</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 2: The disposition effect causes traders to:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Cut winners too early and hold losers too long</label>
+                        <label><input type="radio" name="q2" value="1"> Hold winners too long and cut losers too early</label>
+                        <label><input type="radio" name="q2" value="2"> Avoid trading entirely after a loss</label>
+                        <label><input type="radio" name="q2" value="3"> Only trade in the first hour of the market</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: What is the most effective way to combat emotional decision-making during a trade?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Develop thicker skin and learn to ignore emotions</label>
+                        <label><input type="radio" name="q3" value="1"> Trade larger positions so losses feel smaller relative to potential gains</label>
+                        <label><input type="radio" name="q3" value="2"> Only trade when you feel confident</label>
+                        <label><input type="radio" name="q3" value="3"> Pre-define exit rules before entering and follow them mechanically</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 4: After winning 8 trades in a row, you should:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Double your position size since you're clearly on a hot streak</label>
+                        <label><input type="radio" name="q4" value="1"> Keep the same position size and continue following your trading plan</label>
+                        <label><input type="radio" name="q4" value="2"> Take a month off trading since a losing streak is statistically due</label>
+                        <label><input type="radio" name="q4" value="3"> Switch to a more aggressive strategy to capitalize on your momentum</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: Which statement best describes the relationship between a losing trade and your trading plan?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> A loss always means the trading plan is flawed and needs to be changed</label>
+                        <label><input type="radio" name="q5" value="1"> Losses prove that trading plans don't work</label>
+                        <label><input type="radio" name="q5" value="2"> A loss where you followed your plan is a successful execution — losses are a normal cost of doing business</label>
+                        <label><input type="radio" name="q5" value="3"> You should only follow your plan when trading is going well</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_21.html" class="btn btn-secondary">← Lesson 21: Position Sizing &amp; Risk Management</a>
+                <a href="lesson_23.html" class="btn btn-primary">Lesson 23: Taxes, Regulations &amp; Next Steps →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

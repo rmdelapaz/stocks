@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 16: Learn protective puts as portfolio insurance and collars as a cost-effective hedging strategy — profit/loss profiles, strike selection, real-world examples, and when to use each.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 16: Protective Puts &amp; Collars | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 4: Basic Options Strategies</a></li>
+            <li aria-current="page">Lesson 16: Protective Puts &amp; Collars</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 4 · Lesson 16 of 23</p>
+                <h1>🛡️ Protective Puts &amp; Collars</h1>
+                <p class="lead">In Lesson 14, you learned to buy puts for speculation. In Lesson 15, you learned to sell calls for income. Now we combine these concepts into two of the most important <strong>hedging strategies</strong> in options trading. The protective put is portfolio insurance — simple but costly. The collar is the clever upgrade — it funds the insurance by capping your upside. Together, they're the answer to every investor's question: "How do I protect my gains without selling my stock?"</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 4: Basic Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#protective-put">The Protective Put (Married Put)</a></li>
+                    <li><a href="#protective-put-pl">Protective Put: Profit &amp; Loss</a></li>
+                    <li><a href="#protective-put-strikes">Choosing the Right Put Strike</a></li>
+                    <li><a href="#cost-of-insurance">The Cost of Insurance</a></li>
+                    <li><a href="#example-protective">Real-World Example: Protective Put Saves the Day</a></li>
+                    <li><a href="#what-is-collar">The Collar Strategy</a></li>
+                    <li><a href="#collar-pl">Collar: Profit &amp; Loss</a></li>
+                    <li><a href="#collar-types">Types of Collars</a></li>
+                    <li><a href="#example-collar">Real-World Example: Collar on a Concentrated Position</a></li>
+                    <li><a href="#protective-vs-collar">Protective Put vs. Collar — Side by Side</a></li>
+                    <li><a href="#when-to-use">When to Use Each Strategy</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Protective Put -->
+            <section id="protective-put" class="card">
+                <h2>🛡️ The Protective Put (Married Put)</h2>
+
+                <p>A <strong>protective put</strong> is the simplest hedging strategy: you own stock and you buy a put option on the same stock. The put acts as <strong>insurance</strong> — if the stock drops, the put increases in value, offsetting your losses. If the stock rises, you participate fully in the gains (minus the cost of the put).</p>
+
+                <p>When the stock and the put are purchased at the same time, the combination is called a <strong>married put</strong>. The concept is identical — the only difference is timing.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Position</strong></td>
+                            <td>Own 100 shares + buy 1 put option</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Bullish long-term, but worried about near-term downside</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>Unlimited (stock can rise indefinitely) minus the put premium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>(Stock price − put strike + put premium) × 100. Capped and defined.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>Stock purchase price + put premium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay</strong></td>
+                            <td>Works against you — the put loses value over time (negative theta)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>The put premium — this is the price of insurance</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Protective Put Concept -->
+                <div class="mermaid">
+                    graph LR
+                        A["🏦 You own<br/>100 shares at $100"] --> B["🛡️ Buy a Put<br/>e.g. $95 strike for $3"]
+                        B --> C{"What happens<br/>at expiration?"}
+                        C -->|"Stock rises to $120"| D["💰 Full upside!<br/>$120 − $100 − $3 put cost<br/>= $17/share profit"]
+                        C -->|"Stock stays at $100"| E["😐 Flat<br/>Only lost the $3<br/>put premium"]
+                        C -->|"Stock crashes to $70"| F["🛡️ Protected!<br/>Put limits loss to<br/>$100 − $95 + $3 = $8/share"]
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                        style F fill:#3b82f6,stroke:#2563eb,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The Insurance Analogy — Revisited</h4>
+                    <p>In Lesson 14, we introduced the insurance analogy. Now let's make it precise. The <strong>put premium</strong> is your insurance premium — what you pay for protection. The <strong>put strike</strong> determines your deductible — the gap between your stock price and where protection kicks in. A higher strike (closer to the stock price) means less deductible but costs more. A lower strike means a bigger deductible but costs less. Just like car insurance: full coverage is expensive, and liability-only is cheap but leaves you exposed.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Protective Put P/L -->
+            <section id="protective-put-pl" class="card">
+                <h2>📊 Protective Put: Profit &amp; Loss</h2>
+
+                <p>Let's trace the full P/L for a protective put position. You own 100 shares at $100 and buy a $95 put for $3.00.</p>
+
+                <h3>P/L Table: Own at $100, $95 Put Bought for $3.00</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Stock P/L</th>
+                            <th>Put P/L</th>
+                            <th>Combined P/L (per share)</th>
+                            <th>Combined P/L (per contract)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$70</td>
+                            <td>−$30.00</td>
+                            <td>+$22.00</td>
+                            <td>−$8.00</td>
+                            <td><strong>−$800</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$80</td>
+                            <td>−$20.00</td>
+                            <td>+$12.00</td>
+                            <td>−$8.00</td>
+                            <td><strong>−$800</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$87</td>
+                            <td>−$13.00</td>
+                            <td>+$5.00</td>
+                            <td>−$8.00</td>
+                            <td><strong>−$800</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$92 (breakeven of put)</td>
+                            <td>−$8.00</td>
+                            <td>$0.00</td>
+                            <td>−$8.00</td>
+                            <td><strong>−$800</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$95 (put strike)</td>
+                            <td>−$5.00</td>
+                            <td>−$3.00</td>
+                            <td>−$8.00</td>
+                            <td><strong>−$800</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (purchase price)</td>
+                            <td>$0.00</td>
+                            <td>−$3.00</td>
+                            <td>−$3.00</td>
+                            <td><strong>−$300</strong></td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$103 (breakeven)</td>
+                            <td>+$3.00</td>
+                            <td>−$3.00</td>
+                            <td>$0.00</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$110</td>
+                            <td>+$10.00</td>
+                            <td>−$3.00</td>
+                            <td>+$7.00</td>
+                            <td><strong>+$700</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>+$20.00</td>
+                            <td>−$3.00</td>
+                            <td>+$17.00</td>
+                            <td><strong>+$1,700</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Reading the P/L</h4>
+                    <p>Three things stand out. First, the <strong>floor</strong>: no matter how far the stock drops — $80, $70, even $50 — your maximum loss is always $800. That's the gap between your purchase price and the put strike ($5), plus the premium ($3), times 100. Second, the <strong>unlimited upside</strong> is preserved: above $103, you profit dollar-for-dollar with the stock (minus the $3 insurance cost). Third, the <strong>dead zone</strong>: between $95 and $103, you lose some money — you're past the put's protection but haven't recovered the premium cost yet. This dead zone is the "deductible" of your insurance.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Choosing Strikes -->
+            <section id="protective-put-strikes" class="card">
+                <h2>🎯 Choosing the Right Put Strike</h2>
+
+                <p>The strike you choose determines the balance between protection and cost. Here's a comparison using a $100 stock with 60-day puts.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strike</th>
+                            <th>Distance OTM</th>
+                            <th>Premium</th>
+                            <th>Max Loss (per share)</th>
+                            <th>Breakeven</th>
+                            <th>Protection Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>$100 (ATM)</strong></td>
+                            <td>0%</td>
+                            <td>~$5.00</td>
+                            <td>$5.00</td>
+                            <td>$105.00</td>
+                            <td>🛡️🛡️🛡️ Maximum — protected from the first dollar of decline</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$95 (5% OTM)</strong></td>
+                            <td>5%</td>
+                            <td>~$3.00</td>
+                            <td>$8.00</td>
+                            <td>$103.00</td>
+                            <td>🛡️🛡️ Strong — absorb first 5%, then fully protected</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$90 (10% OTM)</strong></td>
+                            <td>10%</td>
+                            <td>~$1.50</td>
+                            <td>$11.50</td>
+                            <td>$101.50</td>
+                            <td>🛡️ Moderate — crash protection only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$85 (15% OTM)</strong></td>
+                            <td>15%</td>
+                            <td>~$0.75</td>
+                            <td>$15.75</td>
+                            <td>$100.75</td>
+                            <td>🔰 Minimal — "black swan" insurance only</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Sweet Spot: 5–10% OTM</h4>
+                    <p>Most investors find the <strong>5% OTM</strong> strike to be the best balance. It's affordable enough to use regularly, and it protects against the kind of significant drops (10–30%) that actually threaten a portfolio. ATM puts are expensive and eat into returns even in good years. Far OTM puts are cheap but only help in crash scenarios. The 5% OTM put handles the most common use case: "I want to stay invested, but I can't afford to lose more than 8–10% over the next few months."</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Cost of Insurance -->
+            <section id="cost-of-insurance" class="card">
+                <h2>💸 The Cost of Insurance</h2>
+
+                <p>The protective put's biggest weakness is its <strong>cost</strong>. Let's quantify how much ongoing protection eats into your returns.</p>
+
+                <h3>Annual Cost of Continuous Protection</h3>
+
+                <p>Assuming you buy a new 60-day put every 2 months (6 puts per year) on a $100 stock:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strike</th>
+                            <th>Premium per Cycle</th>
+                            <th>Annual Cost (6 cycles)</th>
+                            <th>% of Stock Value</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>$100 ATM</strong></td>
+                            <td>$5.00</td>
+                            <td>$30.00/share ($3,000)</td>
+                            <td>30%</td>
+                            <td>🚩 Extremely expensive. Wipes out most normal returns.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$95 (5% OTM)</strong></td>
+                            <td>$3.00</td>
+                            <td>$18.00/share ($1,800)</td>
+                            <td>18%</td>
+                            <td>⚠️ Costly. Eats significantly into long-term returns.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$90 (10% OTM)</strong></td>
+                            <td>$1.50</td>
+                            <td>$9.00/share ($900)</td>
+                            <td>9%</td>
+                            <td>⚠️ Noticeable drag. Roughly offsets an average year of stock appreciation.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$85 (15% OTM)</strong></td>
+                            <td>$0.75</td>
+                            <td>$4.50/share ($450)</td>
+                            <td>4.5%</td>
+                            <td>✅ Manageable, but only protects against severe crashes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Continuous Protection Problem</h4>
+                    <p>This table reveals why most investors <strong>don't</strong> run protective puts year-round. Even the cheapest option costs 4.5% annually — and the average stock market return is roughly 10%. You'd give up nearly half your expected return to insurance that pays off only in a crash. This is the exact problem that collars solve, which we'll cover next. <strong>The takeaway: use protective puts tactically during specific risk periods, not as permanent portfolio insurance.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 5: Protective Put Example -->
+            <section id="example-protective" class="card">
+                <h2>✅ Real-World Example: Protective Put Saves the Day</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Pre-Election Hedge</h4>
+                    <p><strong>Stock:</strong> You own 100 shares of MARKETS ETF at $250, purchased at $220. You have $3,000 in unrealized gains.</p>
+                    <p><strong>Concern:</strong> A contentious election is 6 weeks away. Historically, markets can swing 5–15% around elections. You don't want to sell (tax reasons), but you can't afford to lose your gains.</p>
+                    <p><strong>Action:</strong> Buy a $240 put (4% OTM) for $5.00 per share ($500 total), expiring 50 days out.</p>
+                </div>
+
+                <h3>Protection Parameters</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Insurance cost</strong></td>
+                            <td>$500 (2% of position value)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss from current price</strong></td>
+                            <td>($250 − $240 + $5) × 100 = <strong>$1,500</strong> (6% of position)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Without the put, a 15% crash to $212.50 would cost</strong></td>
+                            <td><strong>$3,750</strong> — wiping out all your gains and then some</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$255 — the stock needs to rise 2% for the position to break even</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Three Possible Outcomes</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Outcome</th>
+                            <th>Stock Price</th>
+                            <th>Without Put</th>
+                            <th>With Put</th>
+                            <th>Insurance Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Market rallies</strong></td>
+                            <td>$270</td>
+                            <td>+$2,000</td>
+                            <td>+$1,500</td>
+                            <td>Cost you $500. Insurance "wasted" but you still profited handsomely.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market stays flat</strong></td>
+                            <td>$250</td>
+                            <td>$0</td>
+                            <td>−$500</td>
+                            <td>Cost you $500. Annoying but minor. Peace of mind had value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market crashes</strong></td>
+                            <td>$210</td>
+                            <td><strong>−$4,000</strong></td>
+                            <td><strong>−$1,500</strong></td>
+                            <td><strong>Saved you $2,500.</strong> The put more than justified its cost.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Crash Scenario Is Why You Buy Insurance</h4>
+                    <p>In the crash scenario, the $500 put saved you $2,500 in additional losses — a 5:1 payoff. You'll "waste" the premium most of the time, just like you waste your car insurance premium every month you don't have an accident. But the one time the crash happens, the insurance transforms a devastating loss into a manageable one. <strong>You buy insurance hoping you'll never need it — but knowing you can survive if you do.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 6: The Collar -->
+            <section id="what-is-collar" class="card">
+                <h2>🔗 The Collar Strategy</h2>
+
+                <p>The collar solves the protective put's biggest problem: <strong>cost</strong>. A collar combines a protective put (downside insurance) with a covered call (income from selling upside). The premium from the call you sell <em>pays for</em> the put you buy — partially or completely.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Position</strong></td>
+                            <td>Own 100 shares + buy 1 OTM put + sell 1 OTM call</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Neutral — you're locking in a range of outcomes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>(Call strike − stock price − net debit) × 100. Capped at the call strike.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>(Stock price − put strike + net debit) × 100. Floored at the put strike.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net cost</strong></td>
+                            <td>Put premium − call premium. Can be a small debit, zero, or even a credit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay</strong></td>
+                            <td>Roughly neutral — the put you bought loses value, but so does the call you sold</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Collar Construction -->
+                <div class="mermaid">
+                    graph TD
+                        A["🏦 Own 100 shares<br/>at $100"] --> B["🛡️ Buy OTM Put<br/>$95 strike for $3.00"]
+                        A --> C["📞 Sell OTM Call<br/>$110 strike for $2.50"]
+                        B --> D["Net cost: $3.00 − $2.50<br/>= $0.50/share ($50 total)"]
+                        C --> D
+                        D --> E["Result: Downside floored at $95<br/>Upside capped at $110<br/>Insurance cost: only $50!"]
+                        style A fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style B fill:#ef4444,stroke:#dc2626,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 The Collar in Plain English</h4>
+                    <p>You own stock at $100. You're worried about a drop, so you buy a $95 put for $3.00 (insurance). To pay for it, you sell a $110 call for $2.50 (giving up gains above $110). Net cost: just $0.50 per share — compared to $3.00 for the put alone. You've reduced the insurance cost by 83%. The tradeoff: if the stock rockets to $130, you only get $110. But you're protected below $95, and the whole structure cost you almost nothing. <strong>That's the magic of the collar: nearly free insurance in exchange for limiting your best-case scenario.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 7: Collar P/L -->
+            <section id="collar-pl" class="card">
+                <h2>📊 Collar: Profit &amp; Loss</h2>
+
+                <h3>P/L Table: Own at $100, $95 Put ($3.00), $110 Call Sold ($2.50)</h3>
+                <p>Net debit: $0.50 per share ($50 per contract)</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Stock P/L</th>
+                            <th>Put P/L</th>
+                            <th>Call P/L</th>
+                            <th>Combined (per share)</th>
+                            <th>Combined (per contract)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$70</td>
+                            <td>−$30.00</td>
+                            <td>+$22.00</td>
+                            <td>+$2.50</td>
+                            <td>−$5.50</td>
+                            <td><strong>−$550</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$80</td>
+                            <td>−$20.00</td>
+                            <td>+$12.00</td>
+                            <td>+$2.50</td>
+                            <td>−$5.50</td>
+                            <td><strong>−$550</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$90</td>
+                            <td>−$10.00</td>
+                            <td>+$2.00</td>
+                            <td>+$2.50</td>
+                            <td>−$5.50</td>
+                            <td><strong>−$550</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$95 (put strike)</td>
+                            <td>−$5.00</td>
+                            <td>−$3.00</td>
+                            <td>+$2.50</td>
+                            <td>−$5.50</td>
+                            <td><strong>−$550</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (purchase price)</td>
+                            <td>$0.00</td>
+                            <td>−$3.00</td>
+                            <td>+$2.50</td>
+                            <td>−$0.50</td>
+                            <td><strong>−$50</strong></td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$100.50 (breakeven)</td>
+                            <td>+$0.50</td>
+                            <td>−$3.00</td>
+                            <td>+$2.50</td>
+                            <td>$0.00</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$105</td>
+                            <td>+$5.00</td>
+                            <td>−$3.00</td>
+                            <td>+$2.50</td>
+                            <td>+$4.50</td>
+                            <td><strong>+$450</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$110 (call strike)</td>
+                            <td>+$10.00</td>
+                            <td>−$3.00</td>
+                            <td>+$2.50</td>
+                            <td>+$9.50</td>
+                            <td><strong>+$950</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>+$20.00</td>
+                            <td>−$3.00</td>
+                            <td>−$7.50</td>
+                            <td>+$9.50</td>
+                            <td><strong>+$950</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$130</td>
+                            <td>+$30.00</td>
+                            <td>−$3.00</td>
+                            <td>−$17.50</td>
+                            <td>+$9.50</td>
+                            <td><strong>+$950</strong> (capped)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Collar Creates a "Tunnel"</h4>
+                    <p>Your outcomes are bounded: you can't lose more than $550 and you can't make more than $950. The stock can go anywhere from $0 to $1,000 — but your experience is confined to this $1,500-wide tunnel. In exchange for creating these walls, the insurance cost you virtually nothing ($50). Compare this to the standalone protective put, which cost $300 and still left you exposed to the same $800 max loss. The collar is tighter on the upside but dramatically cheaper.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Types of Collars -->
+            <section id="collar-types" class="card">
+                <h2>🔧 Types of Collars</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Collar Type</th>
+                            <th>Put Strike</th>
+                            <th>Call Strike</th>
+                            <th>Net Cost</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Costless (zero-cost) collar</strong></td>
+                            <td>$95</td>
+                            <td>$107</td>
+                            <td>~$0</td>
+                            <td>Put and call premiums are equal. The insurance is <em>free</em> — but the upside cap is tighter. Most commonly discussed type.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net debit collar</strong></td>
+                            <td>$95</td>
+                            <td>$110</td>
+                            <td>~$0.50</td>
+                            <td>You pay a small amount. More upside room than the costless collar. The most flexible option.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net credit collar</strong></td>
+                            <td>$93</td>
+                            <td>$105</td>
+                            <td>~−$0.50 (credit)</td>
+                            <td>You actually get <em>paid</em> to put on the collar. Very tight range, but you collect income while being protected. Less common.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wide collar</strong></td>
+                            <td>$90</td>
+                            <td>$115</td>
+                            <td>~$1.00</td>
+                            <td>Large gap between strikes. More room for the stock to move, but protection is further away. Good for longer timeframes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Costless Collar — Holy Grail or Compromise?</h4>
+                    <p>The costless collar sounds perfect: free insurance! But "free" means the call strike is closer to the current price, capping upside earlier. On a $100 stock, a costless collar might give you protection below $95 but cap gains at $107 — only 7% upside. For a long-term bullish investor, giving up all gains above $107 can feel like a steep price for "free" insurance. <strong>The net debit collar (paying a small amount for a wider range) is often the better practical choice</strong> — you get meaningful protection and a more comfortable upside cap.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Collar Example -->
+            <section id="example-collar" class="card">
+                <h2>✅ Real-World Example: Collar on a Concentrated Position</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Protecting Company Stock</h4>
+                    <p><strong>Situation:</strong> You received 200 shares of TECHCO through your company's equity plan. Cost basis: $40. Current price: $120. This position is now worth $24,000 — representing 40% of your total portfolio.</p>
+                    <p><strong>Problem:</strong> You can't sell (lockup period for 6 more months), but having 40% of your net worth in one stock is risky. If TECHCO drops 30%, you lose $7,200.</p>
+                    <p><strong>Solution:</strong> Put a collar on 100 of the 200 shares to protect half the position.</p>
+                </div>
+
+                <h3>Collar Construction</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Shares protected</strong></td>
+                            <td>100 of 200 shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buy put</strong></td>
+                            <td>$110 strike (8.3% OTM), 6 months out, cost: $7.00 ($700)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell call</strong></td>
+                            <td>$140 strike (16.7% OTM), 6 months out, premium: $6.00 ($600)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net cost</strong></td>
+                            <td>$7.00 − $6.00 = $1.00/share ($100 total)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Outcome Range (on the collared 100 shares)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Stock Price</th>
+                            <th>Collared Position P/L</th>
+                            <th>Uncollared Position P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Crash</strong></td>
+                            <td>$80 (−33%)</td>
+                            <td>−$1,100 (max loss, capped at $110 floor)</td>
+                            <td>−$4,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate decline</strong></td>
+                            <td>$100 (−17%)</td>
+                            <td>−$1,100 (still capped)</td>
+                            <td>−$2,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flat</strong></td>
+                            <td>$120</td>
+                            <td>−$100 (just the net debit)</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate rally</strong></td>
+                            <td>$135</td>
+                            <td>+$1,400</td>
+                            <td>+$1,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strong rally</strong></td>
+                            <td>$160</td>
+                            <td>+$1,900 (max, capped at $140)</td>
+                            <td>+$4,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Why This Makes Sense</h4>
+                    <p>For $100 (0.4% of the position), you've guaranteed that even if TECHCO crashes 33%, you lose at most $1,100 instead of $4,000 — on the collared half. Yes, you cap gains on that half at $140. But with 40% of your portfolio in one stock, <strong>the downside risk is the real problem</strong>, not the upside cap. You still have the other 100 uncollared shares for unlimited upside. This half-collar approach gives you protection where you need it while preserving some uncapped exposure.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Side by Side -->
+            <section id="protective-vs-collar" class="card">
+                <h2>⚖️ Protective Put vs. Collar — Side by Side</h2>
+
+                <p>Both strategies protect your downside, but they differ in cost and upside treatment. Here's a direct comparison using a $100 stock.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Protective Put ($95 put, $3.00)</th>
+                            <th>Collar ($95 put / $110 call, $0.50 net)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>$300</td>
+                            <td>$50</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>$800</td>
+                            <td>$550</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>Unlimited (minus $3 per share)</td>
+                            <td>$950 (capped at $110 call strike)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$103</td>
+                            <td>$100.50</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock rises to $120</strong></td>
+                            <td>+$1,700</td>
+                            <td>+$950 (capped)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock drops to $80</strong></td>
+                            <td>−$800 (protected)</td>
+                            <td>−$550 (protected, and cheaper)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best for</strong></td>
+                            <td>Bullish investors who want full upside and are willing to pay for protection</td>
+                            <td>Investors who prioritize low cost and accept limited upside</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Decision Framework</h4>
+                    <p><strong>Choose the protective put when:</strong> you're bullish and don't want any upside cap, you're hedging for a short period (the cost is manageable), or the stock has high potential for a large upward move (earnings catalyst, product launch).</p>
+                    <p><strong>Choose the collar when:</strong> cost is a concern, you're hedging for a longer period, the stock is range-bound, or you have a concentrated position where the downside risk matters more than maximizing the upside.</p>
+                </div>
+            </section>
+
+            <!-- Section 11: When to Use -->
+            <section id="when-to-use" class="card">
+                <h2>📅 When to Use Each Strategy</h2>
+
+                <h3>Common Hedging Scenarios</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Recommended Strategy</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ahead of a known risk event (election, earnings, Fed meeting)</strong></td>
+                            <td>Protective put</td>
+                            <td>Short duration, specific risk. The stock could move sharply in either direction. You want full upside if the event is positive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Concentrated position you can't sell (lockup, tax reasons)</strong></td>
+                            <td>Collar</td>
+                            <td>Long duration. Cost of a standalone put for 6+ months is prohibitive. The collar keeps cost manageable.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Approaching retirement and protecting gains</strong></td>
+                            <td>Collar</td>
+                            <td>Capital preservation is the priority. You're OK with limited upside if it means guaranteed downside protection.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock has run up and you're worried about a pullback</strong></td>
+                            <td>Either — depends on your outlook</td>
+                            <td>If you think more upside is possible: protective put. If you think the easy gains are done: collar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You want to hedge your entire portfolio</strong></td>
+                            <td>Put on a broad index ETF (e.g., SPY)</td>
+                            <td>Rather than hedging individual stocks, buy puts or collars on a broad market ETF for portfolio-level protection.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market is already crashing</strong></td>
+                            <td>It's too late for cheap protection</td>
+                            <td>Puts are extremely expensive during a crash (IV spikes). Buying protection mid-crash is like buying flood insurance during a hurricane. Plan ahead.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 12: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Running protective puts permanently</strong></td>
+                            <td>"I'll always have insurance!" But the annual cost (10–30% of position value) destroys long-term returns.</td>
+                            <td>Use puts tactically — during specific risk periods. For ongoing protection, use collars or simply hold more cash/bonds.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buying puts after the crash starts</strong></td>
+                            <td>Panic. The stock drops 10% and now you want protection. But IV has spiked and puts are 2–3× more expensive.</td>
+                            <td>Buy protection <em>before</em> you need it, when IV is low and premiums are cheap. The best time to buy insurance is when everything seems fine.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Collar too tight (barely any range)</strong></td>
+                            <td>Chasing a zero-cost collar results in strikes so close together that the stock can barely breathe. A $97 put / $103 call on a $100 stock? You've locked in a range of −$3 to +$3.</td>
+                            <td>Give yourself at least 10–15% total range. It's OK to pay a small net debit for a wider, more practical collar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Forgetting about the call side of the collar</strong></td>
+                            <td>You set up the collar and forget about it. The stock rallies past the call strike, you get assigned, and you're surprised.</td>
+                            <td>Monitor your collar, especially as the stock approaches the call strike. You may want to roll the call up and out to avoid assignment.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Using puts on stocks you should just sell</strong></td>
+                            <td>Sometimes the right move isn't hedging — it's exiting. If you've lost confidence in the stock, spending money on puts just delays the inevitable.</td>
+                            <td>Ask yourself: "If I didn't own this stock, would I buy it today at this price?" If the answer is no, sell the stock instead of hedging it.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring the tax implications of assignment</strong></td>
+                            <td>If the collar's call is exercised, you've sold your shares — potentially triggering a large capital gains event. This is especially painful if you set up the collar to <em>avoid</em> selling.</td>
+                            <td>Factor taxes into your strike selection. Choose a call strike where the tax impact of assignment is acceptable. Consult a tax professional for large positions.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Protective put</strong></td>
+                            <td>Own stock + buy a put = portfolio insurance. Unlimited upside preserved. Max loss is defined. Cost: the put premium.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Collar</strong></td>
+                            <td>Own stock + buy a put + sell a call. Same downside protection, but the call premium funds the put. Upside is capped at the call strike.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost comparison</strong></td>
+                            <td>Protective put: expensive (2–5% per cycle). Collar: cheap to free. The collar trades upside for cost savings.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike selection</strong></td>
+                            <td>Put at 5–10% OTM is the sweet spot for protection. Call strike depends on how much upside you're willing to cap.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Use tactically</strong></td>
+                            <td>Don't run protection year-round — use it around risk events, lockup periods, or when your portfolio is concentrated.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buy before you need it</strong></td>
+                            <td>Insurance is cheapest when nobody wants it (low IV, calm markets). By the time everyone is panicking, it's too expensive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The key question</strong></td>
+                            <td>Do you want full upside (protective put) or cheap/free protection (collar)? Neither is always better — it depends on your goals, timeframe, and outlook.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of protective puts and collars.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: You own stock at $100 and buy a $90 put for $2.00. What is your maximum loss per share?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $2.00 (the premium)</label>
+                        <label><input type="radio" name="q1" value="1"> $12.00 ($10 gap to the strike + $2 premium)</label>
+                        <label><input type="radio" name="q1" value="2"> $10.00 (gap to the strike only)</label>
+                        <label><input type="radio" name="q1" value="3"> $100.00 (the stock could go to zero)</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 2: What is the primary advantage of a collar over a standalone protective put?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> The collar provides more downside protection</label>
+                        <label><input type="radio" name="q2" value="1"> The collar allows unlimited upside</label>
+                        <label><input type="radio" name="q2" value="2"> The collar costs much less because the call premium offsets the put premium</label>
+                        <label><input type="radio" name="q2" value="3"> The collar eliminates all risk from the position</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: In a "costless collar," what does "costless" mean?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> The premium received from selling the call equals the premium paid for the put, so the net cash outlay is zero</label>
+                        <label><input type="radio" name="q3" value="1"> There is no risk of loss in the position</label>
+                        <label><input type="radio" name="q3" value="2"> The broker waives all commissions</label>
+                        <label><input type="radio" name="q3" value="3"> The put and call have the same strike price</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: When is the WORST time to buy protective puts?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> When markets are calm and IV is low</label>
+                        <label><input type="radio" name="q4" value="1"> Before a known risk event like an election</label>
+                        <label><input type="radio" name="q4" value="2"> When you have large unrealized gains to protect</label>
+                        <label><input type="radio" name="q4" value="3"> During a market crash when IV is extremely high and puts are already expensive</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: You own stock at $100. You set up a collar with a $95 put ($3.00) and a $110 call ($3.00). What is the net cost and your maximum loss per share?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Net cost $6.00, max loss $11.00</label>
+                        <label><input type="radio" name="q5" value="1"> Net cost $0.00, max loss $5.00 (the gap between stock price and put strike)</label>
+                        <label><input type="radio" name="q5" value="2"> Net cost $0.00, max loss $0.00 (costless means riskless)</label>
+                        <label><input type="radio" name="q5" value="3"> Net cost $3.00, max loss $8.00</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_15.html" class="btn btn-secondary">← Lesson 15: Covered Calls</a>
+                <a href="lesson_17.html" class="btn btn-primary">Lesson 17: Vertical Spreads →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 2: Understand the different investment account types — taxable brokerage, Traditional IRA, Roth IRA, 401(k), and HSA — their tax advantages, contribution limits, and when to use each.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 2: Investment Accounts (Brokerage, IRA, 401k, Roth) | Investing & Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 1: Foundations of Investing</a></li>
+            <li aria-current="page">Lesson 2: Investment Accounts</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 1 · Lesson 2 of 23</p>
+                <h1>📈 Investment Accounts: Brokerage, IRA, 401(k), &amp; Roth</h1>
+                <p class="lead">Before you pick stocks or funds, you need somewhere to put them. The type of account you invest through determines how your money is taxed — and the right choice can save you tens of thousands of dollars over a lifetime.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 35 minutes</span>
+                    <span>📊 Beginner</span>
+                    <span>📅 Module 1: Foundations of Investing</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Tax laws change frequently. Contribution limits shown are for illustration — always verify current limits with the IRS or a qualified tax professional.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#why-accounts-matter">Why Account Type Matters</a></li>
+                    <li><a href="#taxable-brokerage">Taxable Brokerage Accounts</a></li>
+                    <li><a href="#traditional-ira">Traditional IRA</a></li>
+                    <li><a href="#roth-ira">Roth IRA</a></li>
+                    <li><a href="#401k">401(k) & Employer-Sponsored Plans</a></li>
+                    <li><a href="#hsa">The HSA: The Secret Weapon</a></li>
+                    <li><a href="#comparison">Side-by-Side Comparison</a></li>
+                    <li><a href="#which-first">Which Account Should You Fund First?</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Why Accounts Matter -->
+            <section id="why-accounts-matter" class="card">
+                <h2>🏦 Why Account Type Matters</h2>
+
+                <p>Think of investment accounts like different types of containers for your money. The investments inside (stocks, bonds, ETFs) can be the same in any container — but <strong>the container determines how the government taxes your gains</strong>.</p>
+
+                <p>This matters enormously over time. Paying 20–30% of your gains to taxes every year versus deferring or eliminating those taxes can mean the difference of hundreds of thousands of dollars by retirement.</p>
+
+                <p>There are two big tax questions for any investment account:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>What It Means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>When is money taxed going in?</strong></td>
+                            <td>Do you contribute pre-tax dollars (reducing your taxable income now) or after-tax dollars?</td>
+                        </tr>
+                        <tr>
+                            <td><strong>When is money taxed coming out?</strong></td>
+                            <td>Do you pay taxes when you withdraw in retirement, or have you already paid them?</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>The answer to these two questions defines the three tax models you'll see across all investment accounts:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tax Model</th>
+                            <th>Taxed Going In?</th>
+                            <th>Grows Tax-Free?</th>
+                            <th>Taxed Coming Out?</th>
+                            <th>Example Accounts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tax-Deferred</strong></td>
+                            <td>No (pre-tax)</td>
+                            <td>Yes</td>
+                            <td>Yes (as income)</td>
+                            <td>Traditional IRA, 401(k)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax-Free (Roth)</strong></td>
+                            <td>Yes (after-tax)</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>Roth IRA, Roth 401(k)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxable</strong></td>
+                            <td>Yes (after-tax)</td>
+                            <td>No (gains taxed yearly)</td>
+                            <td>Yes (capital gains)</td>
+                            <td>Brokerage account</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 2: Taxable Brokerage -->
+            <section id="taxable-brokerage" class="card">
+                <h2>💼 Taxable Brokerage Accounts</h2>
+
+                <p>A <strong>taxable brokerage account</strong> is the most flexible and straightforward investment account. You open one with a brokerage firm (Fidelity, Schwab, Vanguard, Robinhood, etc.), deposit money, and invest in whatever you want.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Taxable Brokerage at a Glance</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Contribution Limit</strong></td><td>None — invest as much as you want</td></tr>
+                            <tr><td><strong>Tax on Contributions</strong></td><td>After-tax money (no deduction)</td></tr>
+                            <tr><td><strong>Tax on Growth</strong></td><td>Capital gains taxed when you sell; dividends taxed yearly</td></tr>
+                            <tr><td><strong>Withdrawal Rules</strong></td><td>Withdraw anytime — no age restrictions or penalties</td></tr>
+                            <tr><td><strong>Best For</strong></td><td>Goals before retirement, money beyond tax-advantaged limits, flexibility</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Tax Details</h3>
+
+                <p>In a taxable brokerage, you pay taxes on two things:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tax Event</th>
+                            <th>When It Happens</th>
+                            <th>Tax Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Capital Gains</strong></td>
+                            <td>When you sell an investment for a profit</td>
+                            <td>Short-term (held &lt; 1 year): taxed as regular income. Long-term (held ≥ 1 year): 0%, 15%, or 20% depending on income.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividends</strong></td>
+                            <td>When a stock or fund pays you a distribution</td>
+                            <td>Qualified dividends: same rates as long-term capital gains. Ordinary dividends: taxed as regular income.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Pro Tip</h4>
+                    <p>You only pay capital gains tax when you <strong>sell</strong>. If you buy and hold, your investments can grow for decades without triggering a tax event. This is called <strong>unrealized gains</strong> — the IRS can't tax what you haven't sold.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Traditional IRA -->
+            <section id="traditional-ira" class="card">
+                <h2>🏛️ Traditional IRA</h2>
+
+                <p>An <strong>Individual Retirement Account (IRA)</strong> is a tax-advantaged account designed specifically for retirement savings. The <strong>Traditional IRA</strong> uses the tax-deferred model — you may get a tax break now, but you'll pay taxes later when you withdraw.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Traditional IRA at a Glance</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Contribution Limit</strong></td><td>$7,000/year ($8,000 if age 50+) — verify current IRS limits</td></tr>
+                            <tr><td><strong>Tax on Contributions</strong></td><td>May be tax-deductible (depends on income and employer plan access)</td></tr>
+                            <tr><td><strong>Tax on Growth</strong></td><td>Tax-deferred — no taxes until withdrawal</td></tr>
+                            <tr><td><strong>Tax on Withdrawals</strong></td><td>Taxed as ordinary income</td></tr>
+                            <tr><td><strong>Early Withdrawal Penalty</strong></td><td>10% penalty before age 59½ (with some exceptions)</td></tr>
+                            <tr><td><strong>Required Minimum Distributions</strong></td><td>Must start taking distributions at age 73</td></tr>
+                            <tr><td><strong>Best For</strong></td><td>People who expect to be in a <em>lower</em> tax bracket in retirement</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>How the Tax Deduction Works</h3>
+
+                <p>If you're eligible, contributing to a Traditional IRA reduces your taxable income for the year. Here's a simplified example:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Without Traditional IRA</th>
+                            <th>With $7,000 IRA Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Gross Income</strong></td>
+                            <td>$60,000</td>
+                            <td>$60,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IRA Deduction</strong></td>
+                            <td>$0</td>
+                            <td>−$7,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxable Income</strong></td>
+                            <td>$60,000</td>
+                            <td>$53,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax Savings (22% bracket)</strong></td>
+                            <td>—</td>
+                            <td><strong>~$1,540 saved this year</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>You save $1,540 in taxes this year — but remember, you'll pay taxes on every dollar when you withdraw in retirement. It's not free money; it's a tax <em>postponement</em>.</p>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Deduction Limits</h4>
+                    <p>If you (or your spouse) have access to a retirement plan at work (like a 401k), the deduction may be reduced or eliminated at higher income levels. If neither of you has a workplace plan, the full deduction is available regardless of income. Check IRS Publication 590-A for current phase-out ranges.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Roth IRA -->
+            <section id="roth-ira" class="card">
+                <h2>🌟 Roth IRA</h2>
+
+                <p>The <strong>Roth IRA</strong> is often called the best retirement account available to individual investors — and for good reason. You pay taxes now, but your money grows and comes out <strong>completely tax-free</strong> in retirement.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Roth IRA at a Glance</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Contribution Limit</strong></td><td>$7,000/year ($8,000 if age 50+) — shared limit with Traditional IRA</td></tr>
+                            <tr><td><strong>Tax on Contributions</strong></td><td>After-tax (no deduction)</td></tr>
+                            <tr><td><strong>Tax on Growth</strong></td><td>Tax-free</td></tr>
+                            <tr><td><strong>Tax on Withdrawals</strong></td><td>Tax-free (after age 59½ and account open 5+ years)</td></tr>
+                            <tr><td><strong>Early Withdrawal</strong></td><td>Contributions can be withdrawn anytime, penalty-free. Earnings have restrictions.</td></tr>
+                            <tr><td><strong>Required Minimum Distributions</strong></td><td>None — you're never forced to withdraw</td></tr>
+                            <tr><td><strong>Income Limits</strong></td><td>Phase-out applies at higher incomes — verify current MAGI limits with the IRS</td></tr>
+                            <tr><td><strong>Best For</strong></td><td>People who expect to be in the <em>same or higher</em> tax bracket in retirement, younger investors</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Why the Roth Is So Powerful</h3>
+
+                <p>Let's see the difference between a Traditional IRA and a Roth IRA using the same $7,000 annual contribution over 30 years at 8% growth:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Traditional IRA</th>
+                            <th>Roth IRA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Annual Contribution</strong></td>
+                            <td>$7,000 (pre-tax)</td>
+                            <td>$7,000 (after-tax)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Account Value at 30 Years</strong></td>
+                            <td>$793,000</td>
+                            <td>$793,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taxes Owed on Withdrawal</strong></td>
+                            <td>~$158,600 (at 20% effective rate)</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spendable Amount</strong></td>
+                            <td>~$634,400</td>
+                            <td><strong>$793,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Same contributions, same growth — but the Roth lets you keep <strong>$158,600 more</strong> because all that growth is tax-free. The bigger your account grows, the more valuable the Roth becomes.</p>
+
+                <div class="card card-success">
+                    <h4>💡 Roth Contribution Withdrawal Perk</h4>
+                    <p>You can withdraw your <strong>contributions</strong> (not earnings) from a Roth IRA at any time, for any reason, with no penalty or taxes. This makes it a decent emergency fund backstop — though ideally you'd leave it invested and use a separate emergency fund.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: 401(k) -->
+            <section id="401k" class="card">
+                <h2>🏢 401(k) &amp; Employer-Sponsored Plans</h2>
+
+                <p>A <strong>401(k)</strong> is a retirement account offered through your employer. It works similarly to a Traditional IRA (tax-deferred), but with higher contribution limits and one massive bonus: <strong>employer matching</strong>.</p>
+
+                <div class="card card-info">
+                    <h4>📊 401(k) at a Glance</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Employee Contribution Limit</strong></td><td>$23,500/year ($31,000 if age 50+) — verify current IRS limits</td></tr>
+                            <tr><td><strong>Total Limit (Employee + Employer)</strong></td><td>$70,000/year — verify current limits</td></tr>
+                            <tr><td><strong>Tax Model</strong></td><td>Traditional (pre-tax) or Roth (after-tax) — depends on plan options</td></tr>
+                            <tr><td><strong>Employer Match</strong></td><td>Many employers match a percentage of your contributions — this is free money</td></tr>
+                            <tr><td><strong>Early Withdrawal Penalty</strong></td><td>10% penalty before age 59½ (with limited exceptions)</td></tr>
+                            <tr><td><strong>Required Minimum Distributions</strong></td><td>Yes, starting at age 73 (for Traditional; Roth 401k now exempt under SECURE 2.0)</td></tr>
+                            <tr><td><strong>Investment Options</strong></td><td>Limited to what your employer's plan offers</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Employer Match: Free Money You Must Not Miss</h3>
+
+                <p>An employer match is exactly what it sounds like — your company contributes money to your 401(k) based on how much you put in. Here's a common example:</p>
+
+                <div class="card card-success">
+                    <h4>💡 Example: 50% Match Up to 6%</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Your Salary</th>
+                                <th>Your Contribution (6%)</th>
+                                <th>Employer Match (50% of your 6%)</th>
+                                <th>Total Going Into Your 401(k)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>$60,000</td>
+                                <td>$3,600</td>
+                                <td>$1,800</td>
+                                <td><strong>$5,400/year</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>That $1,800 employer match is a <strong>50% instant return</strong> on your contribution — before any market gains. There is no investment on Earth that guarantees a 50% return. Always contribute enough to capture the full match.</p>
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Vesting Schedules</h4>
+                    <p>Some employers require you to stay for a certain number of years before you "own" the matched money. This is called a <strong>vesting schedule</strong>. Your own contributions are always 100% yours, but the employer match might vest over 2–6 years. Check your plan's vesting schedule so you know what happens if you leave early.</p>
+                </div>
+
+                <h3>Other Employer-Sponsored Plans</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Who It's For</th>
+                            <th>Key Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>403(b)</strong></td>
+                            <td>Nonprofits, schools, hospitals</td>
+                            <td>Very similar to a 401(k), same contribution limits</td>
+                        </tr>
+                        <tr>
+                            <td><strong>457(b)</strong></td>
+                            <td>Government employees</td>
+                            <td>No 10% early withdrawal penalty — extra flexibility</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TSP (Thrift Savings Plan)</strong></td>
+                            <td>Federal employees & military</td>
+                            <td>Extremely low-cost funds; similar to a 401(k)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEP-IRA / Solo 401(k)</strong></td>
+                            <td>Self-employed / freelancers</td>
+                            <td>Higher contribution limits; designed for people without an employer plan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 6: HSA -->
+            <section id="hsa" class="card">
+                <h2>🩺 The HSA: The Secret Weapon</h2>
+
+                <p>The <strong>Health Savings Account (HSA)</strong> is technically a healthcare account, but savvy investors use it as a powerful investment vehicle. It's the only account in the U.S. tax code that offers a <strong>triple tax advantage</strong>.</p>
+
+                <div class="card card-info">
+                    <h4>📊 HSA at a Glance</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Eligibility</strong></td><td>Must have a High-Deductible Health Plan (HDHP)</td></tr>
+                            <tr><td><strong>Contribution Limit</strong></td><td>~$4,300 individual / ~$8,550 family — verify current limits</td></tr>
+                            <tr><td><strong>Tax on Contributions</strong></td><td>Tax-deductible (pre-tax)</td></tr>
+                            <tr><td><strong>Tax on Growth</strong></td><td>Tax-free</td></tr>
+                            <tr><td><strong>Tax on Withdrawals</strong></td><td>Tax-free if used for qualified medical expenses</td></tr>
+                            <tr><td><strong>After Age 65</strong></td><td>Withdrawals for non-medical expenses taxed as income (like a Traditional IRA) — no penalty</td></tr>
+                            <tr><td><strong>Required Minimum Distributions</strong></td><td>None</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>The Triple Tax Advantage</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tax Benefit</th>
+                            <th>How It Works</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Tax-deductible contributions</strong></td>
+                            <td>Your contributions reduce your taxable income (like a Traditional IRA)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Tax-free growth</strong></td>
+                            <td>Investments grow without capital gains or dividend taxes (like a Roth IRA)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Tax-free withdrawals</strong></td>
+                            <td>No taxes when used for medical expenses (better than both)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>No other account gets all three. A Traditional IRA gets #1 and #2 but not #3. A Roth IRA gets #2 and #3 but not #1. The HSA gets all three — making it the most tax-efficient account available.</p>
+
+                <div class="card card-success">
+                    <h4>💡 The Power Move: Invest Your HSA</h4>
+                    <p>Most people use their HSA like a checking account — deposit money, spend it on medical bills. But the real power move: <strong>pay medical expenses out of pocket now, invest your HSA, and let it compound for decades.</strong> Save your medical receipts. You can reimburse yourself from the HSA years or even decades later — tax-free — for expenses you already paid out of pocket.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Comparison -->
+            <section id="comparison" class="card">
+                <h2>📊 Side-by-Side Comparison</h2>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Taxable Brokerage</th>
+                                <th>Traditional IRA</th>
+                                <th>Roth IRA</th>
+                                <th>401(k)</th>
+                                <th>HSA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tax Break Now?</strong></td>
+                                <td>No</td>
+                                <td>Yes (deductible)</td>
+                                <td>No</td>
+                                <td>Yes (pre-tax)</td>
+                                <td>Yes (deductible)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tax-Free Growth?</strong></td>
+                                <td>No</td>
+                                <td>Yes (deferred)</td>
+                                <td>Yes</td>
+                                <td>Yes (deferred)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tax-Free Withdrawal?</strong></td>
+                                <td>No</td>
+                                <td>No</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                                <td>Yes (medical)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contribution Limit</strong></td>
+                                <td>None</td>
+                                <td>$7,000</td>
+                                <td>$7,000</td>
+                                <td>$23,500</td>
+                                <td>~$4,300</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Employer Match?</strong></td>
+                                <td>No</td>
+                                <td>No</td>
+                                <td>No</td>
+                                <td>Yes</td>
+                                <td>Sometimes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Early Access</strong></td>
+                                <td>Anytime</td>
+                                <td>Penalty</td>
+                                <td>Contributions OK</td>
+                                <td>Penalty</td>
+                                <td>Medical OK</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RMDs?</strong></td>
+                                <td>No</td>
+                                <td>Yes (age 73)</td>
+                                <td>No</td>
+                                <td>Yes (age 73)</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Income Limits?</strong></td>
+                                <td>No</td>
+                                <td>Deduction only</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                                <td>No (HDHP required)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><em>Contribution limits shown are approximate. Verify current limits with the IRS, as they adjust annually for inflation.</em></p>
+            </section>
+
+            <!-- Section 8: Which Account First? -->
+            <section id="which-first" class="card">
+                <h2>🥇 Which Account Should You Fund First?</h2>
+
+                <p>If you can't max out everything (most people can't), here's a widely recommended priority order:</p>
+
+                <!-- Mermaid Diagram: Funding Priority -->
+                <div class="mermaid">
+                    graph TD
+                        A["Step 1:<br/>401(k) up to employer match"] -->|"Free money captured"| B["Step 2:<br/>Max out Roth IRA"]
+                        B -->|"Tax-free growth secured"| C["Step 3:<br/>Max out HSA<br/>(if eligible)"]
+                        C -->|"Triple tax advantage"| D["Step 4:<br/>Max out 401(k)<br/>(remaining limit)"]
+                        D -->|"Pre-tax space filled"| E["Step 5:<br/>Taxable brokerage<br/>(no limits)"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style D fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style E fill:#6ee7b7,stroke:#34d399,color:#064e3b
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>Account</th>
+                            <th>Why This Order</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1st</strong></td>
+                            <td>401(k) up to match</td>
+                            <td>The employer match is an instant 50–100% return. Never leave free money on the table.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2nd</strong></td>
+                            <td>Roth IRA (max)</td>
+                            <td>Tax-free growth forever. Lower limits mean you should fill this up while you can. Plus you choose your own investments (unlike a 401k).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3rd</strong></td>
+                            <td>HSA (max)</td>
+                            <td>Triple tax advantage — if you have a qualifying health plan, this is incredibly efficient.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4th</strong></td>
+                            <td>401(k) (max remaining)</td>
+                            <td>Fill the rest of your pre-tax space. High limits ($23,500) give lots of room.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5th</strong></td>
+                            <td>Taxable brokerage</td>
+                            <td>No limits, full flexibility. Use for anything beyond tax-advantaged space.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ This Is General Guidance</h4>
+                    <p>Individual situations vary. If you're self-employed, have no employer plan, expect a big income change, or have specific goals (like early retirement), the priority order might be different. Consider consulting a fee-only financial advisor for personalized advice.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Account type = tax treatment</strong></td>
+                            <td>The container matters as much as what's inside. Choose the right account before choosing investments.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Employer match first</strong></td>
+                            <td>Always contribute enough to your 401(k) to capture the full employer match. It's free money.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roth = tax-free retirement</strong></td>
+                            <td>Pay taxes now, never pay taxes on growth or withdrawals. Especially powerful for younger investors.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Traditional = tax break now</strong></td>
+                            <td>Reduce your taxable income today, pay taxes in retirement. Best if you'll be in a lower bracket later.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HSA = triple advantage</strong></td>
+                            <td>The only account that's tax-deductible, tax-free growth, AND tax-free withdrawal for medical expenses.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Brokerage = full flexibility</strong></td>
+                            <td>No limits, no restrictions, no tax advantages. Use after maxing tax-advantaged accounts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of investment account types.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: What is the primary difference between a Traditional IRA and a Roth IRA?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Traditional has higher contribution limits</label>
+                        <label><input type="radio" name="q1" value="1"> Roth IRA is only for self-employed people</label>
+                        <label><input type="radio" name="q1" value="2"> Traditional gives a tax break now (taxed later); Roth is taxed now (tax-free later)</label>
+                        <label><input type="radio" name="q1" value="3"> They are exactly the same</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: Why should you always contribute enough to your 401(k) to get the full employer match?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Because 401(k) has the lowest fees</label>
+                        <label><input type="radio" name="q2" value="1"> Because the employer match is an instant guaranteed return — it's free money</label>
+                        <label><input type="radio" name="q2" value="2"> Because you can't open any other account until you max your 401(k)</label>
+                        <label><input type="radio" name="q2" value="3"> Because the government requires it</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: What makes the HSA unique compared to all other investment accounts?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> It has the highest contribution limits</label>
+                        <label><input type="radio" name="q3" value="1"> It can only hold bonds</label>
+                        <label><input type="radio" name="q3" value="2"> It doesn't require any health insurance</label>
+                        <label><input type="radio" name="q3" value="3"> It offers a triple tax advantage: deductible contributions, tax-free growth, and tax-free withdrawals for medical expenses</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: When can you withdraw your Roth IRA contributions?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Anytime, penalty-free and tax-free</label>
+                        <label><input type="radio" name="q4" value="1"> Only after age 59½</label>
+                        <label><input type="radio" name="q4" value="2"> Only if you have a qualified hardship</label>
+                        <label><input type="radio" name="q4" value="3"> Never — the money is locked until retirement</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: What is the main advantage of a taxable brokerage account?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Gains are tax-free</label>
+                        <label><input type="radio" name="q5" value="1"> You get an employer match</label>
+                        <label><input type="radio" name="q5" value="2"> No contribution limits and no restrictions on when you can withdraw</label>
+                        <label><input type="radio" name="q5" value="3"> It has the best tax advantages of any account</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_01.html" class="btn btn-secondary">← Lesson 1: Why Invest?</a>
+                <a href="lesson_03.html" class="btn btn-primary">Lesson 3: Asset Classes →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

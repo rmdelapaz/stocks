@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 19: Learn the Wheel Strategy — a systematic income strategy that cycles between selling cash-secured puts and covered calls. Includes step-by-step walkthrough, real-world examples, and stock selection criteria.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 19: The Wheel Strategy | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 5: Advanced Options Strategies</a></li>
+            <li aria-current="page">Lesson 19: The Wheel Strategy</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 5 · Lesson 19 of 23</p>
+                <h1>🎡 The Wheel Strategy</h1>
+                <p class="lead">The Wheel is one of the most popular options income strategies for a reason: it's systematic, repeatable, and easy to understand. You sell cash-secured puts on stocks you'd love to own, collect premium, and if assigned, you pivot to selling covered calls until the shares are called away — then start the cycle again. It combines two strategies you already know (Lessons 14 and 15) into a continuous income loop. Many traders consider the Wheel their "day job" strategy — a reliable, low-drama way to generate cash flow from the market.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Advanced</span>
+                    <span>📅 Module 5: Advanced Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-wheel">What Is the Wheel Strategy?</a></li>
+                    <li><a href="#the-cycle">The Three Phases of the Wheel</a></li>
+                    <li><a href="#phase1-csp">Phase 1: Selling Cash-Secured Puts</a></li>
+                    <li><a href="#phase2-assignment">Phase 2: Getting Assigned</a></li>
+                    <li><a href="#phase3-cc">Phase 3: Selling Covered Calls</a></li>
+                    <li><a href="#full-example">Full Wheel Example: Start to Finish</a></li>
+                    <li><a href="#stock-selection">Choosing Stocks for the Wheel</a></li>
+                    <li><a href="#strike-selection">Strike &amp; Expiration Selection</a></li>
+                    <li><a href="#income-math">The Income Math</a></li>
+                    <li><a href="#risks">Risks &amp; Limitations</a></li>
+                    <li><a href="#wheel-vs-buyhold">The Wheel vs. Buy-and-Hold</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is the Wheel -->
+            <section id="what-is-wheel" class="card">
+                <h2>🎡 What Is the Wheel Strategy?</h2>
+
+                <p>The <strong>Wheel Strategy</strong> (sometimes called the "Triple Income Strategy") is a systematic approach that cycles between two core strategies you already learned:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Strategy</th>
+                            <th>You Learned This In</th>
+                            <th>What You're Doing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phase 1</strong></td>
+                            <td>Cash-Secured Put</td>
+                            <td>Lesson 14 (Buying Puts) + concept</td>
+                            <td>Selling a put, backed by cash, on a stock you want to own at a lower price</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 2</strong></td>
+                            <td>Assignment</td>
+                            <td>Lesson 9 (Options basics)</td>
+                            <td>You get assigned — you buy the shares at the strike price (your target entry)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 3</strong></td>
+                            <td>Covered Call</td>
+                            <td>Lesson 15</td>
+                            <td>Selling calls against your shares, collecting premium until the shares are called away</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>When your shares get called away in Phase 3, you go right back to Phase 1 and start again. That's the "wheel" — a continuous cycle of selling puts, owning shares, and selling calls.</p>
+
+                <div class="card card-success">
+                    <h4>💡 Three Sources of Income</h4>
+                    <p>The Wheel generates income from three places: (1) <strong>put premium</strong> collected while waiting to buy shares, (2) <strong>dividends</strong> received while holding shares (if the stock pays them), and (3) <strong>call premium</strong> collected while waiting to sell shares. This is why some traders call it the "Triple Income Strategy." You're earning money in every phase of the cycle.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: The Cycle -->
+            <section id="the-cycle" class="card">
+                <h2>🔄 The Three Phases of the Wheel</h2>
+
+                <!-- Mermaid: The Wheel Cycle -->
+                <div class="mermaid">
+                    graph TD
+                        A["🎡 START HERE<br/>Phase 1: Sell Cash-Secured Put<br/>Collect put premium"] --> B{"Put expires or<br/>is bought back?"}
+                        B -->|"Expires OTM (stock stayed up)"| A
+                        B -->|"Assigned (stock dropped to strike)"| C["Phase 2: Assignment<br/>You now own 100 shares<br/>at your target price"]
+                        C --> D["Phase 3: Sell Covered Call<br/>Collect call premium<br/>(+ dividends if any)"]
+                        D --> E{"Call expires or<br/>is bought back?"}
+                        E -->|"Expires OTM (stock stayed below strike)"| D
+                        E -->|"Assigned (stock rose above strike)"| F["Shares called away<br/>at your target sell price"]
+                        F --> A
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style D fill:#8b5cf6,stroke:#7c3aed,color:#fff
+                        style F fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Key Insight: You're Always Getting Paid</h4>
+                    <p>Notice that in every phase, you're collecting premium. In Phase 1, you earn put premium while waiting to buy. In Phase 3, you earn call premium while waiting to sell. Even the "worst case" scenarios (assignment or call-away) are outcomes you <em>planned for</em>. The Wheel reframes assignment from a problem into a feature — it's just the next step in the cycle.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Phase 1 -->
+            <section id="phase1-csp" class="card">
+                <h2>📥 Phase 1: Selling Cash-Secured Puts</h2>
+
+                <p>A <strong>cash-secured put (CSP)</strong> means you sell a put option and keep enough cash in your account to buy 100 shares at the strike price if assigned. It's "secured" because the cash is there — your broker holds it as collateral.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Sell 1 put at your target buy price (OTM or ATM)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cash required</strong></td>
+                            <td>Strike price × 100 (e.g., $50 strike = $5,000 cash reserved)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium received</strong></td>
+                            <td>Yours to keep regardless of outcome</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock stays above strike</strong></td>
+                            <td>Put expires worthless → you keep premium → sell another put (repeat Phase 1)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock drops below strike</strong></td>
+                            <td>You're assigned → you buy 100 shares at the strike price → move to Phase 3</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Mindset: "Getting Paid to Place a Limit Order"</h4>
+                    <p>Imagine you want to buy XYZ stock at $45, but it's currently trading at $48. Normally you'd place a limit buy order at $45 and wait. With a cash-secured put, you <em>sell</em> the $45 put and collect $1.50 in premium. If the stock drops to $45, you buy the shares — exactly what you wanted — but your effective cost is $43.50 ($45 strike − $1.50 premium). If the stock never drops to $45, you don't get the shares, but you keep the $1.50. <strong>You got paid $150 for being willing to buy a stock you already wanted at a price you already liked.</strong></p>
+                </div>
+
+                <h3>Choosing the Put Strike</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Strike Placement</th>
+                            <th>Premium</th>
+                            <th>Assignment Probability</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Conservative</strong></td>
+                            <td>5–10% below current price (~20 delta)</td>
+                            <td>Lower</td>
+                            <td>~20% — most puts expire worthless</td>
+                            <td>Traders who prefer to collect premium repeatedly without owning shares</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate</strong></td>
+                            <td>2–5% below current price (~30 delta)</td>
+                            <td>Moderate</td>
+                            <td>~30% — good balance of premium and assignment frequency</td>
+                            <td>Most Wheel traders. The sweet spot.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aggressive</strong></td>
+                            <td>At the money (~50 delta)</td>
+                            <td>Highest</td>
+                            <td>~50% — you'll own shares roughly half the time</td>
+                            <td>Traders who genuinely want to own the stock and view premium as a bonus discount</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Phase 2 -->
+            <section id="phase2-assignment" class="card">
+                <h2>📦 Phase 2: Getting Assigned</h2>
+
+                <p>Assignment is the moment your put goes ITM at expiration (or is exercised early) and you're obligated to buy 100 shares at the strike price. In many strategies, assignment feels like a loss. <strong>In the Wheel, assignment is the plan.</strong></p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What Happens</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>You buy shares</strong></td>
+                            <td>100 shares at the strike price (cash you already set aside is used)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Your effective cost basis</strong></td>
+                            <td>Strike price − total put premium collected (may be from multiple rounds of Phase 1)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Next step</strong></td>
+                            <td>Immediately begin Phase 3 — sell a covered call on the shares you now own</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Cost Basis Advantage</h4>
+                    <p>Suppose you sold the $50 put three times before finally being assigned on the fourth attempt. You collected $1.20 + $1.35 + $1.10 + $1.50 = <strong>$5.15 in total premium</strong>. Your effective cost basis is $50.00 − $5.15 = <strong>$44.85 per share</strong>. You're starting share ownership at a significant discount compared to someone who bought at $50 — or even $48 when you started the Wheel. The premium you collected over multiple rounds acts as a buffer against losses.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Phase 3 -->
+            <section id="phase3-cc" class="card">
+                <h2>📤 Phase 3: Selling Covered Calls</h2>
+
+                <p>Now that you own 100 shares, you sell covered calls — exactly as you learned in Lesson 15. You sell a call at a price where you'd be happy to let the shares go, collect premium, and wait.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Sell 1 call against your 100 shares (OTM, at or above your cost basis)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium received</strong></td>
+                            <td>Yours to keep regardless of outcome. Further reduces your cost basis.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock stays below strike</strong></td>
+                            <td>Call expires worthless → you keep shares + premium → sell another call (repeat Phase 3)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If stock rises above strike</strong></td>
+                            <td>Shares called away at the strike price → you sell shares at your target → return to Phase 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Choosing the Call Strike</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Strike Placement</th>
+                            <th>Goal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Above cost basis</strong></td>
+                            <td>Set the call strike at or above your effective cost basis</td>
+                            <td>Ensures you sell at a profit if called away. The safest approach — you never sell shares at a loss.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At prior stock price</strong></td>
+                            <td>Set the call strike near where the stock was when you started the Wheel</td>
+                            <td>Maximizes premium while targeting a "round trip" — buy low via put, sell high via call.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aggressive (close to current price)</strong></td>
+                            <td>ATM or slightly OTM (~30 delta)</td>
+                            <td>Higher premium, faster call-away. Good when you want to restart the cycle quickly.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Underwater Dilemma</h4>
+                    <p>The trickiest situation in the Wheel is when the stock drops significantly after assignment. If you bought shares at $50 and the stock is now at $40, your cost basis is underwater. Selling a $50 call produces barely any premium (it's very far OTM). Selling a $42 call gives decent premium but would lock in a loss if assigned. <strong>This is the core risk of the Wheel</strong> — and why stock selection (choosing quality companies you'd hold through a downturn) is the most important decision in the entire strategy.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Full Example -->
+            <section id="full-example" class="card">
+                <h2>✅ Full Wheel Example: Start to Finish</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Setup: Running the Wheel on RELIABLE Corp</h4>
+                    <p><strong>Stock:</strong> RELIABLE Corp at $52. Strong balance sheet, 2.1% dividend yield, consistent earnings. You'd be happy owning this stock at $48–$50. Account cash: $5,000 (enough to buy 100 shares at $50).</p>
+                </div>
+
+                <h3>Round 1: Phase 1 — Sell Cash-Secured Put</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$50 put, 30 DTE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$1.20 ($120 received)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cash reserved</strong></td>
+                            <td>$5,000 (for potential purchase of 100 shares at $50)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outcome</strong></td>
+                            <td>Stock stays at $53 → put expires worthless → keep $120</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Round 2: Phase 1 Again — Sell Another Put</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$50 put, 30 DTE (stock now at $51)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$1.40 ($140 received)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outcome</strong></td>
+                            <td>Stock drops to $48.50 → put is ITM → <strong>assigned!</strong> You buy 100 shares at $50</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Assignment Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Purchase price</strong></td>
+                            <td>$50.00 per share</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total put premium collected</strong></td>
+                            <td>$1.20 + $1.40 = $2.60 per share</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effective cost basis</strong></td>
+                            <td>$50.00 − $2.60 = <strong>$47.40</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Current stock price</strong></td>
+                            <td>$48.50 (you're already above your cost basis!)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Round 3: Phase 3 — Sell Covered Call</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$52 call, 30 DTE (stock at $48.50)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$0.80 ($80 received)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outcome</strong></td>
+                            <td>Stock recovers to $49.50 → call expires worthless → keep $80 + keep shares</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Round 4: Phase 3 Again — Sell Another Call</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$52 call, 30 DTE (stock at $49.50)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium</strong></td>
+                            <td>$0.90 ($90 received)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividend</strong></td>
+                            <td>Ex-dividend during this period: $0.27 per share ($27 received)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Outcome</strong></td>
+                            <td>Stock rallies to $53 → call is ITM → <strong>shares called away at $52!</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Full Cycle Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Income Source</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Put premium (Round 1)</td>
+                            <td>$120</td>
+                        </tr>
+                        <tr>
+                            <td>Put premium (Round 2)</td>
+                            <td>$140</td>
+                        </tr>
+                        <tr>
+                            <td>Call premium (Round 3)</td>
+                            <td>$80</td>
+                        </tr>
+                        <tr>
+                            <td>Call premium (Round 4)</td>
+                            <td>$90</td>
+                        </tr>
+                        <tr>
+                            <td>Dividend</td>
+                            <td>$27</td>
+                        </tr>
+                        <tr>
+                            <td>Capital gain on shares ($52 sale − $50 purchase)</td>
+                            <td>$200</td>
+                        </tr>
+                        <tr style="font-weight: bold; background-color: var(--bg-highlight, #f0fdf4);">
+                            <td><strong>Total profit</strong></td>
+                            <td><strong>$657</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Numbers in Perspective</h4>
+                    <p>You earned $657 on $5,000 of capital over approximately 4 months (four 30-day cycles). That's a <strong>13.1% return in 4 months</strong>, or roughly <strong>39% annualized</strong>. Compare that to just buying and holding: you'd have bought at $52, watched it dip to $48.50, recover to $53, and earned $127 ($100 gain + $27 dividend) — a 2.4% return. The Wheel generated <strong>5× more income</strong> on the same stock over the same period. The caveat: results like these depend heavily on the stock moving within a range. If the stock crashed to $30, the Wheel trader would have a much larger unrealized loss to manage.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Stock Selection -->
+            <section id="stock-selection" class="card">
+                <h2>🔍 Choosing Stocks for the Wheel</h2>
+
+                <p>Stock selection is the <strong>most important decision</strong> in the Wheel strategy. Since you're committing to potentially owning 100 shares, you need stocks you'd be genuinely happy holding through a downturn.</p>
+
+                <h3>Ideal Wheel Candidates</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Criteria</th>
+                            <th>Why It Matters</th>
+                            <th>Red Flag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock you'd want to own anyway</strong></td>
+                            <td>If assigned, you'll hold these shares for weeks or months. If you wouldn't buy this stock outright, don't Wheel it.</td>
+                            <td>Wheeling a stock only because options premiums are high</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strong fundamentals</strong></td>
+                            <td>Solid companies recover from dips. Weak companies might not. You need the stock to come back after a downturn.</td>
+                            <td>Declining revenue, high debt, speculative business model</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate IV (30–60%)</strong></td>
+                            <td>Enough premium to make the strategy worthwhile, but not so high that it signals danger (impending earnings, FDA decision, etc.).</td>
+                            <td>IV above 80% (usually signals a binary event — the stock could move 20%+ overnight)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Affordable share price</strong></td>
+                            <td>100 shares at $50 = $5,000 capital. 100 shares at $300 = $30,000. The Wheel works best when you can afford the capital commitment.</td>
+                            <td>Stock price so high that assignment would concentrate too much of your portfolio in one position</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Liquid options</strong></td>
+                            <td>Tight bid-ask spreads mean you get fair prices on entry and exit. Illiquid options lose money to slippage.</td>
+                            <td>Options with $0.30+ wide bid-ask spreads</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pays dividends (bonus)</strong></td>
+                            <td>Dividends add a third income stream during Phase 3. Not required, but nice.</td>
+                            <td>Not a deal-breaker — many great Wheel stocks don't pay dividends</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Stocks to Avoid for the Wheel</h4>
+                    <p><strong>Meme stocks and speculative plays:</strong> High premiums are tempting, but the stock can drop 40% in a week. Assignment on a free-falling meme stock is a nightmare. <strong>Pre-earnings plays:</strong> Never sell a put right before earnings — the premium looks fat because the market expects a huge move. <strong>Biotech before FDA decisions:</strong> Binary events can send a stock up 100% or down 70% — the Wheel is not designed for these. <strong>If the premium seems "too good to be true," there's usually a reason.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 8: Strike & Expiration -->
+            <section id="strike-selection" class="card">
+                <h2>🎯 Strike &amp; Expiration Selection</h2>
+
+                <h3>Put Strike (Phase 1)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Delta Target</th>
+                            <th>Typical Distance OTM</th>
+                            <th>Assignment Rate</th>
+                            <th>Premium Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>~20 delta</strong></td>
+                            <td>5–10% below current price</td>
+                            <td>Assigned ~20% of the time</td>
+                            <td>Lower — more premium cycles needed to accumulate meaningful income</td>
+                        </tr>
+                        <tr>
+                            <td><strong>~30 delta</strong></td>
+                            <td>3–5% below current price</td>
+                            <td>Assigned ~30% of the time</td>
+                            <td>Moderate — the popular choice for most Wheel traders</td>
+                        </tr>
+                        <tr>
+                            <td><strong>~40–50 delta (ATM)</strong></td>
+                            <td>0–2% below current price</td>
+                            <td>Assigned ~40–50% of the time</td>
+                            <td>Highest — best if you actively want to own the shares</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Call Strike (Phase 3)</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Goal</th>
+                            <th>Strike Placement</th>
+                            <th>Tradeoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Never sell at a loss</strong></td>
+                            <td>At or above your cost basis</td>
+                            <td>Lower premium (strike might be far OTM if stock has dropped), but guarantees a profitable exit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maximize call premium</strong></td>
+                            <td>~30 delta (near current price)</td>
+                            <td>Higher premium, but might sell shares below your cost basis if assigned. Acceptable if the total premium collected offsets the loss.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quick cycle restart</strong></td>
+                            <td>ATM or slightly OTM</td>
+                            <td>Fastest path back to Phase 1. Best when you want to free up capital for a new put cycle.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Expiration: The 30–45 DTE Standard</h3>
+
+                <div class="card card-info">
+                    <h4>📊 Why 30–45 DTE Works for the Wheel</h4>
+                    <p>The same logic from Lesson 18 applies: theta decay accelerates between 45 and 21 DTE, so entering at 30–45 DTE captures the steepest part of the decay curve. Many Wheel traders sell 30 DTE options and let them run to expiration (unlike iron condors, where you close at 21 DTE). Why the difference? In the Wheel, you <em>want</em> assignment as a potential outcome — it's the next step in the cycle, not a failure. So there's no need to close early to avoid it. If the put expires worthless, great — sell another one. If you get assigned, great — start selling calls.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Income Math -->
+            <section id="income-math" class="card">
+                <h2>💰 The Income Math</h2>
+
+                <p>Understanding the return profile of the Wheel helps you set realistic expectations.</p>
+
+                <h3>Annualized Return Calculation</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Premium per Cycle</th>
+                            <th>Capital Required</th>
+                            <th>Return per Cycle</th>
+                            <th>Cycles per Year (30-day)</th>
+                            <th>Annualized Return</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Conservative (20 delta)</strong></td>
+                            <td>$0.80 ($80)</td>
+                            <td>$5,000</td>
+                            <td>1.6%</td>
+                            <td>~12</td>
+                            <td>~19%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate (30 delta)</strong></td>
+                            <td>$1.30 ($130)</td>
+                            <td>$5,000</td>
+                            <td>2.6%</td>
+                            <td>~12</td>
+                            <td>~31%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aggressive (ATM)</strong></td>
+                            <td>$2.00 ($200)</td>
+                            <td>$5,000</td>
+                            <td>4.0%</td>
+                            <td>~12</td>
+                            <td>~48%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ These Are "Best Case" Numbers</h4>
+                    <p>The annualized returns above assume every cycle goes perfectly — the put expires worthless or you manage through assignment smoothly. In reality, you'll have some losing months where the stock drops significantly after assignment, reducing your return. <strong>Realistic Wheel returns for most traders fall in the 15–25% annualized range</strong>, which is still excellent compared to average market returns of 8–10%. But don't expect 40%+ consistently — that requires perfect conditions and flawless execution.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Risks -->
+            <section id="risks" class="card">
+                <h2>⚠️ Risks &amp; Limitations</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Risk</th>
+                            <th>Description</th>
+                            <th>Mitigation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock drops significantly after assignment</strong></td>
+                            <td>The biggest risk. You're assigned at $50, the stock drops to $35. Your collected premium ($2–$5) doesn't come close to covering a $15 unrealized loss. You're stuck holding shares underwater.</td>
+                            <td>Only Wheel stocks you'd comfortably hold through a 30% drawdown. Strong fundamentals and a real business behind the ticker.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Opportunity cost on big rallies</strong></td>
+                            <td>If the stock rockets from $50 to $80 after you sold a covered call at $55, you only participate up to $55. You miss $25 of upside per share.</td>
+                            <td>Accept this as the price of the strategy. The Wheel is an income strategy, not a growth strategy. If you're convinced a stock will moon, the Wheel isn't the right approach.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital lockup</strong></td>
+                            <td>The Wheel ties up $5,000–$30,000+ per position. That capital can't be used for other opportunities while it's securing a put or backing covered shares.</td>
+                            <td>Only run the Wheel on 2–3 positions at a time. Keep some capital free for other opportunities or emergencies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low premium in low IV</strong></td>
+                            <td>When IV is low, put and call premiums shrink. You might collect $40–$60 per cycle instead of $120–$150, making the returns barely worth the effort.</td>
+                            <td>Be selective. If premiums don't meet your minimum threshold (e.g., 1% of capital per cycle), wait for better conditions. You don't have to Wheel every month.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax complexity</strong></td>
+                            <td>Options trading creates many taxable events. Short-term capital gains are taxed as ordinary income. Premium from expired options, assignment cost basis adjustments, and call-away sales all need tracking.</td>
+                            <td>Keep meticulous records or use a broker with good tax lot tracking. Consider running the Wheel in a tax-advantaged account (IRA) if your broker allows options trading in retirement accounts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 11: Wheel vs Buy-and-Hold -->
+            <section id="wheel-vs-buyhold" class="card">
+                <h2>⚖️ The Wheel vs. Buy-and-Hold</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>The Wheel</th>
+                            <th>Buy-and-Hold</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Best market environment</strong></td>
+                            <td>Sideways to slightly bullish. Range-bound markets are the Wheel's sweet spot.</td>
+                            <td>Strong bull markets. Buy-and-hold captures the full upside of a rally.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Downside protection</strong></td>
+                            <td>Some — collected premium reduces your cost basis by $2–$5 per share, providing a small buffer.</td>
+                            <td>None — you absorb the full decline from your entry price.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upside participation</strong></td>
+                            <td>Capped — covered calls limit your profit on rallies. You sell shares at the call strike.</td>
+                            <td>Unlimited — you participate in the full upside of any rally.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Income generation</strong></td>
+                            <td>High — premium income every cycle, plus dividends during share ownership.</td>
+                            <td>Dividends only (if any).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time commitment</strong></td>
+                            <td>30–60 minutes per week to manage positions, roll options, monitor assignments.</td>
+                            <td>Minimal — buy and forget. Check quarterly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax efficiency</strong></td>
+                            <td>Poor — frequent short-term gains taxed as ordinary income.</td>
+                            <td>Excellent — long-term capital gains taxed at lower rates. Can defer indefinitely.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 When the Wheel Wins, and When It Doesn't</h4>
+                    <p><strong>Wheel wins:</strong> In a flat or slowly rising market (like much of 2015–2016 or 2023), the Wheel dramatically outperforms buy-and-hold because it generates income from sideways movement. <strong>Buy-and-hold wins:</strong> In a strong bull run (like 2020–2021), buy-and-hold captures massive gains that the Wheel's covered calls would have capped. <strong>Both lose:</strong> In a crash (like March 2020), both strategies suffer — but the Wheel trader has a slightly lower cost basis from collected premium. <strong>Neither strategy is universally superior — they serve different goals.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 12: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Chasing high premiums on risky stocks</strong></td>
+                            <td>"This meme stock has 120% IV — I'll collect $4 in premium!" But the stock can drop 40% after assignment, dwarfing the premium collected.</td>
+                            <td><strong>Rule #1 of the Wheel: Only sell puts on stocks you'd happily own for 6–12 months.</strong> If you wouldn't buy the stock outright, don't Wheel it.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wheeling during earnings</strong></td>
+                            <td>The premium looks amazing right before earnings. But the stock can gap 15% either way — blowing past your put strike on the downside or your call strike on the upside.</td>
+                            <td>Close or avoid put positions before earnings. If you own shares and a covered call, be aware that a big rally means your shares get called away (which might be fine — it's the plan).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Refusing to take a loss</strong></td>
+                            <td>The stock drops from $50 to $35 after assignment. You refuse to sell covered calls below $50 because you don't want to "lock in a loss." So you hold shares collecting no premium while the stock stagnates at $36.</td>
+                            <td>Sometimes the best move is to sell calls at a strike that's slightly below your cost basis, accept a small loss on the shares, and restart the cycle. Collecting $0 in call premium while waiting for a recovery that may take years is worse than resetting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Over-concentrating in one stock</strong></td>
+                            <td>"I'll put my entire $50,000 account into wheeling one stock for maximum premium!" But if that stock crashes, your entire portfolio suffers.</td>
+                            <td>Diversify across 2–4 uncorrelated Wheel positions. Different sectors, different stocks. Don't let any single Wheel position exceed 25–30% of your portfolio.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Forgetting about dividends and ex-dates</strong></td>
+                            <td>If you're selling covered calls, remember that your short call could be exercised early right before an ex-dividend date. The call buyer might exercise to capture the dividend, taking your shares unexpectedly.</td>
+                            <td>Be aware of ex-dividend dates. If your covered call is ITM approaching ex-dividend, you might lose your shares to early exercise. Factor this into your strike selection.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Not tracking total return</strong></td>
+                            <td>Many Wheel traders track individual trades but not their overall return. They celebrate the premium wins and forget about the unrealized losses on assigned shares.</td>
+                            <td>Track your total return including: all premium collected, all capital gains/losses on shares, all dividends, and current unrealized P/L. The Wheel's true performance is the sum of all these, not just the wins.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>The Wheel</strong></td>
+                            <td>A repeating cycle: sell cash-secured puts → get assigned → sell covered calls → shares called away → repeat. Income in every phase.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Three income sources</strong></td>
+                            <td>Put premium + call premium + dividends. You're earning money whether you own shares or not.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock selection is everything</strong></td>
+                            <td>Only Wheel stocks you'd happily own through a 30% drawdown. Strong fundamentals, moderate IV, affordable price, liquid options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assignment is the plan</strong></td>
+                            <td>Assignment isn't a failure — it's the next step. Your collected premium reduces your cost basis, often significantly.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Realistic returns</strong></td>
+                            <td>15–25% annualized is achievable for most traders. Don't expect 40%+ consistently.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biggest risk</strong></td>
+                            <td>Stock drops significantly after assignment. Premium provides a small buffer, but can't absorb a 30%+ crash. This is why stock quality matters more than premium size.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wheel vs. buy-and-hold</strong></td>
+                            <td>The Wheel wins in flat/sideways markets; buy-and-hold wins in strong rallies. Neither is universally superior — they serve different goals.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of the Wheel strategy.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: What is the correct order of the Wheel strategy cycle?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Buy shares → sell covered calls → sell cash-secured puts</label>
+                        <label><input type="radio" name="q1" value="1"> Sell cash-secured puts → get assigned (buy shares) → sell covered calls → shares called away → repeat</label>
+                        <label><input type="radio" name="q1" value="2"> Sell covered calls → buy shares → sell puts → repeat</label>
+                        <label><input type="radio" name="q1" value="3"> Buy calls → sell puts → buy shares → sell calls</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 2: You sell a $45 put for $1.50, then sell another $45 put for $1.20 before being assigned. What is your effective cost basis?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> $45.00 (the strike price)</label>
+                        <label><input type="radio" name="q2" value="1"> $43.50 (strike minus last premium only)</label>
+                        <label><input type="radio" name="q2" value="2"> $42.30 (strike minus total premium: $45 − $1.50 − $1.20)</label>
+                        <label><input type="radio" name="q2" value="3"> $46.50 (strike plus first premium)</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: What is the most important factor when choosing stocks for the Wheel?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> You would be happy owning the stock at the put strike price for 6–12 months</label>
+                        <label><input type="radio" name="q3" value="1"> The stock has the highest options premium available</label>
+                        <label><input type="radio" name="q3" value="2"> The stock price is as low as possible to minimize capital requirements</label>
+                        <label><input type="radio" name="q3" value="3"> The stock has the highest beta for maximum premium</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: What is the biggest risk of the Wheel strategy?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Missing out on put premium if the stock stays flat</label>
+                        <label><input type="radio" name="q4" value="1"> Being assigned shares you wanted to buy anyway</label>
+                        <label><input type="radio" name="q4" value="2"> Having your shares called away at a profit</label>
+                        <label><input type="radio" name="q4" value="3"> The stock dropping significantly after assignment, far exceeding the premium collected</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: In what market environment does the Wheel strategy tend to outperform buy-and-hold?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Strong bull markets with large upward moves</label>
+                        <label><input type="radio" name="q5" value="1"> Market crashes and bear markets</label>
+                        <label><input type="radio" name="q5" value="2"> Sideways, range-bound, or slowly rising markets</label>
+                        <label><input type="radio" name="q5" value="3"> High-volatility markets with large daily swings</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_18.html" class="btn btn-secondary">← Lesson 18: Iron Condors &amp; Strangles</a>
+                <a href="lesson_20.html" class="btn btn-primary">Lesson 20: LEAPS &amp; Long-Term Options →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

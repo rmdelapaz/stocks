@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 4: Understand how the stock market works — exchanges, market makers, bid/ask spreads, order types, market hours, and how trades actually get executed.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 4: How the Stock Market Works | Investing & Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 1: Foundations of Investing</a></li>
+            <li aria-current="page">Lesson 4: How the Stock Market Works</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 1 · Lesson 4 of 23</p>
+                <h1>📈 How the Stock Market Works</h1>
+                <p class="lead">You know what stocks are — now learn where they're traded, how prices are set, what happens when you click "buy," and why the market moves the way it does. This lesson takes you behind the scenes of the world's largest marketplace.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Beginner</span>
+                    <span>📅 Module 1: Foundations of Investing</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#exchanges">Stock Exchanges: Where Stocks Are Traded</a></li>
+                    <li><a href="#market-makers">Market Makers &amp; the Bid/Ask Spread</a></li>
+                    <li><a href="#order-types">Order Types: Market, Limit, and Stop</a></li>
+                    <li><a href="#trade-lifecycle">What Happens When You Click "Buy"</a></li>
+                    <li><a href="#market-hours">Market Hours &amp; Pre/Post Market</a></li>
+                    <li><a href="#indexes">Market Indexes: S&amp;P 500, Dow, NASDAQ</a></li>
+                    <li><a href="#what-moves">What Makes Stock Prices Move</a></li>
+                    <li><a href="#bulls-bears">Bulls, Bears, and Market Cycles</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Exchanges -->
+            <section id="exchanges" class="card">
+                <h2>🏛️ Stock Exchanges: Where Stocks Are Traded</h2>
+
+                <p>A <strong>stock exchange</strong> is an organized marketplace where buyers and sellers come together to trade shares of publicly listed companies. Think of it like an enormous, highly regulated auction house that runs every business day.</p>
+
+                <p>The two major U.S. stock exchanges are:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exchange</th>
+                            <th>Full Name</th>
+                            <th>Key Facts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>NYSE</strong></td>
+                            <td>New York Stock Exchange</td>
+                            <td>The largest exchange in the world by market capitalization. Located at 11 Wall Street. Has a physical trading floor (though most trading is now electronic). Known for large, established "blue chip" companies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NASDAQ</strong></td>
+                            <td>National Association of Securities Dealers Automated Quotations</td>
+                            <td>The second-largest exchange globally. Fully electronic — no physical trading floor. Known for technology companies. Home to Apple, Microsoft, Amazon, Google, and Meta.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Other notable exchanges around the world include the London Stock Exchange (LSE), Tokyo Stock Exchange (TSE), Shanghai Stock Exchange (SSE), and Euronext. As a U.S. investor, you'll primarily interact with NYSE and NASDAQ.</p>
+
+                <div class="card card-info">
+                    <h4>📊 How Companies Get Listed</h4>
+                    <p>A company becomes publicly traded through an <strong>Initial Public Offering (IPO)</strong>. This is when a private company first sells shares to the public. After the IPO, those shares trade on the exchange between investors — the company itself doesn't receive money from these secondary-market trades. When you buy shares of Apple today, you're buying from another investor who's selling — not from Apple directly.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Market Makers -->
+            <section id="market-makers" class="card">
+                <h2>🔄 Market Makers &amp; the Bid/Ask Spread</h2>
+
+                <p>For a trade to happen, there needs to be both a buyer and a seller at an agreed price. But what if you want to sell right now and no one wants to buy at that exact moment? Enter <strong>market makers</strong>.</p>
+
+                <h3>What Market Makers Do</h3>
+
+                <p>Market makers are firms that commit to always being willing to buy and sell a particular stock. They stand ready on both sides of every trade, ensuring there's always someone to transact with. In return, they profit from the tiny difference between their buying and selling prices.</p>
+
+                <h3>The Bid/Ask Spread</h3>
+
+                <p>Every stock has two prices at any given moment:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Price</th>
+                            <th>What It Means</th>
+                            <th>Who Sets It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bid</strong></td>
+                            <td>The highest price someone is willing to <strong>pay</strong> (buy)</td>
+                            <td>Buyers / market makers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ask</strong> (Offer)</td>
+                            <td>The lowest price someone is willing to <strong>accept</strong> (sell)</td>
+                            <td>Sellers / market makers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Spread</strong></td>
+                            <td>The difference between bid and ask — this is the market maker's profit</td>
+                            <td>Determined by supply and demand</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Example: Reading a Bid/Ask</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stock: XYZ Corp</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Bid</strong></td><td>$49.95</td></tr>
+                            <tr><td><strong>Ask</strong></td><td>$50.00</td></tr>
+                            <tr><td><strong>Spread</strong></td><td>$0.05 (0.1%)</td></tr>
+                        </tbody>
+                    </table>
+                    <p>If you want to buy immediately, you'd pay the <strong>ask price</strong> ($50.00). If you want to sell immediately, you'd receive the <strong>bid price</strong> ($49.95). That $0.05 difference is the cost of instant execution.</p>
+                </div>
+
+                <h3>Spread Size Matters</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Type</th>
+                            <th>Typical Spread</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Large-cap (Apple, Microsoft)</strong></td>
+                            <td>$0.01 – $0.02</td>
+                            <td>Extremely high trading volume; many market makers competing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mid-cap</strong></td>
+                            <td>$0.02 – $0.10</td>
+                            <td>Moderate volume; fewer competing market makers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Small-cap / penny stocks</strong></td>
+                            <td>$0.10 – $1.00+</td>
+                            <td>Low volume; high risk for market makers, so they demand wider spreads</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Wide spreads are a hidden cost of trading. If you buy a stock with a $0.50 spread, you're effectively paying $0.50 per share extra just to enter the position — and another $0.50 to exit. This is why thinly traded stocks can be expensive to trade even when commission is "free."</p>
+            </section>
+
+            <!-- Section 3: Order Types -->
+            <section id="order-types" class="card">
+                <h2>📋 Order Types: Market, Limit, and Stop</h2>
+
+                <p>When you place an order to buy or sell a stock, you have several options for <em>how</em> the order is executed. The order type determines what price you get and whether the order fills immediately or waits.</p>
+
+                <h3>The Three Essential Order Types</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order Type</th>
+                            <th>What It Does</th>
+                            <th>Pros</th>
+                            <th>Cons</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Market Order</strong></td>
+                            <td>Buy or sell <em>immediately</em> at the best available price</td>
+                            <td>Guaranteed to execute (if market is open)</td>
+                            <td>You don't control the exact price — could be worse than expected in fast-moving markets</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Limit Order</strong></td>
+                            <td>Buy or sell only at your specified price <em>or better</em></td>
+                            <td>You control the maximum price (buy) or minimum price (sell)</td>
+                            <td>May not execute if the market never reaches your price</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stop Order</strong> (Stop-Loss)</td>
+                            <td>Triggers a market order when the stock hits a specified price</td>
+                            <td>Protects against big losses — sells automatically if price drops too far</td>
+                            <td>In fast drops, actual execution price may be lower than your stop price (slippage)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Real-World Examples</h3>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: You Want to Buy XYZ (Currently $50.00)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>What You Set</th>
+                                <th>What Happens</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Market Buy</strong></td>
+                                <td>"Buy 10 shares at market"</td>
+                                <td>You get 10 shares immediately at ~$50.00 (give or take a few cents)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Limit Buy</strong></td>
+                                <td>"Buy 10 shares at $48.00 or less"</td>
+                                <td>Order sits and waits. If XYZ drops to $48.00, your order fills. If it never drops that low, the order expires unfilled.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stop-Loss</strong></td>
+                                <td>"If XYZ drops to $45.00, sell my 10 shares"</td>
+                                <td>If XYZ drops to $45.00, a market sell order triggers automatically. Limits your loss to ~$5/share.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Additional Order Modifiers</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modifier</th>
+                            <th>What It Means</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Day Order</strong></td>
+                            <td>Order expires at end of trading day if not filled (default for most orders)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GTC (Good 'Til Canceled)</strong></td>
+                            <td>Order stays active until filled or you cancel it (usually up to 60–90 days)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stop-Limit</strong></td>
+                            <td>Combines stop and limit — triggers a limit order (not market) when stop price is hit. More control but risk of non-execution.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>All-or-None (AON)</strong></td>
+                            <td>Only execute if the entire quantity can be filled at once</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Best Practice for Beginners</h4>
+                    <p>For large, liquid stocks (Apple, VOO, etc.), <strong>market orders</strong> are fine — the spread is tiny and you'll get a fair price. For smaller or more volatile stocks, use <strong>limit orders</strong> to avoid unpleasant surprises. Always use <strong>limit orders</strong> for options trades (which we'll cover later in the course).</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Trade Lifecycle -->
+            <section id="trade-lifecycle" class="card">
+                <h2>⚡ What Happens When You Click "Buy"</h2>
+
+                <p>Modern stock trading happens in milliseconds, but there's a surprising amount going on behind the scenes. Here's the journey of a typical trade:</p>
+
+                <!-- Mermaid Diagram: Trade Lifecycle -->
+                <div class="mermaid">
+                    graph TD
+                        A["1️⃣ You place an order<br/>in your brokerage app"] --> B["2️⃣ Your broker routes<br/>the order to the market"]
+                        B --> C["3️⃣ Order reaches the<br/>exchange or market maker"]
+                        C --> D["4️⃣ Matching engine finds<br/>a seller at an agreed price"]
+                        D --> E["5️⃣ Trade executes —<br/>you get a confirmation"]
+                        E --> F["6️⃣ Settlement (T+1) —<br/>money & shares officially transfer"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#14b8a6,stroke:#0d9488,color:#fff
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>What Happens</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Order Placed</strong></td>
+                            <td>You tap "Buy" in your app (Fidelity, Schwab, Robinhood, etc.)</td>
+                            <td>Instant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Order Routing</strong></td>
+                            <td>Your broker sends the order to the best available venue — could be the exchange directly, a market maker, or an "alternative trading system" (dark pool)</td>
+                            <td>Milliseconds</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Price Discovery</strong></td>
+                            <td>The exchange's matching engine compares your order against existing bids/asks</td>
+                            <td>Microseconds</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Execution</strong></td>
+                            <td>If a match is found, the trade executes and both parties are notified</td>
+                            <td>Microseconds</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Confirmation</strong></td>
+                            <td>You see the trade in your account — shares appear, cash is deducted</td>
+                            <td>Seconds</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Settlement (T+1)</strong></td>
+                            <td>The official transfer of money and shares between the parties through a clearinghouse. "T+1" means 1 business day after the trade date.</td>
+                            <td>1 business day</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Payment for Order Flow (PFOF)</h4>
+                    <p>Many "commission-free" brokers (like Robinhood) make money by sending your orders to market makers who pay the broker for the privilege. This is called <strong>Payment for Order Flow</strong>. The market maker profits from the spread, the broker gets a payment, and you get "free" trading. It's legal and regulated, but it means your execution price may be slightly worse than if the order went directly to an exchange. For small trades, the difference is negligible — for very large trades, it can matter.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Market Hours -->
+            <section id="market-hours" class="card">
+                <h2>🕘 Market Hours &amp; Pre/Post Market</h2>
+
+                <p>The U.S. stock market doesn't run 24/7. Here are the key trading sessions (all times Eastern):</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Session</th>
+                            <th>Hours (ET)</th>
+                            <th>Key Characteristics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pre-Market</strong></td>
+                            <td>4:00 AM – 9:30 AM</td>
+                            <td>Lower volume, wider spreads, reacts to overnight news and earnings releases. Not all brokers offer pre-market access.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regular Hours</strong></td>
+                            <td>9:30 AM – 4:00 PM</td>
+                            <td>Maximum liquidity and tightest spreads. This is when the vast majority of trading happens. <strong>This is when beginners should trade.</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>After-Hours</strong></td>
+                            <td>4:00 PM – 8:00 PM</td>
+                            <td>Lower volume, wider spreads. Company earnings are often released right after close, causing big after-hours moves.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Market Holidays</h3>
+
+                <p>U.S. stock exchanges are closed on weekends and major holidays including New Year's Day, Martin Luther King Jr. Day, Presidents' Day, Good Friday, Memorial Day, Juneteenth, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day. Some holidays have early close days (1:00 PM ET).</p>
+
+                <div class="card card-success">
+                    <h4>💡 Best Practice</h4>
+                    <p>Stick to <strong>regular market hours</strong> for your trades, especially as a beginner. Pre-market and after-hours sessions have lower volume, wider spreads, and more volatile price swings. If you place a limit order outside of market hours, it may not execute at the price you expect.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Indexes -->
+            <section id="indexes" class="card">
+                <h2>📊 Market Indexes: S&amp;P 500, Dow, NASDAQ</h2>
+
+                <p>A <strong>market index</strong> is a measurement of a section of the stock market. It tracks a group of stocks to represent the performance of a broader market or sector. You can't buy an index directly, but you can buy index funds and ETFs that track them.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Index</th>
+                            <th>What It Tracks</th>
+                            <th>Number of Stocks</th>
+                            <th>Key Characteristics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>S&amp;P 500</strong></td>
+                            <td>500 of the largest U.S. companies</td>
+                            <td>~500</td>
+                            <td>The most widely used benchmark for "the market." Weighted by market cap — larger companies have more influence. Covers ~80% of total U.S. market value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dow Jones Industrial Average (DJIA)</strong></td>
+                            <td>30 large, well-known U.S. companies</td>
+                            <td>30</td>
+                            <td>The oldest and most famous index (since 1896). Price-weighted, not cap-weighted — a quirk that makes it less representative. Still widely quoted by the media.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NASDAQ Composite</strong></td>
+                            <td>All stocks listed on the NASDAQ exchange</td>
+                            <td>~3,000+</td>
+                            <td>Heavy in technology and growth companies. When people say "the NASDAQ is up," they mean this index. More volatile than the S&amp;P 500.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Russell 2000</strong></td>
+                            <td>2,000 small-cap U.S. companies</td>
+                            <td>~2,000</td>
+                            <td>The go-to benchmark for small-cap stocks. More volatile, higher growth potential. Seen as a gauge of the broader domestic economy.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 "The Market" = Usually the S&amp;P 500</h4>
+                    <p>When financial news says "the market was up 1% today," they almost always mean the <strong>S&amp;P 500</strong>. When investors measure their portfolio's performance, they usually compare against the S&amp;P 500 as a benchmark. If your portfolio gained 12% in a year when the S&amp;P gained 15%, you underperformed "the market" — even though you still made money.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: What Moves Prices -->
+            <section id="what-moves" class="card">
+                <h2>🔀 What Makes Stock Prices Move</h2>
+
+                <p>At its core, a stock price is set by <strong>supply and demand</strong>. If more people want to buy than sell, the price goes up. If more want to sell than buy, the price goes down. But what causes those shifts?</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>How It Moves Prices</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Company Earnings</strong></td>
+                            <td>Beating or missing earnings expectations is the #1 short-term price mover</td>
+                            <td>Company reports 20% earnings growth vs. 10% expected → stock jumps</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Economic Data</strong></td>
+                            <td>GDP, unemployment, inflation, and consumer spending reports affect the whole market</td>
+                            <td>Higher-than-expected inflation → market drops on fear of rate hikes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interest Rates</strong></td>
+                            <td>When the Federal Reserve raises rates, borrowing costs rise and stock valuations typically fall</td>
+                            <td>Fed raises rates 0.50% → growth stocks drop sharply</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Industry News</strong></td>
+                            <td>Regulatory changes, technology breakthroughs, or sector-specific events</td>
+                            <td>New drug approved → pharmaceutical company's stock surges</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market Sentiment</strong></td>
+                            <td>Fear and greed drive short-term moves beyond what fundamentals justify</td>
+                            <td>Panic selling during a crisis → stocks drop well below fair value</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Geopolitical Events</strong></td>
+                            <td>Wars, trade disputes, elections, and global crises create uncertainty</td>
+                            <td>New tariffs announced → companies with international exposure drop</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Supply & Demand -->
+                <div class="mermaid">
+                    graph LR
+                        A["More Buyers<br/>than Sellers"] -->|"Demand > Supply"| B["Price Goes UP ⬆️"]
+                        C["More Sellers<br/>than Buyers"] -->|"Supply > Demand"| D["Price Goes DOWN ⬇️"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                        style D fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 Short-Term vs. Long-Term</h4>
+                    <p>In the <strong>short term</strong>, stock prices are driven by news, emotions, and speculation — they can move wildly and unpredictably. In the <strong>long term</strong>, stock prices are driven by company earnings and fundamentals. This is why long-term investors can afford to ignore daily noise — the fundamentals win over time.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Bulls and Bears -->
+            <section id="bulls-bears" class="card">
+                <h2>🐂🐻 Bulls, Bears, and Market Cycles</h2>
+
+                <p>The stock market moves in cycles between optimism and pessimism, expansion and contraction. Understanding these cycles helps you stay calm when the market gets turbulent.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Definition</th>
+                            <th>Historical Context</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bull Market 🐂</strong></td>
+                            <td>A sustained period where stock prices rise 20%+ from a recent low. Characterized by optimism, confidence, and economic growth.</td>
+                            <td>The bull market from 2009 to 2020 lasted ~11 years — the longest in history.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bear Market 🐻</strong></td>
+                            <td>A decline of 20%+ from a recent high. Characterized by pessimism, fear, and economic slowdown.</td>
+                            <td>The 2008 financial crisis saw the S&amp;P 500 drop ~57% from peak to trough.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Correction</strong></td>
+                            <td>A decline of 10–20% from a recent high. Normal and healthy — happens roughly once per year on average.</td>
+                            <td>Most corrections recover within a few months.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Crash</strong></td>
+                            <td>A sudden, sharp decline (often 10%+ in days or weeks). Usually triggered by a specific event or panic.</td>
+                            <td>COVID crash in March 2020: S&amp;P 500 fell 34% in ~5 weeks, then recovered by August.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Market Cycle -->
+                <div class="mermaid">
+                    graph LR
+                        A["🐂 Bull Market<br/>Stocks rising<br/>Optimism growing"] --> B["📈 Peak<br/>Euphoria<br/>Everything feels easy"]
+                        B --> C["🐻 Bear Market<br/>Stocks falling<br/>Fear spreading"]
+                        C --> D["📉 Trough<br/>Maximum pessimism<br/>Everyone panicking"]
+                        D --> E["🔄 Recovery<br/>Prices stabilize<br/>Confidence returns"]
+                        E --> A
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#f59e0b,stroke:#d97706,color:#fff
+                        style C fill:#ef4444,stroke:#dc2626,color:#fff
+                        style D fill:#7c3aed,stroke:#6d28d9,color:#fff
+                        style E fill:#14b8a6,stroke:#0d9488,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Key Historical Perspective</h4>
+                    <p>Despite wars, recessions, pandemics, financial crises, and every other disaster imaginable, the U.S. stock market has <strong>always recovered and gone on to reach new highs</strong>. Every single bear market in history has eventually been followed by a new bull market. The market's long-term trend is up — if you have the patience to stay invested through the downturns.</p>
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ The Emotional Trap</h4>
+                    <p>The hardest part of investing isn't math — it's psychology. At the peak, everyone is euphoric and wants to buy more. At the trough, everyone is terrified and wants to sell everything. Successful long-term investors do the opposite: they keep investing during downturns (when prices are cheap) and resist the urge to chase hype at the top. We'll cover trading psychology in detail in Lesson 22.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Exchanges</strong></td>
+                            <td>NYSE and NASDAQ are the two major U.S. exchanges. Companies go public through IPOs.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bid/Ask Spread</strong></td>
+                            <td>The spread is the cost of instant execution. Large-cap stocks have tiny spreads; small-cap can be expensive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Order Types</strong></td>
+                            <td>Market orders = fast but no price control. Limit orders = price control but may not fill. Stop orders = automatic loss protection.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Settlement</strong></td>
+                            <td>Trades settle in T+1 (one business day). Your shares appear immediately but officially transfer the next day.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market Indexes</strong></td>
+                            <td>"The market" usually means the S&amp;P 500. It's the standard benchmark for performance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market Cycles</strong></td>
+                            <td>Bull and bear markets are normal. Every bear market in history has been followed by a recovery. Stay invested.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of how the stock market works.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: What is the "bid" price?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> The price the stock closed at yesterday</label>
+                        <label><input type="radio" name="q1" value="1"> The lowest price a seller is willing to accept</label>
+                        <label><input type="radio" name="q1" value="2"> The highest price a buyer is willing to pay</label>
+                        <label><input type="radio" name="q1" value="3"> The average of all today's prices</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: What type of order should you use if you want to buy a stock only if it drops to a specific price?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> Market order</label>
+                        <label><input type="radio" name="q2" value="1"> Limit order</label>
+                        <label><input type="radio" name="q2" value="2"> Stop order</label>
+                        <label><input type="radio" name="q2" value="3"> Day order</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: What does T+1 settlement mean?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> The official transfer of money and shares happens 1 business day after the trade</label>
+                        <label><input type="radio" name="q3" value="1"> You must wait 1 hour before your trade is confirmed</label>
+                        <label><input type="radio" name="q3" value="2"> You can only make 1 trade per day</label>
+                        <label><input type="radio" name="q3" value="3"> The stock price is adjusted 1 day after a dividend</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: What is a "bear market"?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> A market that only trades bear-related stocks</label>
+                        <label><input type="radio" name="q4" value="1"> A decline of 10% from a recent high</label>
+                        <label><input type="radio" name="q4" value="2"> A market that is closed for a holiday</label>
+                        <label><input type="radio" name="q4" value="3"> A sustained decline of 20% or more from a recent high</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: When people say "the market was up 2% today," what index are they usually referring to?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> The Dow Jones Industrial Average</label>
+                        <label><input type="radio" name="q5" value="1"> The Russell 2000</label>
+                        <label><input type="radio" name="q5" value="2"> The S&amp;P 500</label>
+                        <label><input type="radio" name="q5" value="3"> The NASDAQ Composite</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_03.html" class="btn btn-secondary">← Lesson 3: Asset Classes</a>
+                <a href="lesson_05.html" class="btn btn-primary">Lesson 5: Reading Stock Quotes →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

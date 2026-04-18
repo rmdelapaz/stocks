@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 1: Learn why investing matters — understand the time value of money, compound growth, the Rule of 72, and why starting early is your biggest advantage.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 1: Why Invest? Time Value of Money & Compound Growth | Investing & Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 1: Foundations of Investing</a></li>
+            <li aria-current="page">Lesson 1: Why Invest?</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 1 · Lesson 1 of 23</p>
+                <h1>📈 Why Invest? Time Value of Money &amp; Compound Growth</h1>
+                <p class="lead">Your money is either growing or shrinking — inflation guarantees there's no standing still. This lesson explains why investing isn't optional, how compound growth turns small amounts into serious wealth, and why starting early matters more than starting big.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 30 minutes</span>
+                    <span>📊 Beginner</span>
+                    <span>📅 Module 1: Foundations of Investing</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#the-problem">The Problem: Inflation Is Eating Your Savings</a></li>
+                    <li><a href="#time-value">The Time Value of Money</a></li>
+                    <li><a href="#compound-growth">Compound Growth: The Eighth Wonder</a></li>
+                    <li><a href="#rule-of-72">The Rule of 72</a></li>
+                    <li><a href="#start-early">Why Starting Early Beats Starting Big</a></li>
+                    <li><a href="#time-in-market">Time in the Market vs. Timing the Market</a></li>
+                    <li><a href="#real-world">Real-World Example: Three Friends</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: The Problem -->
+            <section id="the-problem" class="card">
+                <h2>💸 The Problem: Inflation Is Eating Your Savings</h2>
+
+                <p>Imagine you hide $10,000 under your mattress today. In 10 years, it's still $10,000 — right? Not really. Because of <strong>inflation</strong>, the prices of everything around you have been rising. That $10,000 buys less groceries, less gas, and less rent than it does today.</p>
+
+                <p>Inflation is the general increase in prices over time. In the U.S., inflation has historically averaged about <strong>3% per year</strong>. That might sound small, but it adds up fast.</p>
+
+                <div class="card card-info">
+                    <h4>📊 What Inflation Does to $10,000</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Years</th>
+                                <th>Nominal Value</th>
+                                <th>Purchasing Power (at 3% inflation)</th>
+                                <th>Lost Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0 (Today)</td>
+                                <td>$10,000</td>
+                                <td>$10,000</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>$10,000</td>
+                                <td>$8,626</td>
+                                <td>−$1,374</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>$10,000</td>
+                                <td>$7,441</td>
+                                <td>−$2,559</td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>$10,000</td>
+                                <td>$5,537</td>
+                                <td>−$4,463</td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td>$10,000</td>
+                                <td>$4,120</td>
+                                <td>−$5,880</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>After 30 years of hiding your money, it's still "$10,000" — but it only buys what $4,120 would buy today. You've effectively lost almost 60% of your purchasing power by doing nothing.</p>
+
+                <p>This is why investing isn't a luxury or a hobby — it's a necessity. The question isn't <em>"Should I invest?"</em> but <em>"Can I afford not to?"</em></p>
+            </section>
+
+            <!-- Section 2: Time Value of Money -->
+            <section id="time-value" class="card">
+                <h2>⏰ The Time Value of Money</h2>
+
+                <p>The <strong>time value of money (TVM)</strong> is one of the most important concepts in all of finance. It states a simple truth:</p>
+
+                <div class="card card-success">
+                    <h4>💡 Core Principle</h4>
+                    <p><strong>A dollar today is worth more than a dollar tomorrow.</strong></p>
+                    <p>Why? Because a dollar today can be invested and earn a return, making it worth more in the future. A dollar you receive a year from now has missed that opportunity.</p>
+                </div>
+
+                <p>This principle drives virtually every financial decision — from savings accounts to corporate mergers. When someone offers you $1,000 today or $1,000 in five years, the smart choice is always today (assuming you can invest it).</p>
+
+                <h3>Future Value: What Your Money Becomes</h3>
+
+                <p>If you invest money today, its <strong>future value (FV)</strong> depends on three things:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>What It Means</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Present Value (PV)</strong></td>
+                            <td>How much you invest today</td>
+                            <td>$5,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rate of Return (r)</strong></td>
+                            <td>Annual growth rate</td>
+                            <td>8% per year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time (n)</strong></td>
+                            <td>Number of years invested</td>
+                            <td>20 years</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>The formula is: <strong>FV = PV × (1 + r)<sup>n</sup></strong></p>
+
+                <p>Plugging in our example: FV = $5,000 × (1.08)<sup>20</sup> = <strong>$23,305</strong></p>
+
+                <p>Your $5,000 turned into over $23,000 — without adding another penny. That's the time value of money at work.</p>
+            </section>
+
+            <!-- Section 3: Compound Growth -->
+            <section id="compound-growth" class="card">
+                <h2>🚀 Compound Growth: The Eighth Wonder</h2>
+
+                <p>There's a famous quote often attributed to Albert Einstein: <em>"Compound interest is the eighth wonder of the world. He who understands it, earns it; he who doesn't, pays it."</em> Whether Einstein actually said it is debatable — but the math is not.</p>
+
+                <h3>Simple Interest vs. Compound Interest</h3>
+
+                <p>There are two ways your money can grow:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>How It Works</th>
+                            <th>$10,000 at 8% for 30 years</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Simple Interest</strong></td>
+                            <td>You earn interest only on your original amount</td>
+                            <td>$10,000 + ($800 × 30) = <strong>$34,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compound Interest</strong></td>
+                            <td>You earn interest on your interest — it snowballs</td>
+                            <td>$10,000 × 1.08<sup>30</sup> = <strong>$100,627</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Same starting amount. Same rate. Same time. But compound interest produced nearly <strong>three times more money</strong> because each year's gains become part of the base for next year's gains.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Year-by-Year Compound Growth ($10,000 at 8%)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Starting Balance</th>
+                                <th>Interest Earned</th>
+                                <th>Ending Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>$10,000</td><td>$800</td><td>$10,800</td></tr>
+                            <tr><td>2</td><td>$10,800</td><td>$864</td><td>$11,664</td></tr>
+                            <tr><td>3</td><td>$11,664</td><td>$933</td><td>$12,597</td></tr>
+                            <tr><td>5</td><td>$13,605</td><td>$1,088</td><td>$14,693</td></tr>
+                            <tr><td>10</td><td>$19,990</td><td>$1,599</td><td>$21,589</td></tr>
+                            <tr><td>20</td><td>$43,157</td><td>$3,453</td><td>$46,610</td></tr>
+                            <tr><td>30</td><td>$93,173</td><td>$7,454</td><td>$100,627</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Notice how the interest earned per year keeps growing. In year 1, you earned $800. By year 30, you're earning over $7,400 per year — on the same original $10,000. This is compounding in action: <strong>your money starts making money, and then that money makes money.</strong></p>
+
+                <!-- Mermaid Diagram: Compounding Snowball -->
+                <div class="mermaid">
+                    graph LR
+                        A["$10,000<br/>Year 0"] -->|"+8%"| B["$10,800<br/>Year 1"]
+                        B -->|"+8%"| C["$11,664<br/>Year 2"]
+                        C -->|"+8%"| D["$12,597<br/>Year 3"]
+                        D -->|"..."| E["$21,589<br/>Year 10"]
+                        E -->|"..."| F["$46,610<br/>Year 20"]
+                        F -->|"..."| G["$100,627<br/>Year 30"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#10b981,stroke:#059669,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 4: Rule of 72 -->
+            <section id="rule-of-72" class="card">
+                <h2>🧮 The Rule of 72</h2>
+
+                <p>Want a quick way to estimate how long it takes to double your money? Use the <strong>Rule of 72</strong>:</p>
+
+                <div class="card card-success">
+                    <h4>💡 The Rule of 72</h4>
+                    <p><strong>Years to Double = 72 ÷ Annual Return Rate</strong></p>
+                    <p>This gives you a quick mental-math approximation — no calculator needed.</p>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Annual Return</th>
+                            <th>Years to Double</th>
+                            <th>Typical Investment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2%</td>
+                            <td>36 years</td>
+                            <td>Savings account / bonds</td>
+                        </tr>
+                        <tr>
+                            <td>4%</td>
+                            <td>18 years</td>
+                            <td>Bond funds / conservative mix</td>
+                        </tr>
+                        <tr>
+                            <td>7%</td>
+                            <td>~10 years</td>
+                            <td>Diversified stock portfolio</td>
+                        </tr>
+                        <tr>
+                            <td>8%</td>
+                            <td>9 years</td>
+                            <td>S&amp;P 500 historical average</td>
+                        </tr>
+                        <tr>
+                            <td>10%</td>
+                            <td>~7 years</td>
+                            <td>Aggressive growth stocks</td>
+                        </tr>
+                        <tr>
+                            <td>12%</td>
+                            <td>6 years</td>
+                            <td>Very aggressive / concentrated bets</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>At the historical S&amp;P 500 average of about 8% per year, your money doubles roughly every 9 years. That means $10,000 becomes $20,000 in 9 years, $40,000 in 18 years, and $80,000 in 27 years — without investing another cent.</p>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Important Note</h4>
+                    <p>The Rule of 72 works the other way too. At 3% inflation, the purchasing power of your uninvested cash is cut in half every 24 years. Time is either your greatest ally (if you invest) or your silent enemy (if you don't).</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Start Early -->
+            <section id="start-early" class="card">
+                <h2>🌱 Why Starting Early Beats Starting Big</h2>
+
+                <p>The single most powerful advantage any investor has is <strong>time</strong>. Not skill. Not knowledge. Not a big salary. Just time.</p>
+
+                <p>Let's compare two investors — Alex and Jordan — to see why:</p>
+
+                <div class="card card-info">
+                    <h4>📊 The Power of Starting Early</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Alex (Early Start)</th>
+                                <th>Jordan (Late Start)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Starts Investing At</strong></td>
+                                <td>Age 22</td>
+                                <td>Age 32</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Monthly Contribution</strong></td>
+                                <td>$200/month</td>
+                                <td>$400/month</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Years Investing</strong></td>
+                                <td>38 years (to age 60)</td>
+                                <td>28 years (to age 60)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Invested</strong></td>
+                                <td>$91,200</td>
+                                <td>$134,400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Annual Return</strong></td>
+                                <td>8%</td>
+                                <td>8%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Value at Age 60</strong></td>
+                                <td><strong>$565,800</strong></td>
+                                <td><strong>$454,200</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>Alex invested <strong>less total money</strong> ($91K vs. $134K) but ended up with <strong>more</strong> ($565K vs. $454K) — over $111,000 more. Why? Because Alex's money had 10 extra years to compound. Those early dollars did the heaviest lifting.</p>
+
+                <p>The lesson: <strong>don't wait until you can invest "enough."</strong> Start with whatever you can — even $25 or $50 a month — and let time do the work.</p>
+            </section>
+
+            <!-- Section 6: Time in the Market -->
+            <section id="time-in-market" class="card">
+                <h2>📆 Time in the Market vs. Timing the Market</h2>
+
+                <p>One of the most common questions new investors ask is: <em>"Should I wait for the market to drop before I invest?"</em></p>
+
+                <p>The short answer: <strong>no.</strong></p>
+
+                <p>Trying to predict when the market will go up or down is called <strong>market timing</strong>. It sounds logical, but decades of research show that it almost never works — even for professional fund managers.</p>
+
+                <h3>Why Market Timing Fails</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Why It Hurts You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Missing the best days</strong></td>
+                            <td>The best trading days often happen right after the worst ones. If you're sitting on the sidelines waiting for "safety," you miss the biggest gains.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emotional decision-making</strong></td>
+                            <td>Fear makes you sell at the bottom. Greed makes you buy at the top. Your instincts work against you.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Opportunity cost</strong></td>
+                            <td>Every day your money sits in cash waiting for the "perfect" entry point, it's not growing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nobody can do it consistently</strong></td>
+                            <td>Study after study shows that even professional fund managers fail to beat the market through timing over the long run.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Evidence</h4>
+                    <p>A frequently cited analysis shows that if you invested $10,000 in the S&amp;P 500 and stayed fully invested for 20 years, you'd earn far more than if you missed just the 10 best days during that period. Missing those 10 days — out of over 5,000 trading days — can cut your returns by <strong>more than half</strong>.</p>
+                </div>
+
+                <h3>What Works Instead: Dollar-Cost Averaging</h3>
+
+                <p><strong>Dollar-cost averaging (DCA)</strong> means investing a fixed amount on a regular schedule — say, $200 every month — regardless of what the market is doing.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Price Per Share</th>
+                            <th>You Invest</th>
+                            <th>Shares Bought</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>January</td><td>$50</td><td>$200</td><td>4.00</td></tr>
+                        <tr><td>February</td><td>$40</td><td>$200</td><td>5.00</td></tr>
+                        <tr><td>March</td><td>$45</td><td>$200</td><td>4.44</td></tr>
+                        <tr><td>April</td><td>$55</td><td>$200</td><td>3.64</td></tr>
+                        <tr><td>May</td><td>$50</td><td>$200</td><td>4.00</td></tr>
+                        <tr><td><strong>Total</strong></td><td></td><td><strong>$1,000</strong></td><td><strong>21.08 shares</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <p>Your average cost per share: $1,000 ÷ 21.08 = <strong>$47.44</strong> — lower than the average price of $48.00. DCA naturally buys more shares when prices are low and fewer when prices are high, smoothing out your cost over time.</p>
+
+                <!-- Mermaid Diagram: DCA Decision Flow -->
+                <div class="mermaid">
+                    graph TD
+                        A["Have money to invest?"] -->|"Yes"| B["Invest your fixed amount<br/>on schedule"]
+                        A -->|"Not yet"| C["Wait until next<br/>scheduled date"]
+                        B --> D["Market goes up?"]
+                        D -->|"Yes"| E["Great — your existing<br/>shares gained value"]
+                        D -->|"No"| F["Great — you buy more<br/>shares at a discount"]
+                        E --> G["Keep investing<br/>on schedule"]
+                        F --> G
+                        C --> G
+                        style B fill:#10b981,stroke:#059669,color:#fff
+                        style G fill:#10b981,stroke:#059669,color:#fff
+                </div>
+            </section>
+
+            <!-- Section 7: Real-World Example -->
+            <section id="real-world" class="card">
+                <h2>🌍 Real-World Example: Three Friends</h2>
+
+                <p>Let's follow three friends — Maya, Ben, and Chloe — who all start with $5,000 and earn the same salary. They make different choices at age 25:</p>
+
+                <div class="card card-info">
+                    <h4>📊 Three Approaches to $5,000</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Maya (Invests)</th>
+                                <th>Ben (Saves)</th>
+                                <th>Chloe (Spends)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Strategy</strong></td>
+                                <td>Invests in a diversified index fund + adds $100/month</td>
+                                <td>Puts in a savings account (1.5% APY) + adds $100/month</td>
+                                <td>Spends it on a vacation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>At Age 35</strong></td>
+                                <td>$28,900</td>
+                                <td>$17,700</td>
+                                <td>$0 (memories!)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>At Age 45</strong></td>
+                                <td>$78,200</td>
+                                <td>$31,600</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>At Age 55</strong></td>
+                                <td>$189,500</td>
+                                <td>$47,000</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>At Age 65</strong></td>
+                                <td><strong>$440,300</strong></td>
+                                <td>$64,100</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Contributed</strong></td>
+                                <td>$53,000</td>
+                                <td>$53,000</td>
+                                <td>$5,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><em>Maya's return assumes 8% average annual growth. Ben's savings account earns 1.5% APY. All figures are approximate and simplified for illustration.</em></p>
+                </div>
+
+                <p>Maya and Ben both saved the same total amount ($53,000). But Maya's money grew to <strong>$440,300</strong> while Ben's grew to only $64,100. The difference — nearly $376,000 — came entirely from the growth rate of their investments, not from saving more.</p>
+
+                <p>Chloe had a great vacation, but that $5,000, invested at 8% for 40 years, would have grown to about $108,600 on its own. That's the true "cost" of spending vs. investing.</p>
+            </section>
+
+            <!-- Section 8: Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Inflation</strong></td>
+                            <td>Your cash loses ~3% per year in purchasing power. Not investing is a guaranteed loss.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time Value of Money</strong></td>
+                            <td>A dollar today is worth more than a dollar tomorrow because it can be invested and grow.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compound Interest</strong></td>
+                            <td>You earn returns on your returns. Over long periods, this creates exponential growth.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rule of 72</strong></td>
+                            <td>Divide 72 by your return rate to estimate years to double. At 8%, money doubles every ~9 years.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Start Early</strong></td>
+                            <td>Time is your biggest advantage. Starting with small amounts early beats starting with large amounts late.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Don't Time the Market</strong></td>
+                            <td>Dollar-cost averaging (investing a fixed amount on a schedule) beats trying to predict market movements.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of the concepts covered in this lesson.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: Why is a dollar today worth more than a dollar a year from now?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Because of deflation</label>
+                        <label><input type="radio" name="q1" value="1"> Because the government prints more money every year</label>
+                        <label><input type="radio" name="q1" value="2"> Because a dollar today can be invested and earn a return</label>
+                        <label><input type="radio" name="q1" value="3"> Because banks charge fees on savings accounts</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: Using the Rule of 72, approximately how long does it take to double your money at a 6% annual return?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> 6 years</label>
+                        <label><input type="radio" name="q2" value="1"> 12 years</label>
+                        <label><input type="radio" name="q2" value="2"> 18 years</label>
+                        <label><input type="radio" name="q2" value="3"> 72 years</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 3: What is the main advantage of compound interest over simple interest?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Compound interest uses a higher interest rate</label>
+                        <label><input type="radio" name="q3" value="1"> Compound interest is tax-free</label>
+                        <label><input type="radio" name="q3" value="2"> Compound interest earns returns on your accumulated returns, creating exponential growth</label>
+                        <label><input type="radio" name="q3" value="3"> Compound interest is only available to wealthy investors</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: What is dollar-cost averaging?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Investing a fixed amount on a regular schedule regardless of market conditions</label>
+                        <label><input type="radio" name="q4" value="1"> Buying stocks only when the market drops</label>
+                        <label><input type="radio" name="q4" value="2"> Converting foreign currency to dollars before investing</label>
+                        <label><input type="radio" name="q4" value="3"> Investing all your money at once when the market is at its lowest</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: At 3% annual inflation, what happens to the purchasing power of $10,000 kept in cash after 30 years?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> It stays the same — $10,000 is $10,000</label>
+                        <label><input type="radio" name="q5" value="1"> It drops to roughly $4,100 in today's purchasing power</label>
+                        <label><input type="radio" name="q5" value="2"> It increases slightly due to government protections</label>
+                        <label><input type="radio" name="q5" value="3"> It drops to exactly $7,000</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="index.html" class="btn btn-secondary">← Back to Course Home</a>
+                <a href="lesson_02.html" class="btn btn-primary">Lesson 2: Investment Accounts →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 5: Learn to read stock quotes, understand ticker symbols, interpret OHLCV data, classify companies by market cap, and navigate the 11 stock market sectors.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 5: Reading Stock Quotes &amp; Ticker Symbols | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 2: Stock Fundamentals</a></li>
+            <li aria-current="page">Lesson 5: Reading Stock Quotes &amp; Ticker Symbols</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 2 · Lesson 5 of 23</p>
+                <h1>📈 Reading Stock Quotes &amp; Ticker Symbols</h1>
+                <p class="lead">Before you can invest in a stock, you need to know how to find it and understand the numbers surrounding it. This lesson teaches you to decode ticker symbols, read a stock quote like a pro, classify companies by size, and navigate the major market sectors.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 30 minutes</span>
+                    <span>📊 Beginner</span>
+                    <span>📅 Module 2: Stock Fundamentals</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#ticker-symbols">Ticker Symbols: The Language of the Market</a></li>
+                    <li><a href="#reading-a-quote">Anatomy of a Stock Quote</a></li>
+                    <li><a href="#ohlcv">OHLCV: The Five Numbers That Tell the Story</a></li>
+                    <li><a href="#real-world-quote">Reading a Real-World Quote</a></li>
+                    <li><a href="#market-cap">Market Capitalization: Classifying Companies by Size</a></li>
+                    <li><a href="#sectors">The 11 Stock Market Sectors</a></li>
+                    <li><a href="#where-to-look">Where to Look Up Stocks</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Ticker Symbols -->
+            <section id="ticker-symbols" class="card">
+                <h2>🏷️ Ticker Symbols: The Language of the Market</h2>
+
+                <p>Every publicly traded company has a <strong>ticker symbol</strong> — a short abbreviation (usually 1–5 letters) that uniquely identifies it on a stock exchange. Think of it like a username for a company's stock.</p>
+
+                <h3>How Ticker Symbols Work</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Company</th>
+                            <th>Exchange</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>AAPL</strong></td>
+                            <td>Apple Inc.</td>
+                            <td>NASDAQ</td>
+                            <td>One of the most recognizable tickers in the world</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MSFT</strong></td>
+                            <td>Microsoft Corporation</td>
+                            <td>NASDAQ</td>
+                            <td>Abbreviation of the company name</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JPM</strong></td>
+                            <td>JPMorgan Chase &amp; Co.</td>
+                            <td>NYSE</td>
+                            <td>Three-letter tickers are common on the NYSE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GOOGL</strong></td>
+                            <td>Alphabet Inc. (Google)</td>
+                            <td>NASDAQ</td>
+                            <td>Parent company's ticker differs from the brand name</td>
+                        </tr>
+                        <tr>
+                            <td><strong>V</strong></td>
+                            <td>Visa Inc.</td>
+                            <td>NYSE</td>
+                            <td>Single-letter tickers are rare and prestigious</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BRK.B</strong></td>
+                            <td>Berkshire Hathaway (Class B)</td>
+                            <td>NYSE</td>
+                            <td>The dot indicates a share class — BRK.A is the Class A share (~$700K/share!)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Ticker Symbol Conventions</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Convention</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>NYSE tickers</strong></td>
+                            <td>Traditionally 1–3 letters (F, GE, JPM), though longer ones exist now</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NASDAQ tickers</strong></td>
+                            <td>Traditionally 4–5 letters (AAPL, MSFT, AMZN, GOOGL)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ETFs</strong></td>
+                            <td>Usually 3–4 letters (SPY, VOO, QQQ, VTI) — these are funds, not individual companies</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Share classes</strong></td>
+                            <td>Indicated by a dot or dash suffix: BRK.A vs BRK.B, GOOGL vs GOOG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Preferred stock</strong></td>
+                            <td>Often has a "P" suffix or special notation depending on the platform</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Fun Ticker Facts</h4>
+                    <p>Some companies pick memorable tickers on purpose: <strong>LUV</strong> (Southwest Airlines — they're headquartered at Dallas Love Field), <strong>CAKE</strong> (The Cheesecake Factory), <strong>YUM</strong> (Yum! Brands — KFC, Taco Bell, Pizza Hut), and <strong>ZM</strong> (Zoom Video). The ticker doesn't always match the company name, so always double-check you're looking at the right stock before investing!</p>
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Watch Out for Similar Tickers</h4>
+                    <p>In 2020, many people accidentally bought shares of <strong>ZOOM Technologies</strong> (ticker: ZOOM) when they meant to buy <strong>Zoom Video Communications</strong> (ticker: ZM). The wrong stock surged over 1,800% on confusion alone. Always verify the <em>company name</em>, not just the ticker, before placing a trade.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Anatomy of a Stock Quote -->
+            <section id="reading-a-quote" class="card">
+                <h2>📊 Anatomy of a Stock Quote</h2>
+
+                <p>A <strong>stock quote</strong> is a snapshot of a stock's current and recent trading data. Whether you're using a brokerage app, a financial website, or a news ticker on TV, you'll see the same core pieces of information.</p>
+
+                <p>Here's what a typical stock quote includes:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>What It Means</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ticker Symbol</strong></td>
+                            <td>The stock's unique identifier</td>
+                            <td>AAPL</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last Price</strong></td>
+                            <td>The price of the most recent trade</td>
+                            <td>$198.50</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Change ($)</strong></td>
+                            <td>How much the price has moved from yesterday's close</td>
+                            <td>+$3.25</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Change (%)</strong></td>
+                            <td>The percentage move from yesterday's close</td>
+                            <td>+1.66%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bid / Ask</strong></td>
+                            <td>Current highest buy offer / lowest sell offer (covered in Lesson 4)</td>
+                            <td>$198.48 / $198.52</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open</strong></td>
+                            <td>The price of the first trade when the market opened today</td>
+                            <td>$196.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High</strong></td>
+                            <td>The highest price reached during today's session</td>
+                            <td>$199.10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low</strong></td>
+                            <td>The lowest price reached during today's session</td>
+                            <td>$195.80</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Close / Previous Close</strong></td>
+                            <td>The final price from the previous trading day</td>
+                            <td>$195.25</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>The total number of shares traded today</td>
+                            <td>52,340,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>52-Week High</strong></td>
+                            <td>The highest price over the past year</td>
+                            <td>$210.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>52-Week Low</strong></td>
+                            <td>The lowest price over the past year</td>
+                            <td>$155.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market Cap</strong></td>
+                            <td>Total value of all outstanding shares (price × shares outstanding)</td>
+                            <td>$3.02T</td>
+                        </tr>
+                        <tr>
+                            <td><strong>P/E Ratio</strong></td>
+                            <td>Price-to-earnings ratio — a valuation metric (covered in Lesson 6)</td>
+                            <td>31.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividend Yield</strong></td>
+                            <td>Annual dividend as a percentage of the stock price</td>
+                            <td>0.52%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Avg Volume</strong></td>
+                            <td>Average number of shares traded daily over a period (often 30 or 90 days)</td>
+                            <td>48,000,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Green and Red</h4>
+                    <p>On most platforms, a stock trading <strong>above</strong> yesterday's close appears in <strong style="color: #10b981;">green</strong>, and one trading <strong>below</strong> appears in <strong style="color: #ef4444;">red</strong>. This is just relative to the previous close — it doesn't mean the stock is "good" or "bad." A stock in the red today could still be up 50% for the year.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: OHLCV -->
+            <section id="ohlcv" class="card">
+                <h2>📈 OHLCV: The Five Numbers That Tell the Story</h2>
+
+                <p>Of all the data in a stock quote, five numbers are especially important. Together they're called <strong>OHLCV</strong> — and they tell you everything about a stock's price action for any given time period (a day, a week, a month, etc.).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Letter</th>
+                            <th>Stands For</th>
+                            <th>What It Tells You</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>O</strong></td>
+                            <td>Open</td>
+                            <td>Where the price started — reflects overnight news and pre-market activity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>H</strong></td>
+                            <td>High</td>
+                            <td>The maximum price buyers were willing to pay — the ceiling for the day</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L</strong></td>
+                            <td>Low</td>
+                            <td>The minimum price sellers accepted — the floor for the day</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>Close</td>
+                            <td>Where the price ended — the most important number, used to calculate daily change</td>
+                        </tr>
+                        <tr>
+                            <td><strong>V</strong></td>
+                            <td>Volume</td>
+                            <td>How many shares changed hands — tells you the level of interest and conviction</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>What OHLCV Reveals</h3>
+
+                <p>By looking at the relationship between open, high, low, and close, you can quickly gauge what happened during a trading session:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>What Happened</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Close &gt; Open</strong></td>
+                            <td>Price went up during the day</td>
+                            <td>Buyers were in control — bullish day</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Close &lt; Open</strong></td>
+                            <td>Price went down during the day</td>
+                            <td>Sellers were in control — bearish day</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Close ≈ Open, Wide H-L range</strong></td>
+                            <td>Price swung a lot but ended near where it started</td>
+                            <td>Indecision — big battle between buyers and sellers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High volume + big price move</strong></td>
+                            <td>Lots of shares traded and the price moved significantly</td>
+                            <td>Strong conviction — the move is more likely to continue</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Low volume + big price move</strong></td>
+                            <td>Few shares traded but price still moved</td>
+                            <td>Weak conviction — the move may not hold</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Where OHLCV Shows Up</h4>
+                    <p>OHLCV data is the foundation of <strong>candlestick charts</strong>, which you'll learn to read in Lesson 7. Each candlestick on a chart represents one period's OHLCV data — the body shows open-to-close, the wicks show the high and low, and the color tells you if the price went up (green) or down (red). Volume is typically shown as bars below the chart.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Real-World Quote -->
+            <section id="real-world-quote" class="card">
+                <h2>🔍 Reading a Real-World Quote</h2>
+
+                <p>Let's put it all together with a realistic example. Imagine you pull up this quote for <strong>AAPL</strong> during the trading day:</p>
+
+                <div class="card card-success">
+                    <h4>📊 Example: Apple Inc. (AAPL) — NASDAQ</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Last Price</strong></td><td>$198.50</td></tr>
+                            <tr><td><strong>Change</strong></td><td>+$3.25 (+1.66%)</td></tr>
+                            <tr><td><strong>Open</strong></td><td>$196.00</td></tr>
+                            <tr><td><strong>High</strong></td><td>$199.10</td></tr>
+                            <tr><td><strong>Low</strong></td><td>$195.80</td></tr>
+                            <tr><td><strong>Prev Close</strong></td><td>$195.25</td></tr>
+                            <tr><td><strong>Volume</strong></td><td>52,340,000</td></tr>
+                            <tr><td><strong>Avg Volume</strong></td><td>48,000,000</td></tr>
+                            <tr><td><strong>52-Week High</strong></td><td>$210.00</td></tr>
+                            <tr><td><strong>52-Week Low</strong></td><td>$155.00</td></tr>
+                            <tr><td><strong>Market Cap</strong></td><td>$3.02T</td></tr>
+                            <tr><td><strong>P/E Ratio</strong></td><td>31.5</td></tr>
+                            <tr><td><strong>Dividend Yield</strong></td><td>0.52%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>What This Quote Tells Us</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Observation</th>
+                            <th>What You Can Conclude</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Close &gt; Open ($198.50 vs $196.00)</td>
+                            <td>Buyers were in control today — the stock trended upward</td>
+                        </tr>
+                        <tr>
+                            <td>Close near the High ($198.50 vs $199.10)</td>
+                            <td>The stock closed near its peak — strong finish, suggesting continued demand</td>
+                        </tr>
+                        <tr>
+                            <td>Volume above average (52.3M vs 48M avg)</td>
+                            <td>Higher-than-normal interest — the move has conviction behind it</td>
+                        </tr>
+                        <tr>
+                            <td>Price below 52-week high ($198.50 vs $210)</td>
+                            <td>The stock is about 5.5% below its yearly peak — it's had better days</td>
+                        </tr>
+                        <tr>
+                            <td>Price well above 52-week low ($198.50 vs $155)</td>
+                            <td>The stock is up ~28% from its yearly low — solidly in an uptrend</td>
+                        </tr>
+                        <tr>
+                            <td>Market Cap of $3.02T</td>
+                            <td>This is a mega-cap company — one of the largest in the world</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Practice Habit</h4>
+                    <p>Pick 3–5 stocks you're interested in and check their quotes daily for a week. Don't buy anything yet — just observe. Notice how the price, volume, and daily range change. Watch what happens when the company is in the news. This "paper watching" builds your intuition before you ever put real money to work.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Market Cap -->
+            <section id="market-cap" class="card">
+                <h2>📏 Market Capitalization: Classifying Companies by Size</h2>
+
+                <p><strong>Market capitalization</strong> (market cap) is the total value of a company's outstanding shares. It's calculated with a simple formula:</p>
+
+                <div class="card card-success">
+                    <h4>💡 Market Cap Formula</h4>
+                    <p style="font-size: 1.2rem; text-align: center;"><strong>Market Cap = Share Price × Total Shares Outstanding</strong></p>
+                    <p style="text-align: center;">If a company's stock trades at $100 and there are 1 billion shares outstanding, its market cap is <strong>$100 billion</strong>.</p>
+                </div>
+
+                <p>Investors use market cap to classify companies into size categories. Size matters because it affects risk, growth potential, volatility, and how the stock behaves in your portfolio.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Market Cap Range</th>
+                            <th>Characteristics</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mega-Cap</strong></td>
+                            <td>$200B+</td>
+                            <td>Dominant global companies. Very stable, highly liquid, slower growth. Often pay dividends. These are the "blue chips."</td>
+                            <td>Apple, Microsoft, Amazon, NVIDIA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Large-Cap</strong></td>
+                            <td>$10B – $200B</td>
+                            <td>Well-established companies with proven business models. Moderate growth, lower risk. Form the backbone of most portfolios.</td>
+                            <td>Starbucks, FedEx, Target, General Motors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mid-Cap</strong></td>
+                            <td>$2B – $10B</td>
+                            <td>Growing companies that have proven themselves but still have room to expand. Balance of growth and stability.</td>
+                            <td>Crocs, Five Below, Shake Shack</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Small-Cap</strong></td>
+                            <td>$300M – $2B</td>
+                            <td>Younger or niche companies with higher growth potential but also higher risk and volatility. Less analyst coverage.</td>
+                            <td>Regional banks, specialty retailers, biotech startups</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Micro-Cap</strong></td>
+                            <td>$50M – $300M</td>
+                            <td>Very small companies. High risk, low liquidity, wide bid/ask spreads. Not suitable for beginners.</td>
+                            <td>Early-stage companies, small regional firms</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nano-Cap / Penny Stocks</strong></td>
+                            <td>&lt;$50M</td>
+                            <td>Extremely small and often speculative. High potential for fraud, manipulation, and total loss. <strong>Avoid as a beginner.</strong></td>
+                            <td>Often trade on OTC markets, not major exchanges</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Risk/Reward Spectrum -->
+                <div class="mermaid">
+                    graph LR
+                        A["🏢 Mega-Cap<br/>Lower Risk<br/>Lower Growth"] --> B["🏬 Large-Cap"]
+                        B --> C["🏪 Mid-Cap"]
+                        C --> D["🏠 Small-Cap"]
+                        D --> E["🛖 Micro-Cap<br/>Higher Risk<br/>Higher Growth"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style C fill:#f59e0b,stroke:#d97706,color:#fff
+                        style D fill:#f97316,stroke:#ea580c,color:#fff
+                        style E fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Market Cap ≠ Company Value</h4>
+                    <p>Market cap tells you what the <em>stock market</em> thinks a company is worth — it doesn't tell you the company's actual "fair" value. A company can be overvalued (market cap too high relative to earnings) or undervalued (market cap too low). Determining whether a stock is over- or undervalued is what fundamental analysis (Lesson 6) is all about.</p>
+                </div>
+            </section>
+
+            <!-- Section 6: Sectors -->
+            <section id="sectors" class="card">
+                <h2>🏭 The 11 Stock Market Sectors</h2>
+
+                <p>Every publicly traded company belongs to one of <strong>11 sectors</strong> defined by the Global Industry Classification Standard (GICS). Sectors group companies by the type of business they operate. Understanding sectors is essential for <strong>diversification</strong> — if all your stocks are in one sector, your portfolio is vulnerable to sector-specific risks.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sector</th>
+                            <th>What It Includes</th>
+                            <th>Key Companies</th>
+                            <th>Characteristics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Technology</strong></td>
+                            <td>Software, hardware, semiconductors, IT services</td>
+                            <td>Apple, Microsoft, NVIDIA</td>
+                            <td>High growth, higher volatility. The largest sector by market cap.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Healthcare</strong></td>
+                            <td>Pharma, biotech, medical devices, insurance, hospitals</td>
+                            <td>UnitedHealth, J&amp;J, Pfizer</td>
+                            <td>Defensive — people need healthcare regardless of the economy.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Financials</strong></td>
+                            <td>Banks, insurance, asset management, fintech</td>
+                            <td>JPMorgan, Berkshire Hathaway, Visa</td>
+                            <td>Sensitive to interest rates. Banks earn more when rates are higher.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consumer Discretionary</strong></td>
+                            <td>Retail, restaurants, luxury goods, travel, entertainment</td>
+                            <td>Amazon, Tesla, McDonald's</td>
+                            <td>Cyclical — does well when the economy is strong, suffers in downturns.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consumer Staples</strong></td>
+                            <td>Food, beverages, household products, personal care</td>
+                            <td>Procter &amp; Gamble, Coca-Cola, Costco</td>
+                            <td>Defensive — people buy toothpaste and groceries in any economy.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Communication Services</strong></td>
+                            <td>Telecom, social media, streaming, advertising</td>
+                            <td>Alphabet (Google), Meta, Disney</td>
+                            <td>Mix of growth (tech-like) and value (traditional telecom).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Industrials</strong></td>
+                            <td>Aerospace, defense, machinery, construction, logistics</td>
+                            <td>Boeing, Caterpillar, Union Pacific</td>
+                            <td>Cyclical — tied to infrastructure spending and manufacturing activity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy</strong></td>
+                            <td>Oil, gas, coal, renewable energy companies</td>
+                            <td>ExxonMobil, Chevron, NextEra</td>
+                            <td>Heavily influenced by commodity prices (oil, natural gas).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Utilities</strong></td>
+                            <td>Electric, water, gas utilities</td>
+                            <td>Duke Energy, Southern Company</td>
+                            <td>Very defensive, stable dividends. Low growth but low risk. Rate-sensitive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Real Estate</strong></td>
+                            <td>REITs, property management, real estate development</td>
+                            <td>Prologis, American Tower, Realty Income</td>
+                            <td>Income-focused (REITs must pay 90% of earnings as dividends). Rate-sensitive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Materials</strong></td>
+                            <td>Chemicals, metals, mining, packaging, construction materials</td>
+                            <td>Linde, Freeport-McMoRan, Sherwin-Williams</td>
+                            <td>Cyclical — demand rises and falls with economic activity and construction.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Cyclical vs. Defensive Sectors</h3>
+
+                <p>Sectors are often grouped by how they respond to economic conditions:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Sectors</th>
+                            <th>Behavior</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cyclical</strong></td>
+                            <td>Technology, Consumer Discretionary, Industrials, Materials, Energy, Financials</td>
+                            <td>Perform well when the economy is growing; suffer during recessions. Earnings are sensitive to GDP growth.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Defensive</strong></td>
+                            <td>Healthcare, Consumer Staples, Utilities</td>
+                            <td>Hold up better during downturns because people need their products and services regardless of economic conditions.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mixed</strong></td>
+                            <td>Communication Services, Real Estate</td>
+                            <td>Contain both growth-oriented and defensive components depending on the specific companies.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Sector Grouping -->
+                <div class="mermaid">
+                    graph TD
+                        A["📊 All 11 GICS Sectors"] --> B["🔄 Cyclical<br/>Tech, Discretionary,<br/>Industrials, Materials,<br/>Energy, Financials"]
+                        A --> C["🛡️ Defensive<br/>Healthcare,<br/>Consumer Staples,<br/>Utilities"]
+                        A --> D["⚖️ Mixed<br/>Communication Services,<br/>Real Estate"]
+                        style A fill:#10b981,stroke:#059669,color:#fff
+                        style B fill:#f59e0b,stroke:#d97706,color:#fff
+                        style C fill:#14b8a6,stroke:#0d9488,color:#fff
+                        style D fill:#7c3aed,stroke:#6d28d9,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 Sector Rotation</h4>
+                    <p>Professional investors practice <strong>sector rotation</strong> — shifting money between sectors based on where we are in the economic cycle. Early in a recovery, cyclical sectors (tech, discretionary) tend to lead. Later in the cycle, defensive sectors (utilities, staples) hold up better. As a beginner, you don't need to time sectors — just make sure you're <strong>not 100% concentrated in one sector</strong>.</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Where to Look Up Stocks -->
+            <section id="where-to-look" class="card">
+                <h2>🔎 Where to Look Up Stocks</h2>
+
+                <p>You don't need expensive tools to research stocks. Here are free resources that provide comprehensive stock quotes and data:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Best For</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Yahoo Finance</strong></td>
+                            <td>All-around quotes, news, charts, financials</td>
+                            <td>The go-to free resource for most investors. Great summary pages for each stock.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Finance</strong></td>
+                            <td>Quick quotes and portfolio tracking</td>
+                            <td>Clean, simple interface. Just search any ticker in Google.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Your Brokerage App</strong></td>
+                            <td>Real-time quotes with trade execution</td>
+                            <td>Fidelity, Schwab, Robinhood, etc. — most now offer excellent research tools built in.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Finviz</strong></td>
+                            <td>Stock screening and heat maps</td>
+                            <td>Great for discovering stocks that meet specific criteria (sector, market cap, P/E, etc.).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MarketWatch</strong></td>
+                            <td>News-driven quotes and market commentary</td>
+                            <td>Good for understanding why a stock is moving.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SEC EDGAR</strong></td>
+                            <td>Official company filings (10-K, 10-Q, 8-K)</td>
+                            <td>Primary source for financial statements and regulatory disclosures. Free but dense.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Pro Tip: Start with Yahoo Finance</h4>
+                    <p>Type any ticker into Yahoo Finance and explore the tabs: <strong>Summary</strong> (quote and key stats), <strong>Chart</strong> (price history), <strong>Financials</strong> (income statement, balance sheet, cash flow), <strong>Holders</strong> (institutional ownership), and <strong>Analysis</strong> (analyst estimates). This one page gives you 80% of what you need to evaluate a stock.</p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ticker Symbols</strong></td>
+                            <td>Every stock has a unique ticker. Always verify the company name — similar tickers can mean very different companies.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock Quotes</strong></td>
+                            <td>A quote shows last price, change, open, high, low, close, volume, and more. It's a snapshot of trading activity.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OHLCV</strong></td>
+                            <td>Open, High, Low, Close, Volume — the five core data points that describe any trading period. They form the basis of charts.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Market Cap</strong></td>
+                            <td>Share price × shares outstanding. Mega/large-cap = more stable, small/micro-cap = higher risk and growth potential.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sectors</strong></td>
+                            <td>11 GICS sectors. Cyclical sectors follow the economy; defensive sectors hold up in downturns. Diversify across sectors.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Free Tools</strong></td>
+                            <td>Yahoo Finance, Google Finance, Finviz, and your brokerage app are all you need to get started.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of stock quotes, tickers, market cap, and sectors.</p>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 1: What does "OHLCV" stand for?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Options, Holdings, Leverage, Capital, Valuation</label>
+                        <label><input type="radio" name="q1" value="1"> Open, High, Low, Close, Volume</label>
+                        <label><input type="radio" name="q1" value="2"> Outstanding, High, Listed, Closed, Verified</label>
+                        <label><input type="radio" name="q1" value="3"> Offered, Held, Liquidated, Called, Vested</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 2: A stock has a share price of $50 and 2 billion shares outstanding. What is its market cap?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> $50 billion</label>
+                        <label><input type="radio" name="q2" value="1"> $2 billion</label>
+                        <label><input type="radio" name="q2" value="2"> $100 billion</label>
+                        <label><input type="radio" name="q2" value="3"> $25 billion</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 3: Which of these is considered a "defensive" sector?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> Technology</label>
+                        <label><input type="radio" name="q3" value="1"> Consumer Discretionary</label>
+                        <label><input type="radio" name="q3" value="2"> Energy</label>
+                        <label><input type="radio" name="q3" value="3"> Consumer Staples</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 4: A stock closed at $45.00 after opening at $42.00 on above-average volume. What does this suggest?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> Strong buying with conviction — buyers were in control</label>
+                        <label><input type="radio" name="q4" value="1"> Indecision between buyers and sellers</label>
+                        <label><input type="radio" name="q4" value="2"> Sellers dominated the day</label>
+                        <label><input type="radio" name="q4" value="3"> The stock is overvalued</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: What is the market cap range for a "mid-cap" stock?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> $50 million – $300 million</label>
+                        <label><input type="radio" name="q5" value="1"> $2 billion – $10 billion</label>
+                        <label><input type="radio" name="q5" value="2"> $10 billion – $200 billion</label>
+                        <label><input type="radio" name="q5" value="3"> $200 billion+</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_04.html" class="btn btn-secondary">← Lesson 4: How the Stock Market Works</a>
+                <a href="lesson_06.html" class="btn btn-primary">Lesson 6: Fundamental Analysis →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

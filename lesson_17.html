@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 17: Learn vertical spreads — bull call spreads and bear put spreads. Defined risk, defined reward strategies with real-world examples, P/L diagrams, and strike selection.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 17: Vertical Spreads (Bull Call &amp; Bear Put) | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 5: Advanced Options Strategies</a></li>
+            <li aria-current="page">Lesson 17: Vertical Spreads</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 5 · Lesson 17 of 23</p>
+                <h1>📊 Vertical Spreads (Bull Call &amp; Bear Put)</h1>
+                <p class="lead">Welcome to Module 5. You've mastered single-leg strategies — buying calls, buying puts, and covered calls. Now we add the second leg. A <strong>vertical spread</strong> combines two options of the same type (both calls or both puts) with different strikes but the same expiration. The result: <strong>defined risk AND defined reward</strong> — you know your maximum gain and maximum loss before you enter the trade. Spreads are the workhorse of professional options traders, and they solve the biggest problems that plagued single-leg strategies.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 45 minutes</span>
+                    <span>📊 Advanced</span>
+                    <span>📅 Module 5: Advanced Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-vertical">What Is a Vertical Spread?</a></li>
+                    <li><a href="#why-spreads">Why Use Spreads Instead of Single-Leg Options?</a></li>
+                    <li><a href="#bull-call-spread">The Bull Call Spread (Debit Call Spread)</a></li>
+                    <li><a href="#bull-call-pl">Bull Call Spread: Profit &amp; Loss</a></li>
+                    <li><a href="#bull-call-example">Real-World Example: Bull Call Spread</a></li>
+                    <li><a href="#bear-put-spread">The Bear Put Spread (Debit Put Spread)</a></li>
+                    <li><a href="#bear-put-pl">Bear Put Spread: Profit &amp; Loss</a></li>
+                    <li><a href="#bear-put-example">Real-World Example: Bear Put Spread</a></li>
+                    <li><a href="#strike-width">Choosing Strike Width</a></li>
+                    <li><a href="#spread-vs-single">Spreads vs. Single-Leg: When to Use Which</a></li>
+                    <li><a href="#managing-spreads">Managing Vertical Spreads</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is a Vertical Spread -->
+            <section id="what-is-vertical" class="card">
+                <h2>📐 What Is a Vertical Spread?</h2>
+
+                <p>A <strong>vertical spread</strong> is a two-leg options position where you buy one option and sell another option of the <strong>same type</strong> (both calls or both puts) on the <strong>same underlying</strong> with the <strong>same expiration</strong> but at <strong>different strike prices</strong>.</p>
+
+                <p>The name "vertical" comes from how options are displayed on an options chain — strikes are listed vertically. You're picking two points on that vertical list.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Characteristic</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Components</strong></td>
+                            <td>One long option + one short option, same type, same expiration, different strikes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>Defined and known before entry</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>Defined and known before entry</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net cost</strong></td>
+                            <td>The difference between what you pay for the long leg and what you receive for the short leg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Margin required</strong></td>
+                            <td>Typically low — the short option is "covered" by the long option, not by shares or cash</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Four Types of Vertical Spreads</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Spread</th>
+                            <th>Outlook</th>
+                            <th>You Buy</th>
+                            <th>You Sell</th>
+                            <th>Net Cost</th>
+                            <th>Covered In</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bull Call Spread</strong></td>
+                            <td>Bullish</td>
+                            <td>Lower strike call</td>
+                            <td>Higher strike call</td>
+                            <td>Debit (you pay)</td>
+                            <td>This lesson</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bear Put Spread</strong></td>
+                            <td>Bearish</td>
+                            <td>Higher strike put</td>
+                            <td>Lower strike put</td>
+                            <td>Debit (you pay)</td>
+                            <td>This lesson</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bull Put Spread</strong></td>
+                            <td>Bullish / Neutral</td>
+                            <td>Lower strike put</td>
+                            <td>Higher strike put</td>
+                            <td>Credit (you receive)</td>
+                            <td>Advanced topic</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bear Call Spread</strong></td>
+                            <td>Bearish / Neutral</td>
+                            <td>Higher strike call</td>
+                            <td>Lower strike call</td>
+                            <td>Credit (you receive)</td>
+                            <td>Advanced topic</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 This Lesson Focuses on Debit Spreads</h4>
+                    <p>We'll cover the <strong>bull call spread</strong> and <strong>bear put spread</strong> — both "debit" spreads where you pay money to enter. These are the most intuitive: you're still a net buyer, so the trade feels familiar. Credit spreads (where you receive money upfront) are used in more advanced strategies like iron condors (Lesson 18).</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Why Spreads -->
+            <section id="why-spreads" class="card">
+                <h2>💡 Why Use Spreads Instead of Single-Leg Options?</h2>
+
+                <p>Spreads solve the three biggest problems with buying naked options:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem with Single-Leg</th>
+                            <th>How Spreads Fix It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. High IV makes options expensive</strong></td>
+                            <td>When you buy one option AND sell another, the high IV inflates both premiums. The net cost (buy − sell) is much less sensitive to IV. Spreads are the answer to "I'm bullish but options are too expensive."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Time decay destroys long options</strong></td>
+                            <td>The option you sold also decays. In a spread, the short leg's theta partially cancels the long leg's theta. Your net theta is reduced — time decay hurts less.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. You're paying for unlimited upside you don't expect</strong></td>
+                            <td>If you think the stock will go from $100 to $110 (not $150), why pay for unlimited upside? By selling the $110 call, you give up the "above $110" gains you didn't expect anyway — and pocket the premium, reducing your cost.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Core Insight</h4>
+                    <p>A spread lets you <strong>sell back the part of the trade you don't need</strong>. If you're bullish and think the stock will rise 10% (from $100 to $110), a long call gives you exposure from $100 to infinity — but you're only expecting $110. The spread says: "I'll take the $100–$110 range and sell everything above $110 to someone else." That someone else pays you for it, reducing your cost and your risk. <strong>You're trading unlimited theoretical upside (that you didn't expect) for a cheaper, more efficient position.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 3: Bull Call Spread -->
+            <section id="bull-call-spread" class="card">
+                <h2>📈 The Bull Call Spread (Debit Call Spread)</h2>
+
+                <p>The bull call spread is a <strong>bullish strategy</strong> where you buy a call at a lower strike and simultaneously sell a call at a higher strike, both with the same expiration. You pay a net debit to enter.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Leg 1 (long)</strong></td>
+                            <td>Buy a call at the lower strike (e.g., $100)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leg 2 (short)</strong></td>
+                            <td>Sell a call at the higher strike (e.g., $110)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net cost (max loss)</strong></td>
+                            <td>Premium paid for long call − premium received from short call</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>(Higher strike − lower strike − net debit) × 100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>Lower strike + net debit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Bullish — you want the stock to rise to or above the short strike</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Bull Call Spread -->
+                <div class="mermaid">
+                    graph LR
+                        A["📈 Bullish on XYZ<br/>Stock at $100"] --> B["Buy $100 Call<br/>Pay $5.00"]
+                        A --> C["Sell $110 Call<br/>Receive $2.00"]
+                        B --> D["Net Debit: $3.00<br/>($300 per contract)"]
+                        C --> D
+                        D --> E["Max Loss: $300<br/>Max Profit: $700<br/>Breakeven: $103"]
+                        style B fill:#ef4444,stroke:#dc2626,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#3b82f6,stroke:#2563eb,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Anatomy: $100/$110 Bull Call Spread</h4>
+                    <p><strong>Stock:</strong> XYZ at $100. <strong>Buy:</strong> $100 call for $5.00. <strong>Sell:</strong> $110 call for $2.00. <strong>Net debit:</strong> $3.00 ($300 total).</p>
+                    <p>Compare to just buying the $100 call alone: that costs $5.00 ($500). The spread costs only $3.00 ($300) — a <strong>40% cost reduction</strong>. Your max loss drops from $500 to $300. The tradeoff: your profit is capped at $700 instead of being unlimited.</p>
+                </div>
+            </section>
+
+            <!-- Section 4: Bull Call P/L -->
+            <section id="bull-call-pl" class="card">
+                <h2>📊 Bull Call Spread: Profit &amp; Loss</h2>
+
+                <h3>P/L Table: $100/$110 Bull Call Spread, $3.00 Net Debit</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Long $100 Call Value</th>
+                            <th>Short $110 Call Value</th>
+                            <th>Spread Value</th>
+                            <th>P/L per Contract</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$90</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$300</strong> (max loss)</td>
+                        </tr>
+                        <tr>
+                            <td>$95</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$300</strong> (max loss)</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (long strike)</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$300</strong> (max loss)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$103 (breakeven)</td>
+                            <td>$3.00</td>
+                            <td>$0.00</td>
+                            <td>$3.00</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$105</td>
+                            <td>$5.00</td>
+                            <td>$0.00</td>
+                            <td>$5.00</td>
+                            <td><strong>+$200</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$108</td>
+                            <td>$8.00</td>
+                            <td>$0.00</td>
+                            <td>$8.00</td>
+                            <td><strong>+$500</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$110 (short strike)</td>
+                            <td>$10.00</td>
+                            <td>$0.00</td>
+                            <td>$10.00</td>
+                            <td><strong>+$700</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$115</td>
+                            <td>$15.00</td>
+                            <td>−$5.00</td>
+                            <td>$10.00</td>
+                            <td><strong>+$700</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>$20.00</td>
+                            <td>−$10.00</td>
+                            <td>$10.00</td>
+                            <td><strong>+$700</strong> (capped)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Math Behind Max Profit and Max Loss</h4>
+                    <p><strong>Max profit</strong> = (width of strikes − net debit) × 100 = ($10 − $3) × 100 = <strong>$700</strong>. This occurs when both options are ITM — the spread reaches its maximum value of $10 (the distance between strikes). Since you paid $3, your profit is $7 per share.</p>
+                    <p><strong>Max loss</strong> = net debit × 100 = $3 × 100 = <strong>$300</strong>. This occurs when both options expire worthless (stock below $100). You lose what you paid, nothing more.</p>
+                    <p><strong>Risk-reward ratio:</strong> Risk $300 to make $700 = 1:2.33. Compare to the naked long call: risk $500 to make unlimited. The spread has a better defined risk-reward profile for a targeted move.</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Bull Call Example -->
+            <section id="bull-call-example" class="card">
+                <h2>✅ Real-World Example: Bull Call Spread</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Bullish on Earnings — But IV Is High</h4>
+                    <p><strong>Stock:</strong> GROWTH Corp at $75. Strong uptrend. You expect a move to $82–$85 within 5 weeks based on sector momentum.</p>
+                    <p><strong>Problem:</strong> IV Rank is 55%. A naked $75 call costs $5.50 — expensive. You'd need the stock to reach $80.50 just to break even (7.3% move).</p>
+                    <p><strong>Solution:</strong> Bull call spread reduces cost and lowers breakeven.</p>
+                </div>
+
+                <h3>Trade Setup</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buy</strong></td>
+                            <td>$75 call for $5.50</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$82.50 call for $2.50</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net debit</strong></td>
+                            <td>$3.00 ($300 per contract)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$75 + $3 = $78 (4% move — vs. 7.3% for the naked call)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>($82.50 − $75 − $3) × 100 = $450</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>$300 (vs. $550 for the naked call)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Outcome: Stock Rises to $83</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Bull Call Spread</th>
+                            <th>Naked Long Call</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>$300</td>
+                            <td>$550</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit at $83</strong></td>
+                            <td>$450 (max — spread is full)</td>
+                            <td>$250 ($83 − $80.50 breakeven × 100)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Return on investment</strong></td>
+                            <td><strong>150%</strong></td>
+                            <td>45%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The Spread Outperformed</h4>
+                    <p>The spread returned 150% vs. 45% for the naked call — on the <em>same</em> stock move. Why? Because the spread cost $250 less to enter, and both strategies profited similarly at $83. The spread's lower breakeven ($78 vs. $80.50) meant it started profiting sooner. <strong>When your target is a specific price range (not "unlimited upside"), the spread is almost always more capital-efficient.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 6: Bear Put Spread -->
+            <section id="bear-put-spread" class="card">
+                <h2>📉 The Bear Put Spread (Debit Put Spread)</h2>
+
+                <p>The bear put spread is the bearish mirror image: you buy a put at a higher strike and sell a put at a lower strike, same expiration. You pay a net debit to enter, and you profit when the stock declines.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Leg 1 (long)</strong></td>
+                            <td>Buy a put at the higher strike (e.g., $100)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leg 2 (short)</strong></td>
+                            <td>Sell a put at the lower strike (e.g., $90)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net cost (max loss)</strong></td>
+                            <td>Premium paid for long put − premium received from short put</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>(Higher strike − lower strike − net debit) × 100</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>Higher strike − net debit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Bearish — you want the stock to drop to or below the short strike</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Bear Put Spread -->
+                <div class="mermaid">
+                    graph LR
+                        A["📉 Bearish on ABC<br/>Stock at $100"] --> B["Buy $100 Put<br/>Pay $5.50"]
+                        A --> C["Sell $90 Put<br/>Receive $2.00"]
+                        B --> D["Net Debit: $3.50<br/>($350 per contract)"]
+                        C --> D
+                        D --> E["Max Loss: $350<br/>Max Profit: $650<br/>Breakeven: $96.50"]
+                        style B fill:#ef4444,stroke:#dc2626,color:#fff
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#3b82f6,stroke:#2563eb,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Anatomy: $100/$90 Bear Put Spread</h4>
+                    <p><strong>Stock:</strong> ABC at $100. <strong>Buy:</strong> $100 put for $5.50. <strong>Sell:</strong> $90 put for $2.00. <strong>Net debit:</strong> $3.50 ($350 total).</p>
+                    <p>Compare to just buying the $100 put: costs $5.50 ($550). The spread costs $3.50 ($350) — a <strong>36% cost reduction</strong>. Max loss drops from $550 to $350. Max profit is capped at $650 instead of $9,450 (the theoretical max if the stock went to $0.50).</p>
+                </div>
+            </section>
+
+            <!-- Section 7: Bear Put P/L -->
+            <section id="bear-put-pl" class="card">
+                <h2>📊 Bear Put Spread: Profit &amp; Loss</h2>
+
+                <h3>P/L Table: $100/$90 Bear Put Spread, $3.50 Net Debit</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Long $100 Put Value</th>
+                            <th>Short $90 Put Value</th>
+                            <th>Spread Value</th>
+                            <th>P/L per Contract</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$110</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$350</strong> (max loss)</td>
+                        </tr>
+                        <tr>
+                            <td>$105</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$350</strong> (max loss)</td>
+                        </tr>
+                        <tr>
+                            <td>$100 (long strike)</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td>$0.00</td>
+                            <td><strong>−$350</strong> (max loss)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$96.50 (breakeven)</td>
+                            <td>$3.50</td>
+                            <td>$0.00</td>
+                            <td>$3.50</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$95</td>
+                            <td>$5.00</td>
+                            <td>$0.00</td>
+                            <td>$5.00</td>
+                            <td><strong>+$150</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$93</td>
+                            <td>$7.00</td>
+                            <td>$0.00</td>
+                            <td>$7.00</td>
+                            <td><strong>+$350</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$90 (short strike)</td>
+                            <td>$10.00</td>
+                            <td>$0.00</td>
+                            <td>$10.00</td>
+                            <td><strong>+$650</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$85</td>
+                            <td>$15.00</td>
+                            <td>−$5.00</td>
+                            <td>$10.00</td>
+                            <td><strong>+$650</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$80</td>
+                            <td>$20.00</td>
+                            <td>−$10.00</td>
+                            <td>$10.00</td>
+                            <td><strong>+$650</strong> (capped)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Reading the Bear Put Spread P/L</h4>
+                    <p>The structure is identical to the bull call spread, just inverted. Below the short strike ($90), both puts are ITM and the spread reaches its maximum width of $10. Your profit is capped at $650. Above the long strike ($100), both puts are worthless and you lose the $350 debit. In between, your P/L scales linearly. The risk-reward here is $350 risk for $650 reward — a 1:1.86 ratio.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Bear Put Example -->
+            <section id="bear-put-example" class="card">
+                <h2>✅ Real-World Example: Bear Put Spread</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Bearish After Failed Breakout</h4>
+                    <p><strong>Stock:</strong> FADE Corp at $65. Attempted a breakout above $68 resistance three times and failed each time. Revenue growth is decelerating. You expect a move to $58–$60 within 6 weeks.</p>
+                    <p><strong>Problem:</strong> IV Rank is 48% — puts aren't cheap. A naked $65 put costs $4.50 ($450).</p>
+                </div>
+
+                <h3>Trade Setup</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Buy</strong></td>
+                            <td>$65 put for $4.50</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sell</strong></td>
+                            <td>$57.50 put for $1.80</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Net debit</strong></td>
+                            <td>$2.70 ($270 per contract)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>$65 − $2.70 = $62.30 (4.2% decline needed)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>($65 − $57.50 − $2.70) × 100 = $480</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>$270</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Outcome: Stock Drops to $58</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Bear Put Spread</th>
+                            <th>Naked Long Put</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>$270</td>
+                            <td>$450</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profit at $58</strong></td>
+                            <td>$480 (near max)</td>
+                            <td>$250 ($65 − $4.50 premium − $58 = $2.50 × 100)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Return on investment</strong></td>
+                            <td><strong>178%</strong></td>
+                            <td>56%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Spreads Shine in High-IV Environments</h4>
+                    <p>This is the pattern: in elevated IV, the spread dramatically outperforms the naked option for a targeted move. The spread cost 40% less, had a lower breakeven, and returned 178% vs. 56% — <strong>more than 3× the return on a smaller amount of capital.</strong> The only way the naked put beats the spread is if the stock crashes far below $57.50 (the short strike), unlocking the unlimited-downside profit that the spread caps. For a targeted $58–$60 move, the spread is the clearly superior vehicle.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Strike Width -->
+            <section id="strike-width" class="card">
+                <h2>📏 Choosing Strike Width</h2>
+
+                <p>The "width" of your spread — the distance between the two strikes — is a critical decision that shapes the tradeoff between cost, risk, reward, and probability.</p>
+
+                <h3>Width Comparison: Bull Call Spread on $100 Stock</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Spread</th>
+                            <th>Width</th>
+                            <th>Net Debit</th>
+                            <th>Max Profit</th>
+                            <th>Max Loss</th>
+                            <th>Risk:Reward</th>
+                            <th>Character</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>$100/$105</strong></td>
+                            <td>$5</td>
+                            <td>~$2.00</td>
+                            <td>$300</td>
+                            <td>$200</td>
+                            <td>1:1.5</td>
+                            <td>Tight — higher probability, lower reward. Conservative.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$100/$110</strong></td>
+                            <td>$10</td>
+                            <td>~$3.00</td>
+                            <td>$700</td>
+                            <td>$300</td>
+                            <td>1:2.3</td>
+                            <td>Standard — balanced probability and reward. Most popular width.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$100/$115</strong></td>
+                            <td>$15</td>
+                            <td>~$3.50</td>
+                            <td>$1,150</td>
+                            <td>$350</td>
+                            <td>1:3.3</td>
+                            <td>Wide — bigger potential reward, but the stock needs a larger move to hit max profit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$100/$120</strong></td>
+                            <td>$20</td>
+                            <td>~$3.80</td>
+                            <td>$1,620</td>
+                            <td>$380</td>
+                            <td>1:4.3</td>
+                            <td>Very wide — great reward if right, but lower probability of max profit.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 Guidelines for Width Selection</h4>
+                    <p><strong>Narrow ($5 wide):</strong> Use when you want a high-probability, lower-reward trade. Best for small directional moves or when you want to risk less capital.</p>
+                    <p><strong>Standard ($10 wide):</strong> The sweet spot for most traders. Good balance between cost, reward, and probability. Start here if you're unsure.</p>
+                    <p><strong>Wide ($15–$20):</strong> Use when you have a strong conviction about a large move. The risk-reward looks amazing, but you need a bigger move to reach max profit. Best paired with strong catalysts.</p>
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Don't Be Seduced by Wide Spreads</h4>
+                    <p>A $100/$130 spread on a $100 stock has a 1:7 risk-reward — risk $400 to make $2,600! Sounds incredible, right? But the stock needs to rally 30% to hit max profit. The probability of that happening within one expiration cycle is very low. <strong>A spread that costs $400 but has a 5% chance of hitting max profit is not better than a spread that costs $300 with a 40% chance.</strong> Always think in terms of probability-weighted returns, not just the theoretical max.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Spreads vs Single Leg -->
+            <section id="spread-vs-single" class="card">
+                <h2>⚖️ Spreads vs. Single-Leg: When to Use Which</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor</th>
+                            <th>Use a Spread When...</th>
+                            <th>Use a Single-Leg When...</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IV environment</strong></td>
+                            <td>IV is elevated (IVR > 40%). Spreads neutralize inflated premiums.</td>
+                            <td>IV is low (IVR < 25%). Options are cheap — you're getting full value from a single-leg purchase.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Target move</strong></td>
+                            <td>You have a specific price target (e.g., "$100 to $110"). The spread captures exactly that range.</td>
+                            <td>You think the move could be very large but don't know the ceiling. Unlimited upside has value.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital</strong></td>
+                            <td>You want to risk less. Spreads are 30–50% cheaper than single-leg options.</td>
+                            <td>You have capital to spare and want maximum exposure per contract.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay concern</strong></td>
+                            <td>You're worried about theta eating your position. Spreads have reduced theta exposure.</td>
+                            <td>You have plenty of time (60+ DTE) and theta isn't an immediate concern.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk tolerance</strong></td>
+                            <td>You want defined risk AND defined reward. Both sides are known up front.</td>
+                            <td>You're comfortable with the defined risk of a long option and want unlimited profit potential.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 The 80/20 Rule for Most Traders</h4>
+                    <p>For approximately 80% of directional trades, a vertical spread is the better choice than a naked long option. The exceptions are: (1) IV is very low and options are genuinely cheap, (2) you're playing a binary event where the move could be massive and unpredictable, or (3) you're using LEAPS as a stock replacement strategy (Lesson 20). In all other situations — especially when IV is moderate-to-high — <strong>spreads give you better capital efficiency, lower breakevens, and higher probability-adjusted returns.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 11: Managing Spreads -->
+            <section id="managing-spreads" class="card">
+                <h2>🛠️ Managing Vertical Spreads</h2>
+
+                <h3>Exit Strategies</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>When to Use</th>
+                            <th>How It Works</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Take profit at 50–75% of max</strong></td>
+                            <td>Spread has gained 50–75% of its maximum value</td>
+                            <td>Close the entire spread (buy back the short leg, sell the long leg). Don't wait for the last 25% — the final stretch is the hardest to capture and exposes you to reversal risk.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Close at 21 DTE</strong></td>
+                            <td>Approaching expiration with the trade not yet resolved</td>
+                            <td>Close around 21 DTE. Short-dated spreads behave unpredictably — gamma risk increases, and a small stock move can swing the P/L dramatically.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Accept max loss early</strong></td>
+                            <td>Thesis is clearly wrong and the stock has moved against you</td>
+                            <td>Close the spread for a partial loss. A $300 max loss spread might be worth $0.80 — you can close for a $220 loss instead of holding to expiration and losing the full $300.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Let it expire (full profit)</strong></td>
+                            <td>Both legs are deep ITM with only a few days left</td>
+                            <td>If the spread is at max value and the stock is well past both strikes, you can let it expire. But beware of pin risk (stock near the short strike at expiration).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Spread Management -->
+                <div class="mermaid">
+                    graph TD
+                        A["📊 You own a vertical spread"] --> B{"Current spread value<br/>vs. max value?"}
+                        B -->|"50-75% of max profit"| C["✅ Close the spread<br/>Take the win"]
+                        B -->|"Still developing"| D{"How many DTE?"}
+                        D -->|"> 21 DTE"| E["Hold and monitor"]
+                        D -->|"< 21 DTE"| F["⚠️ Close to avoid<br/>gamma and pin risk"]
+                        B -->|"Losing — thesis broken"| G["Close for partial loss<br/>Salvage remaining value"]
+                        style C fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#f59e0b,stroke:#d97706,color:#fff
+                        style G fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-warning">
+                    <h4>⚠️ Pin Risk: The Spread's Unique Hazard</h4>
+                    <p>If the stock closes right at or near the <strong>short strike</strong> at expiration, you're in a tricky spot. Your short option might be assigned (you owe shares or cash) while your long option expires worthless or barely ITM. This is called <strong>pin risk</strong>, and it can create unexpected positions in your account over the weekend. <strong>Close spreads before expiration if the stock is anywhere near the short strike.</strong> The small amount of remaining value isn't worth the assignment headache.</p>
+                </div>
+            </section>
+
+            <!-- Section 12: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Closing only one leg ("legging out")</strong></td>
+                            <td>"The long leg is profitable, I'll close it and let the short leg expire worthless." But if the stock reverses, you're now naked short an option with unlimited risk.</td>
+                            <td><strong>Always close both legs simultaneously.</strong> Enter and exit the spread as a single order. Never leg out unless you fully understand the risk.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Choosing illiquid strikes</strong></td>
+                            <td>Wide bid-ask spreads on the options themselves. You lose money on both legs due to slippage.</td>
+                            <td>Trade liquid underlyings with tight bid-ask spreads. Stick to popular strikes ($5 increments on most stocks). Avoid penny stocks or low-volume names.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Too many spreads at once</strong></td>
+                            <td>"Each spread only risks $300, so I can put on 20 of them!" But 20 × $300 = $6,000 at risk, and correlated losses can wipe out your account.</td>
+                            <td>Treat aggregate spread risk like any other position sizing. Don't let "defined risk" trick you into over-leveraging.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring the probability</strong></td>
+                            <td>A $100/$130 spread has an incredible risk-reward on paper. But the probability of a 30% move in one cycle is very low.</td>
+                            <td>Balance risk-reward with probability. A 1:2 spread with 40% probability is usually better than a 1:7 spread with 5% probability.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holding through expiration for max profit</strong></td>
+                            <td>"It's almost at max profit, I'll squeeze out the last $50." Then the stock reverses in the last 3 days and you give back half your gains.</td>
+                            <td>Take profit at 50–75% of max. The final 25% has the worst risk-reward because you're risking the entire gain for a small additional payoff.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Using spreads when IV is low</strong></td>
+                            <td>Spreads reduce IV impact — but when IV is already low, there's no inflated premium to offset. The short leg gives away upside for minimal cost savings.</td>
+                            <td>When IV is low, consider naked long options. Save spreads for elevated IV environments where their cost-reduction advantage is most impactful.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What is a vertical spread</strong></td>
+                            <td>Buy one option + sell another at a different strike, same type, same expiration. Defined risk AND defined reward.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bull call spread</strong></td>
+                            <td>Buy lower call + sell higher call = bullish debit spread. Max loss = debit. Max profit = width − debit. Breakeven = lower strike + debit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bear put spread</strong></td>
+                            <td>Buy higher put + sell lower put = bearish debit spread. Max loss = debit. Max profit = width − debit. Breakeven = higher strike − debit.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why spreads beat single-leg in high IV</strong></td>
+                            <td>The short leg offsets inflated premiums, reduces cost, lowers breakeven, and produces better capital efficiency for targeted moves.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Width selection</strong></td>
+                            <td>$5 = conservative. $10 = standard. $15–$20 = conviction play. Balance risk-reward with probability.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Management</strong></td>
+                            <td>Take profit at 50–75% of max. Close before 21 DTE to avoid pin/gamma risk. Always close both legs together.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Biggest mistake</strong></td>
+                            <td>Never close only one leg of a spread. Always enter and exit as a single order.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of vertical spreads.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: You enter a $50/$60 bull call spread for a $3.00 net debit. What is your maximum profit?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> $300 (the debit paid)</label>
+                        <label><input type="radio" name="q1" value="1"> $1,000 (the width of the strikes)</label>
+                        <label><input type="radio" name="q1" value="2"> $700 (width minus debit: $10 − $3 = $7, times 100)</label>
+                        <label><input type="radio" name="q1" value="3"> Unlimited</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: What is the breakeven on a $80/$70 bear put spread purchased for $4.00?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> $74.00 (lower strike minus debit)</label>
+                        <label><input type="radio" name="q2" value="1"> $76.00 (higher strike minus debit)</label>
+                        <label><input type="radio" name="q2" value="2"> $84.00 (higher strike plus debit)</label>
+                        <label><input type="radio" name="q2" value="3"> $80.00 (the long put strike)</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: Vertical spreads are most advantageous compared to single-leg options when:</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> IV is elevated and you have a specific price target for the move</label>
+                        <label><input type="radio" name="q3" value="1"> IV is very low and options are cheap</label>
+                        <label><input type="radio" name="q3" value="2"> You expect an unlimited, unpredictable move</label>
+                        <label><input type="radio" name="q3" value="3"> You want to avoid using limit orders</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: Why should you avoid "legging out" of a vertical spread (closing one leg at a time)?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> It increases your commission costs</label>
+                        <label><input type="radio" name="q4" value="1"> Your broker won't allow it</label>
+                        <label><input type="radio" name="q4" value="2"> It triggers additional taxes</label>
+                        <label><input type="radio" name="q4" value="3"> Closing only the long leg leaves you naked short with potentially unlimited risk</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 5: A $100/$110 bull call spread costs $3.00 and a $100/$120 bull call spread costs $3.80. Which statement is correct?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> The $100/$110 spread always makes more money</label>
+                        <label><input type="radio" name="q5" value="1"> The $100/$120 spread has higher max profit but needs a larger move to reach it</label>
+                        <label><input type="radio" name="q5" value="2"> Both spreads have the same breakeven</label>
+                        <label><input type="radio" name="q5" value="3"> The wider spread is always the better choice</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_16.html" class="btn btn-secondary">← Lesson 16: Protective Puts &amp; Collars</a>
+                <a href="lesson_18.html" class="btn btn-primary">Lesson 18: Iron Condors &amp; Strangles →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lesson 15: Learn the covered call strategy — writing calls on stock you own, income generation, strike selection, rolling, assignment risk, and real-world examples.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Lesson 15: Covered Calls | Investing &amp; Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#modules">Module 4: Basic Options Strategies</a></li>
+            <li aria-current="page">Lesson 15: Covered Calls</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <p class="lesson-number">Module 4 · Lesson 15 of 23</p>
+                <h1>💰 Covered Calls</h1>
+                <p class="lead">The covered call is the most popular options strategy for stock owners — and for good reason. It lets you generate <strong>income</strong> from shares you already hold by selling someone else the right to buy your stock at a higher price. Think of it as renting out your shares. In Lessons 13 and 14, you were the <em>buyer</em> of options. Now, for the first time, you step to the <em>other side of the trade</em> and become a seller.</p>
+                <div class="lesson-meta">
+                    <span>⏱️ 40 minutes</span>
+                    <span>📊 Intermediate</span>
+                    <span>📅 Module 4: Basic Options Strategies</span>
+                </div>
+            </header>
+
+            <!-- Disclaimer -->
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Options trading involves additional risks and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="card" id="toc">
+                <h2>📋 In This Lesson</h2>
+                <ul>
+                    <li><a href="#what-is-covered-call">What Is a Covered Call?</a></li>
+                    <li><a href="#why-sell-calls">Why Sell Calls on Stock You Own?</a></li>
+                    <li><a href="#anatomy-of-trade">Anatomy of a Covered Call Trade</a></li>
+                    <li><a href="#profit-loss">Profit &amp; Loss at Expiration</a></li>
+                    <li><a href="#strike-selection">Strike Selection — The Core Decision</a></li>
+                    <li><a href="#when-to-use">When to Use Covered Calls</a></li>
+                    <li><a href="#example-income">Real-World Example: Income Generation</a></li>
+                    <li><a href="#example-called-away">Real-World Example: Getting Called Away</a></li>
+                    <li><a href="#assignment">Understanding Assignment</a></li>
+                    <li><a href="#rolling">Rolling Covered Calls</a></li>
+                    <li><a href="#common-mistakes">Common Mistakes</a></li>
+                    <li><a href="#key-takeaways">Key Takeaways</a></li>
+                    <li><a href="#quiz">Knowledge Check</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: What Is a Covered Call -->
+            <section id="what-is-covered-call" class="card">
+                <h2>📞 What Is a Covered Call?</h2>
+
+                <p>A <strong>covered call</strong> is a two-part position: you <strong>own 100 shares</strong> of a stock (the "cover") and you <strong>sell 1 call option</strong> against those shares. By selling the call, you collect the premium as income — but you're obligating yourself to sell your shares at the strike price if the buyer exercises the option.</p>
+
+                <p>The word "covered" is key. You already own the shares, so if the call buyer exercises their right to buy, you can simply deliver your shares. This is what makes it a <strong>conservative, low-risk strategy</strong> compared to selling a "naked" call (where you don't own the shares — a far more dangerous strategy we won't cover here).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Direction</strong></td>
+                            <td>Neutral to mildly bullish — you think the stock will stay flat or rise modestly</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>Own 100 shares + sell to open 1 call option</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Income received</strong></td>
+                            <td>The premium from selling the call. This is yours to keep no matter what happens.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>(Strike price − stock purchase price + premium received) × 100. Capped at the strike.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max loss</strong></td>
+                            <td>Stock goes to $0 (same risk as owning stock, slightly reduced by the premium collected)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td>Stock purchase price − premium received</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time decay effect</strong></td>
+                            <td>Works <em>for</em> you — the option you sold loses value every day (positive theta)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volatility effect</strong></td>
+                            <td>Falling IV helps you (negative vega) — the option you sold gets cheaper to buy back</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Covered Call Concept -->
+                <div class="mermaid">
+                    graph LR
+                        A["🏦 You own<br/>100 shares"] --> B["📞 Sell a Call Option<br/>Collect the premium"]
+                        B --> C{"Stock at expiration?"}
+                        C -->|"Below strike"| D["💰 Keep shares<br/>+ keep premium<br/>Sell another call!"]
+                        C -->|"Above strike"| E["📤 Shares called away<br/>Sell at strike price<br/>+ keep premium"]
+                        C -->|"Stock drops hard"| F["📉 Still own shares<br/>Premium cushions loss<br/>but stock loss hurts"]
+                        style A fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                        style E fill:#f59e0b,stroke:#d97706,color:#fff
+                        style F fill:#ef4444,stroke:#dc2626,color:#fff
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Buyer vs. Seller — Flipping the Script</h4>
+                    <p>In Lessons 13 and 14, you <em>bought</em> options — paying a premium for the right to buy or sell. Now you're the <em>seller</em>. You <strong>receive</strong> the premium, but you take on an <strong>obligation</strong>. As a call seller, you're obligated to sell your shares at the strike price if the buyer exercises. The premium is your compensation for accepting that obligation. Every dollar the call buyer loses to time decay, <em>you gain.</em> Time is now your friend.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Why Sell Calls -->
+            <section id="why-sell-calls" class="card">
+                <h2>💵 Why Sell Calls on Stock You Own?</h2>
+
+                <p>The covered call is popular because it addresses a common investor frustration: "My stock isn't doing anything." When a stock trades sideways for weeks or months, covered calls let you generate income while you wait.</p>
+
+                <h3>The Three Benefits</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Benefit</th>
+                            <th>How It Works</th>
+                            <th>Real Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Income generation</strong></td>
+                            <td>The premium you collect is immediate income. If the stock stays below the strike, the option expires worthless and you keep the premium plus your shares.</td>
+                            <td>Selling monthly covered calls can add <strong>1–3% per month</strong> to your returns (12–36% annualized) on top of any stock appreciation and dividends. This compounds significantly over time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Downside cushion</strong></td>
+                            <td>The premium lowers your effective cost basis. If the stock drops, your loss is reduced by the premium amount.</td>
+                            <td>If you bought shares at $100 and collected $3 in premium, your effective cost basis is $97. You don't start losing money until the stock drops below $97.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Disciplined selling</strong></td>
+                            <td>Many investors struggle to take profits. The covered call forces a selling decision: if the stock hits your strike, you sell — no second-guessing.</td>
+                            <td>By choosing a strike, you've pre-selected your "sell price." This removes emotion from the decision and locks in a target exit point.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>The Tradeoff</h3>
+
+                <p>Nothing in investing is free. The premium comes with a cost: <strong>you cap your upside</strong>. If the stock rockets past your strike price, you must sell at the strike — you miss out on the gains above that level. This is the fundamental tradeoff of the covered call: <strong>income today in exchange for capped upside tomorrow.</strong></p>
+
+                <div class="card card-success">
+                    <h4>💡 Think of It Like Renting Out a Room</h4>
+                    <p>You own a house (your shares). You rent out a room (sell a call). Every month, the renter pays you (the premium). The catch: if the renter exercises their lease option, they can buy the house at the agreed price (the strike). If your house has appreciated past that price, you might wish you hadn't rented — but you still profit from the sale <em>plus</em> all the rent collected. And if the house price doesn't change much? The rent was pure income that made holding the property more profitable.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: Anatomy of a Trade -->
+            <section id="anatomy-of-trade" class="card">
+                <h2>🔬 Anatomy of a Covered Call Trade</h2>
+
+                <p>Let's walk through building a covered call position step by step.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Setup: You Own Shares of XYZ</h4>
+                    <p><strong>Stock:</strong> XYZ, currently at $100. You bought 100 shares at $95.</p>
+                    <p><strong>Outlook:</strong> Neutral to slightly bullish. You think XYZ will trade between $95 and $110 over the next month. No catalysts on the horizon.</p>
+                    <p><strong>Goal:</strong> Generate income while holding your shares.</p>
+                </div>
+
+                <h3>Trade Construction</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Decision</th>
+                            <th>Choice</th>
+                            <th>Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Position</strong></td>
+                            <td>Own 100 shares of XYZ at $95 cost basis</td>
+                            <td>This is the "cover." You must own at least 100 shares per call contract sold.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expiration</strong></td>
+                            <td>30 days out</td>
+                            <td>The 30–45 DTE range is the sweet spot for covered calls. Theta decay is rapid enough to generate meaningful premium, but there's enough time to collect a worthwhile amount.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike price</strong></td>
+                            <td>$105 (5% OTM)</td>
+                            <td>This gives the stock room to appreciate 5% before your shares get called away. You're willing to sell at $105 — that's a $10/share profit on your $95 cost basis.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium received</strong></td>
+                            <td>$2.00 per share ($200 per contract)</td>
+                            <td>This is income you keep regardless of what happens. It lowers your effective cost basis from $95 to $93.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Order type</strong></td>
+                            <td>Sell to open, limit order at $2.00</td>
+                            <td>Always use a limit order. Place it at the mid price between bid and ask.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Position Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Premium income</strong></td>
+                            <td>$2.00 × 100 = <strong>$200</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effective cost basis</strong></td>
+                            <td>$95 − $2.00 = <strong>$93.00</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Breakeven</strong></td>
+                            <td><strong>$93.00</strong> (you don't lose money unless the stock drops below this)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit</strong></td>
+                            <td>($105 strike − $95 cost + $2.00 premium) × 100 = <strong>$1,200</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max profit if called away</strong></td>
+                            <td>Sell at $105 + keep $2 premium = $12/share profit on $95 cost = <strong>12.6% return</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Static return (if stock stays at $100)</strong></td>
+                            <td>Keep $200 premium on $10,000 stock position = <strong>2.0% in 30 days</strong> (24% annualized)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: Profit & Loss -->
+            <section id="profit-loss" class="card">
+                <h2>📊 Profit &amp; Loss at Expiration</h2>
+
+                <p>The covered call P/L profile looks different from the long call and long put "hockey sticks" you've seen. Instead, it has a rising line that <strong>flattens</strong> at the strike price — profit that caps out, with downside that's cushioned (but not eliminated) by the premium.</p>
+
+                <h3>P/L Table: Own at $95, $105 Strike Call Sold for $2.00</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stock Price at Expiration</th>
+                            <th>Stock P/L (per share)</th>
+                            <th>Call P/L (per share)</th>
+                            <th>Total P/L (per share)</th>
+                            <th>Total P/L (per contract)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$80</td>
+                            <td>−$15.00</td>
+                            <td>+$2.00</td>
+                            <td>−$13.00</td>
+                            <td><strong>−$1,300</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$85</td>
+                            <td>−$10.00</td>
+                            <td>+$2.00</td>
+                            <td>−$8.00</td>
+                            <td><strong>−$800</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$90</td>
+                            <td>−$5.00</td>
+                            <td>+$2.00</td>
+                            <td>−$3.00</td>
+                            <td><strong>−$300</strong></td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td>$93 (breakeven)</td>
+                            <td>−$2.00</td>
+                            <td>+$2.00</td>
+                            <td>$0.00</td>
+                            <td><strong>$0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$95 (cost basis)</td>
+                            <td>$0.00</td>
+                            <td>+$2.00</td>
+                            <td>+$2.00</td>
+                            <td><strong>+$200</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$100</td>
+                            <td>+$5.00</td>
+                            <td>+$2.00</td>
+                            <td>+$7.00</td>
+                            <td><strong>+$700</strong></td>
+                        </tr>
+                        <tr>
+                            <td>$105 (strike)</td>
+                            <td>+$10.00</td>
+                            <td>+$2.00</td>
+                            <td>+$12.00</td>
+                            <td><strong>+$1,200</strong> (max profit)</td>
+                        </tr>
+                        <tr>
+                            <td>$110</td>
+                            <td>+$15.00</td>
+                            <td>−$3.00*</td>
+                            <td>+$12.00</td>
+                            <td><strong>+$1,200</strong> (capped)</td>
+                        </tr>
+                        <tr>
+                            <td>$120</td>
+                            <td>+$25.00</td>
+                            <td>−$13.00*</td>
+                            <td>+$12.00</td>
+                            <td><strong>+$1,200</strong> (capped)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p><em>*Above the strike, the call you sold is in-the-money. You keep the $2 premium but owe the intrinsic value: at $110, the call is worth $5, so your net call P/L is $2 − $5 = −$3. However, this is offset by selling your shares at $105.</em></p>
+
+                <div class="card card-success">
+                    <h4>💡 Understanding the Cap</h4>
+                    <p>At $110, without the covered call, you'd have made $15/share ($1,500). With the covered call, you made $12/share ($1,200). You "lost" $300 of upside — but you gained $200 of premium income that you wouldn't have had otherwise. At $105 or below, you kept the full $200 for free. <strong>The covered call doesn't lose money compared to owning stock alone</strong> — it only underperforms when the stock makes a large upward move. In exchange, you're better off in <em>every other scenario</em> (flat, slightly up, or down).</p>
+                </div>
+            </section>
+
+            <!-- Section 5: Strike Selection -->
+            <section id="strike-selection" class="card">
+                <h2>🎯 Strike Selection — The Core Decision</h2>
+
+                <p>Choosing the right strike price is the most important decision in a covered call. It determines the tradeoff between income and upside potential. There's no universally "best" strike — it depends on your goals and market outlook.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Strike Choice</th>
+                            <th>Delta</th>
+                            <th>Premium</th>
+                            <th>Upside Room</th>
+                            <th>Probability OTM</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ATM ($100)</strong></td>
+                            <td>~0.50</td>
+                            <td>Highest (~$4.00)</td>
+                            <td>None — called away immediately if stock rises</td>
+                            <td>~50%</td>
+                            <td>Maximum income. You're OK with selling at the current price. Use when very neutral or slightly bearish.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Slightly OTM ($105)</strong></td>
+                            <td>~0.30</td>
+                            <td>Moderate (~$2.00)</td>
+                            <td>5% appreciation before cap</td>
+                            <td>~70%</td>
+                            <td><strong>The sweet spot for most investors.</strong> Good income + room for modest appreciation. Most popular strike choice.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Far OTM ($110)</strong></td>
+                            <td>~0.15</td>
+                            <td>Low (~$0.75)</td>
+                            <td>10% appreciation before cap</td>
+                            <td>~85%</td>
+                            <td>Minimal income but maximum upside. Use when you're bullish but want a small income boost. Low risk of assignment.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ITM ($95)</strong></td>
+                            <td>~0.70</td>
+                            <td>Very high (~$6.50)</td>
+                            <td>Negative — already committed to selling below current price</td>
+                            <td>~30%</td>
+                            <td>Aggressive income / exit strategy. Use when you think the stock will go sideways or down and you want maximum cushion. High probability of assignment.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-info">
+                    <h4>📊 The Delta Rule of Thumb</h4>
+                    <p>Many covered call writers use <strong>delta 0.25–0.35</strong> as their target range. This corresponds to roughly a 65–75% chance that the option expires worthless (you keep the shares and the premium). The premium is still meaningful, and you allow room for modest stock appreciation. Delta is essentially the market's estimate of the probability that the option finishes in-the-money — so a 0.30 delta call has about a 30% chance of your shares being called away.</p>
+                </div>
+
+                <h3>Ask Yourself Before Choosing a Strike</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>If Yes → Lower Strike</th>
+                            <th>If No → Higher Strike</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Am I willing to sell my shares at this price?</td>
+                            <td>You're comfortable selling → pick a strike closer to the current price for more premium</td>
+                            <td>You don't want to sell → pick a higher strike with less premium but more room</td>
+                        </tr>
+                        <tr>
+                            <td>Is income my primary goal?</td>
+                            <td>Income focused → ATM or slightly OTM for maximum premium</td>
+                            <td>Growth focused → far OTM for small income boost without limiting upside much</td>
+                        </tr>
+                        <tr>
+                            <td>Do I expect the stock to move significantly?</td>
+                            <td>Stock is quiet / range-bound → closer strike is fine, more premium</td>
+                            <td>Potential catalyst ahead → use a higher strike or skip the covered call entirely</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 6: When to Use -->
+            <section id="when-to-use" class="card">
+                <h2>✅ When to Use Covered Calls</h2>
+
+                <h3>Ideal Conditions</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condition</th>
+                            <th>Why It Helps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stock is trading sideways or slightly upward</strong></td>
+                            <td>This is the covered call's sweet spot. You collect premium while the stock goes nowhere, and if it drifts up a bit, you profit from both appreciation and income.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IV is elevated (IVR 40%+)</strong></td>
+                            <td>Higher IV = fatter premiums. Since you're selling the option, expensive premiums work in your favor. This is the opposite of what you want when buying options.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You're comfortable potentially selling the stock</strong></td>
+                            <td>If you'd be devastated to lose your shares, covered calls may not be right. You need to be genuinely OK with selling at the strike price.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>No major catalyst is expected</strong></td>
+                            <td>If earnings, an FDA decision, or another binary event is imminent, the stock could gap past your strike. Sell calls during <em>quiet</em> periods, not before big events.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You want to reduce cost basis over time</strong></td>
+                            <td>Selling covered calls month after month steadily lowers your effective purchase price. Over a year, premiums collected can reduce your cost basis by 10–30%.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>When NOT to Use Covered Calls</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Situation</th>
+                            <th>Why It's a Bad Idea</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>You're very bullish (expecting 15%+ move)</strong></td>
+                            <td>The covered call caps your upside. If you think the stock is about to soar, don't sell calls — just hold the stock and ride the wave.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Earnings or a major event is within the option's timeframe</strong></td>
+                            <td>The stock could gap dramatically. If it gaps up, you miss the gains. If it gaps down, the premium won't cover the loss. Wait until after the event.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You'd be upset if shares were called away</strong></td>
+                            <td>Some investors have stocks they never want to sell (long-term holdings, sentimental positions, tax reasons). If selling would cause regret, don't sell calls on those shares.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The stock is in a sharp downtrend</strong></td>
+                            <td>The premium provides a small cushion, but it won't save you from a 20% decline. If you're bearish, the better move is to exit the position or buy a put — not to sell a call for a couple of dollars.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 7: Income Example -->
+            <section id="example-income" class="card">
+                <h2>✅ Real-World Example: Income Generation</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Monthly Income on a Blue-Chip Holding</h4>
+                    <p><strong>Stock:</strong> You own 100 shares of STEADY Corp at a $90 cost basis. Currently trading at $95. Pays a $0.50 quarterly dividend.</p>
+                    <p><strong>Outlook:</strong> Neutral. The stock has traded between $90–$100 for the past 3 months. No catalysts expected.</p>
+                    <p><strong>Goal:</strong> Generate income on a boring stock.</p>
+                </div>
+
+                <h3>Three Months of Covered Calls</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Stock Price</th>
+                            <th>Strike Sold</th>
+                            <th>Premium</th>
+                            <th>Expiration Result</th>
+                            <th>Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Month 1</strong></td>
+                            <td>$95</td>
+                            <td>$100 call (30 DTE)</td>
+                            <td>$1.50</td>
+                            <td>Stock at $97 — option expires worthless</td>
+                            <td>✅ Keep shares + $150 income</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Month 2</strong></td>
+                            <td>$97</td>
+                            <td>$102 call (30 DTE)</td>
+                            <td>$1.30</td>
+                            <td>Stock at $94 — option expires worthless</td>
+                            <td>✅ Keep shares + $130 income</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Month 3</strong></td>
+                            <td>$94</td>
+                            <td>$99 call (30 DTE)</td>
+                            <td>$1.40</td>
+                            <td>Stock at $96 — option expires worthless</td>
+                            <td>✅ Keep shares + $140 income</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Three-Month Summary</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Income Source</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Covered call premiums</strong></td>
+                            <td>$150 + $130 + $140 = <strong>$420</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dividend (1 quarterly payment)</strong></td>
+                            <td>$0.50 × 100 = <strong>$50</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock appreciation</strong></td>
+                            <td>$96 − $90 cost basis = <strong>$600 unrealized</strong></td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td><strong>Total return (3 months)</strong></td>
+                            <td>$420 + $50 = <strong>$470 cash income</strong> + $600 unrealized = $1,070 (11.9% on $9,000 invested)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-success">
+                    <h4>💡 Without Covered Calls?</h4>
+                    <p>If you just held the stock without selling calls, your return would have been the $50 dividend + $600 unrealized appreciation = $650. The covered calls added <strong>$420 of pure income</strong> — a 4.7% boost in just 3 months — without the stock needing to do anything special. Over a full year of consistent covered call writing, that can add up to 15–20% of additional returns on a range-bound stock.</p>
+                </div>
+            </section>
+
+            <!-- Section 8: Called Away Example -->
+            <section id="example-called-away" class="card">
+                <h2>📤 Real-World Example: Getting Called Away</h2>
+
+                <div class="card card-info">
+                    <h4>📊 Scenario: Unexpected Rally</h4>
+                    <p><strong>Stock:</strong> You own 100 shares of SURGE Inc at a $50 cost basis. Currently at $55. You sell a $60 call for $1.50 (30 DTE).</p>
+                    <p><strong>What happens:</strong> The company announces a surprise partnership. The stock jumps to $72.</p>
+                </div>
+
+                <h3>The Outcome</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>With Covered Call</th>
+                            <th>Without Covered Call</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sell price</strong></td>
+                            <td>$60 (called away at strike)</td>
+                            <td>$72 (market price)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stock profit</strong></td>
+                            <td>($60 − $50) × 100 = $1,000</td>
+                            <td>($72 − $50) × 100 = $2,200</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium collected</strong></td>
+                            <td>$150</td>
+                            <td>$0</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td><strong>Total profit</strong></td>
+                            <td><strong>$1,150</strong></td>
+                            <td><strong>$2,200</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Missed upside</strong></td>
+                            <td>$1,050</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card card-warning">
+                    <h4>⚠️ You Made Money — But It Stings</h4>
+                    <p>This is the emotional reality of covered calls. You made $1,150 in profit — a 23% return on your $50 cost basis. That's a <em>great</em> trade by any objective measure. But watching the stock at $72, knowing you sold at $60, <em>hurts</em>. The $1,050 in "missed" gains feels like a loss, even though it isn't. This is why the most important rule of covered calls is: <strong>only sell calls at strikes where you'd be genuinely happy to sell.</strong> If $60 was a price you were comfortable selling at before the news, then the trade worked exactly as planned. The unexpected rally was a known risk you accepted.</p>
+                </div>
+
+                <div class="card card-info">
+                    <h4>📊 Perspective Check</h4>
+                    <p>Before you feel too bad about the "missed" $1,050, remember: without the covered call strategy, you would <em>also</em> need the discipline to hold through the rally and sell at $72. Many investors without an exit plan would have sold at $62 ("nice quick gain!"), or held past $72 looking for $80, only to watch it pull back to $65. The covered call gave you a systematic, emotion-free exit at a predetermined profit level. That consistency is worth more than occasionally catching a big move.</p>
+                </div>
+            </section>
+
+            <!-- Section 9: Assignment -->
+            <section id="assignment" class="card">
+                <h2>📋 Understanding Assignment</h2>
+
+                <p><strong>Assignment</strong> is when the call buyer exercises their option, and you (the seller) are required to deliver your 100 shares at the strike price. For covered call writers, this is a normal and expected part of the strategy — not an emergency.</p>
+
+                <h3>When Does Assignment Happen?</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Likelihood of Assignment</th>
+                            <th>What Happens</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Option expires ITM</strong></td>
+                            <td>Very high (~95%+)</td>
+                            <td>Your broker automatically assigns you. Your shares are sold at the strike price. Cash appears in your account.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option is deep ITM before expiration</strong></td>
+                            <td>Moderate</td>
+                            <td>Early exercise is possible (especially near ex-dividend dates). You may be assigned before expiration if the call holder wants the shares for the dividend.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option is slightly ITM with time remaining</strong></td>
+                            <td>Low</td>
+                            <td>The option still has time value, so the holder would lose money by exercising early. They're better off selling the option than exercising.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Option expires OTM</strong></td>
+                            <td>None (0%)</td>
+                            <td>The option expires worthless. You keep your shares and the premium. Nothing happens.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Dividend Risk and Early Assignment</h3>
+
+                <p>The one surprise assignment scenario to watch for: <strong>ex-dividend dates</strong>. If the stock pays a dividend and your call is in-the-money, the call holder may exercise early (the night before the ex-date) to capture the dividend. This is most likely when the remaining time value of the option is <em>less</em> than the dividend amount.</p>
+
+                <div class="card card-info">
+                    <h4>📊 Example: Early Assignment for a Dividend</h4>
+                    <p>You sold a $95 call on a stock at $98. The stock goes ex-dividend tomorrow ($1.00 dividend). Your call is worth $3.50 — of which $3.00 is intrinsic value and only $0.50 is time value. Since the dividend ($1.00) is greater than the remaining time value ($0.50), the call holder may exercise early to capture the dividend. You'd be assigned, deliver your shares at $95, and <em>not</em> receive the dividend. To avoid this, consider closing or rolling the position before the ex-dividend date.</p>
+                </div>
+            </section>
+
+            <!-- Section 10: Rolling -->
+            <section id="rolling" class="card">
+                <h2>🔄 Rolling Covered Calls</h2>
+
+                <p><strong>Rolling</strong> means closing your current covered call and simultaneously opening a new one — typically with a later expiration and/or different strike. It's the covered call writer's most important management tool.</p>
+
+                <h3>Types of Rolls</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll Type</th>
+                            <th>What You Do</th>
+                            <th>When to Use</th>
+                            <th>Effect</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Roll out (same strike, later date)</strong></td>
+                            <td>Buy back the $105 call expiring this month, sell a $105 call expiring next month</td>
+                            <td>Option is nearly worthless with a few days left. You want to keep the same strike and collect another month of premium.</td>
+                            <td>Collects additional premium. Extends the trade by one cycle. Most common type of roll.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roll up and out (higher strike, later date)</strong></td>
+                            <td>Buy back the $105 call, sell a $110 call next month</td>
+                            <td>Stock has risen toward your strike. You don't want to be called away, so you move the strike higher while extending time.</td>
+                            <td>Gives more upside room. May result in a small net debit (cost) because the higher strike call is cheaper.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Roll down and out (lower strike, later date)</strong></td>
+                            <td>Buy back the $105 call (cheap now), sell a $100 call next month</td>
+                            <td>Stock has dropped. The $105 call is nearly worthless, but a $100 call for next month still pays decent premium.</td>
+                            <td>Adjusts to the new stock price. Collects more premium but lowers your "sell" price if assigned.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mermaid: Rolling Decision -->
+                <div class="mermaid">
+                    graph TD
+                        A["📞 Current covered call<br/>approaching expiration"] --> B{"Is the option<br/>nearly worthless?<br/>(< $0.20)"}
+                        B -->|"Yes"| C["Let it expire<br/>or buy back for pennies"]
+                        C --> D["Sell a new call<br/>for next cycle<br/>(Roll Out)"]
+                        B -->|"No — stock near strike"| E{"Do you want<br/>to keep shares?"}
+                        E -->|"Yes"| F["Roll Up and Out<br/>Higher strike + later date"]
+                        E -->|"No"| G["Let assignment happen<br/>Take the profit"]
+                        style D fill:#10b981,stroke:#059669,color:#fff
+                        style F fill:#3b82f6,stroke:#2563eb,color:#fff
+                        style G fill:#f59e0b,stroke:#d97706,color:#fff
+                </div>
+
+                <div class="card card-success">
+                    <h4>💡 When to Close Early</h4>
+                    <p>A common rule: if the call you sold has lost <strong>80% of its value</strong>, buy it back early. Don't wait for the last 20% — the risk/reward isn't worth it. Example: you sold a call for $2.00. It's now worth $0.40. Buy it back for $0.40 (locking in $1.60 of profit) and immediately sell a new call for the next cycle. This frees you from the old position's risk and restarts the income clock. <strong>Capture 80% of the premium in 50% of the time, then reset.</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 11: Common Mistakes -->
+            <section id="common-mistakes" class="card">
+                <h2>🚫 Common Mistakes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mistake</th>
+                            <th>Why It Happens</th>
+                            <th>How to Avoid It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Selling calls on stocks you love and won't sell</strong></td>
+                            <td>"I'll just roll if it goes ITM." But sometimes you can't roll for a credit, and you get assigned anyway. Now you've lost shares you never wanted to sell.</td>
+                            <td>Only sell covered calls on stocks you'd genuinely be happy to sell at the strike price. If you'd be upset losing the shares, don't sell calls on them.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chasing premium on volatile stocks</strong></td>
+                            <td>High-IV stocks offer juicy premiums — $5, $8, $10 per contract! But the volatility means the stock can blow past your strike or crash through your floor.</td>
+                            <td>Higher premium = higher risk. A $2 premium on a stable stock is often safer than a $6 premium on a roller coaster.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selling calls right before earnings</strong></td>
+                            <td>Premiums are fattest right before earnings because IV is elevated. But the stock can gap 10–20% in either direction. A gap up means you sell cheap; a gap down means the premium barely dents your loss.</td>
+                            <td>Avoid selling calls within 1–2 weeks of earnings. Wait until after the event when IV normalizes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Too short an expiration (weeklies)</strong></td>
+                            <td>Weekly options seem efficient — more frequent income! But the premiums are small, transaction costs add up, and you're constantly managing positions.</td>
+                            <td>Stick to 30–45 DTE for the best theta decay / premium balance. Monthly cycles are the standard for a reason.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ignoring the stock's downside risk</strong></td>
+                            <td>"I'm getting $200/month in premium, so I'm protected!" But if the stock drops 25%, you've lost $2,500 on the shares and the $200 premium barely matters.</td>
+                            <td>The covered call is NOT downside protection. It provides a small cushion, not a hedge. If you're worried about a decline, buy a put (Lesson 16: Protective Puts).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Panicking when assigned</strong></td>
+                            <td>New traders sometimes panic when they see shares disappear from their account. Assignment feels like something went "wrong."</td>
+                            <td>Assignment is a feature, not a bug. You sold your shares at a price you agreed to, collected the premium, and made a profit. Log the trade and move on.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Not tracking your adjusted cost basis</strong></td>
+                            <td>After 6 months of rolling covered calls, you've collected $1,200 in premiums. Your real cost basis is much lower than what you paid — but if you don't track it, you'll miscalculate your returns and tax obligations.</td>
+                            <td>Keep a simple spreadsheet tracking: premiums received, assignment dates, cost basis adjustments. Your broker may not track this for you in a user-friendly way.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section id="key-takeaways" class="card">
+                <h2>🎯 Key Takeaways</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>What to Remember</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>What it is</strong></td>
+                            <td>Own 100 shares + sell 1 call. You collect premium as income. You're obligated to sell shares at the strike if assigned.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The tradeoff</strong></td>
+                            <td>Income today in exchange for capped upside. You're better off in flat/down/slightly-up markets, worse off only when the stock rallies hard past your strike.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strike selection</strong></td>
+                            <td>Delta 0.25–0.35 (slightly OTM) is the sweet spot for most investors. Ask: "Would I be happy selling at this price?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Timing</strong></td>
+                            <td>30–45 DTE. Elevated IV is your friend (fatter premiums). Avoid selling before earnings or major events.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rolling</strong></td>
+                            <td>Close at 80% profit and reset. Roll up and out to avoid assignment. Roll down and out when the stock drops.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assignment</strong></td>
+                            <td>Normal and expected. You sold shares at a price you agreed to, plus collected premium. Not an emergency.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key rule</strong></td>
+                            <td>Only sell covered calls on stocks you'd be genuinely happy to sell at the strike price. The premium is not worth the regret of losing shares you love.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" class="card">
+                <h2>📝 Knowledge Check</h2>
+                <p>Test your understanding of the covered call strategy.</p>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 1: What does a covered call consist of?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="0"> Buying a call option and buying 100 shares</label>
+                        <label><input type="radio" name="q1" value="1"> Selling a call option without owning any shares</label>
+                        <label><input type="radio" name="q1" value="2"> Owning 100 shares and selling 1 call option against them</label>
+                        <label><input type="radio" name="q1" value="3"> Selling a put option while owning 100 shares</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="1">
+                    <h4>Question 2: You own shares at $80, sell a $90 call for $2.00, and the stock is at $95 at expiration. What is your total profit per share?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="0"> $15.00 (full appreciation to $95)</label>
+                        <label><input type="radio" name="q2" value="1"> $12.00 ($10 stock gain + $2 premium, capped at the $90 strike)</label>
+                        <label><input type="radio" name="q2" value="2"> $10.00 (just the stock gain to the strike)</label>
+                        <label><input type="radio" name="q2" value="3"> $2.00 (just the premium)</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="0">
+                    <h4>Question 3: Time decay (theta) works in whose favor in a covered call?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="0"> The covered call writer (seller) — the option you sold loses value each day</label>
+                        <label><input type="radio" name="q3" value="1"> The call buyer — time helps the option gain value</label>
+                        <label><input type="radio" name="q3" value="2"> Neither — theta is neutral in a covered call</label>
+                        <label><input type="radio" name="q3" value="3"> It depends on whether IV is high or low</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="3">
+                    <h4>Question 4: When is the WORST time to sell a covered call?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="0"> When the stock has been trading sideways for weeks</label>
+                        <label><input type="radio" name="q4" value="1"> When IV is elevated and premiums are rich</label>
+                        <label><input type="radio" name="q4" value="2"> When you'd be happy to sell your shares at the strike price</label>
+                        <label><input type="radio" name="q4" value="3"> Right before earnings when you expect a large price move</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question" data-correct="2">
+                    <h4>Question 5: You sold a call for $3.00 and it's now worth $0.50 with 12 days to expiration. What should you consider?</h4>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q5" value="0"> Hold until expiration to squeeze out the last $0.50</label>
+                        <label><input type="radio" name="q5" value="1"> Sell more calls at the same strike to double your income</label>
+                        <label><input type="radio" name="q5" value="2"> Buy it back now to lock in ~83% profit, then sell a new call for the next cycle</label>
+                        <label><input type="radio" name="q5" value="3"> Exercise the option yourself</label>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <button class="check-answers-btn" onclick="checkAnswers()">Check Answers</button>
+                <div class="quiz-score"></div>
+            </section>
+
+            <!-- Lesson Navigation -->
+            <div class="lesson-nav-bottom">
+                <a href="lesson_14.html" class="btn btn-secondary">← Lesson 14: Buying Puts (Long Put)</a>
+                <a href="lesson_16.html" class="btn btn-primary">Lesson 16: Protective Puts &amp; Collars →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            flowchart: { useMaxWidth: true, htmlLabels: true }
+        });
+    </script>
+</body>
+</html>
