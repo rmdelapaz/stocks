@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A visual quick-reference guide to every options strategy covered in this course — setup, max profit, max loss, breakeven, and when to use each strategy.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Strategy Quick-Reference | Investing &amp; Stock Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .strategy-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #10b981;
+        }
+        .strategy-card h3 {
+            margin-top: 0;
+            color: #10b981;
+            font-size: 1.2rem;
+        }
+        .strategy-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .strategy-tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tag-bullish { background: #dcfce7; color: #166534; }
+        .tag-bearish { background: #fee2e2; color: #991b1b; }
+        .tag-neutral { background: #dbeafe; color: #1e40af; }
+        .tag-beginner { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+        .tag-intermediate { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+        .tag-advanced { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; }
+        [data-theme="dark"] .tag-bullish { background: #14532d; color: #86efac; }
+        [data-theme="dark"] .tag-bearish { background: #7f1d1d; color: #fca5a5; }
+        [data-theme="dark"] .tag-neutral { background: #1e3a5f; color: #93c5fd; }
+        [data-theme="dark"] .tag-beginner { background: #14532d; color: #86efac; border-color: #166534; }
+        [data-theme="dark"] .tag-intermediate { background: #713f12; color: #fde68a; border-color: #854d0e; }
+        [data-theme="dark"] .tag-advanced { background: #831843; color: #f9a8d4; border-color: #9d174d; }
+        .strategy-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .strategy-details { grid-template-columns: 1fr 1fr; }
+        }
+        .strategy-details dt {
+            font-weight: 600;
+            color: var(--heading-color);
+            margin-bottom: 0.2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #10b981;
+        }
+        .strategy-details dd {
+            margin: 0 0 0.75rem 0;
+            line-height: 1.5;
+        }
+        .strategy-example {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .strategy-example h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.9rem;
+            color: #14b8a6;
+        }
+        .payoff-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        .payoff-table th {
+            background: var(--bg);
+            padding: 0.4rem 0.5rem;
+            text-align: left;
+            border-bottom: 2px solid #10b981;
+            font-size: 0.8rem;
+        }
+        .payoff-table td {
+            padding: 0.4rem 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .green { color: #10b981; font-weight: 600; }
+        .red { color: #ef4444; font-weight: 600; }
+        .formula {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.25rem;
+            font-size: 0.85rem;
+        }
+        .strategy-nav {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .strategy-nav h3 { margin-top: 0; }
+        .strategy-nav ul { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0;
+            columns: 2;
+        }
+        @media (max-width: 600px) {
+            .strategy-nav ul { columns: 1; }
+        }
+        .strategy-nav li {
+            margin-bottom: 0.3rem;
+            break-inside: avoid;
+        }
+        .strategy-nav a {
+            color: #10b981;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .strategy-nav a:hover { text-decoration: underline; }
+        .tip-box {
+            background: var(--bg);
+            border-left: 3px solid #14b8a6;
+            padding: 0.6rem 1rem;
+            margin-top: 0.75rem;
+            border-radius: 0 0.375rem 0.375rem 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="cheatsheet.html">Cheat Sheet</a>
+                <a href="strategy-reference.html" class="active">Strategy Guide</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Strategy Quick-Reference</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <h1>🎯 Options Strategy Quick-Reference</h1>
+                <p class="lead">Every options strategy from this course — at a glance. Each card shows the setup, max profit, max loss, breakeven, ideal conditions, and a concrete example. Jump to a strategy or scroll through them all.</p>
+            </header>
+
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Options trading involves significant risk and is not suitable for all investors. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <div class="strategy-nav">
+                <h3>📍 Jump to Strategy</h3>
+                <ul>
+                    <li><a href="#long-call">Long Call</a></li>
+                    <li><a href="#long-put">Long Put</a></li>
+                    <li><a href="#covered-call">Covered Call</a></li>
+                    <li><a href="#protective-put">Protective Put</a></li>
+                    <li><a href="#collar">Collar</a></li>
+                    <li><a href="#cash-secured-put">Cash-Secured Put</a></li>
+                    <li><a href="#bull-call-spread">Bull Call Spread</a></li>
+                    <li><a href="#bear-put-spread">Bear Put Spread</a></li>
+                    <li><a href="#iron-condor">Iron Condor</a></li>
+                    <li><a href="#short-strangle">Short Strangle</a></li>
+                    <li><a href="#wheel">The Wheel Strategy</a></li>
+                    <li><a href="#leaps">LEAPS (Stock Replacement)</a></li>
+                </ul>
+            </div>
+
+            <!-- ==================== LONG CALL ==================== -->
+            <div class="strategy-card" id="long-call">
+                <h3>📞 Long Call</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bullish">Bullish</span>
+                    <span class="strategy-tag tag-beginner">Beginner</span>
+                </div>
+                <p>Buy a call option when you expect the stock to rise significantly before expiration. Your risk is limited to the premium paid.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Buy 1 call at desired strike price and expiration</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Unlimited (stock can rise indefinitely)</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red">Premium paid (total cost of the option)</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Strike Price + Premium Paid</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Expecting a large upward move; low implied volatility when entering (options are cheap)</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Delta: positive · Theta: negative (time works against you) · Vega: positive (benefits from rising IV)</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>Stock XYZ is at $100. You buy a $105 call for $3.00 (cost: $300 for 1 contract).</p>
+                    <table class="payoff-table">
+                        <tr><th>Stock at Expiration</th><th>Option Value</th><th>P/L</th></tr>
+                        <tr><td>$95</td><td>$0</td><td class="red">−$300</td></tr>
+                        <tr><td>$105</td><td>$0</td><td class="red">−$300</td></tr>
+                        <tr><td>$108</td><td>$300</td><td>$0 (breakeven)</td></tr>
+                        <tr><td>$115</td><td>$1,000</td><td class="green">+$700</td></tr>
+                        <tr><td>$120</td><td>$1,500</td><td class="green">+$1,200</td></tr>
+                    </table>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_13.html">📖 Full lesson: Buying Calls →</a></p>
+            </div>
+
+            <!-- ==================== LONG PUT ==================== -->
+            <div class="strategy-card" id="long-put">
+                <h3>📉 Long Put</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bearish">Bearish</span>
+                    <span class="strategy-tag tag-beginner">Beginner</span>
+                </div>
+                <p>Buy a put option when you expect the stock to decline significantly. A defined-risk alternative to short selling.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Buy 1 put at desired strike price and expiration</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Strike − Premium (if stock goes to $0)</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red">Premium paid</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Strike Price − Premium Paid</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Expecting a large downward move; hedging existing long positions; low IV when entering</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Delta: negative · Theta: negative · Vega: positive</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>Stock XYZ is at $100. You buy a $95 put for $2.50 (cost: $250).</p>
+                    <table class="payoff-table">
+                        <tr><th>Stock at Expiration</th><th>Option Value</th><th>P/L</th></tr>
+                        <tr><td>$105</td><td>$0</td><td class="red">−$250</td></tr>
+                        <tr><td>$95</td><td>$0</td><td class="red">−$250</td></tr>
+                        <tr><td>$92.50</td><td>$250</td><td>$0 (breakeven)</td></tr>
+                        <tr><td>$85</td><td>$1,000</td><td class="green">+$750</td></tr>
+                        <tr><td>$80</td><td>$1,500</td><td class="green">+$1,250</td></tr>
+                    </table>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_14.html">📖 Full lesson: Buying Puts →</a></p>
+            </div>
+
+            <!-- ==================== COVERED CALL ==================== -->
+            <div class="strategy-card" id="covered-call">
+                <h3>🏠 Covered Call</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-neutral">Neutral / Mildly Bullish</span>
+                    <span class="strategy-tag tag-intermediate">Intermediate</span>
+                </div>
+                <p>Own 100 shares and sell a call against them to generate income. You collect the premium but cap your upside above the strike.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Own 100 shares + Sell 1 call (OTM or ATM)</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green"><span class="formula">Premium + (Strike − Stock Cost)</span></dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red"><span class="formula">Stock Cost − Premium</span> (stock → $0)</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Stock Cost − Premium Received</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Sideways to slightly bullish outlook; wanting income from shares you already own; high IV (bigger premiums)</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Net delta: reduced positive · Net theta: positive (time decay works for you)</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>You own 100 shares of XYZ at $100. You sell a $110 call for $2.00 (receive $200).</p>
+                    <table class="payoff-table">
+                        <tr><th>Stock at Expiration</th><th>Stock P/L</th><th>Option P/L</th><th>Total P/L</th></tr>
+                        <tr><td>$90</td><td class="red">−$1,000</td><td class="green">+$200</td><td class="red">−$800</td></tr>
+                        <tr><td>$98</td><td class="red">−$200</td><td class="green">+$200</td><td>$0</td></tr>
+                        <tr><td>$105</td><td class="green">+$500</td><td class="green">+$200</td><td class="green">+$700</td></tr>
+                        <tr><td>$110</td><td class="green">+$1,000</td><td class="green">+$200</td><td class="green">+$1,200 (max)</td></tr>
+                        <tr><td>$120</td><td class="green">+$1,000*</td><td class="red">−$800</td><td class="green">+$1,200 (capped)</td></tr>
+                    </table>
+                    <p style="font-size: 0.8rem; color: var(--text-light);">*Shares called away at $110, so stock gain stops there.</p>
+                </div>
+                <div class="tip-box">💡 <strong>Strike selection:</strong> Farther OTM = less premium but more upside room. Closer ATM = more premium but higher chance of assignment.</div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_15.html">📖 Full lesson: Covered Calls →</a></p>
+            </div>
+
+            <!-- ==================== PROTECTIVE PUT ==================== -->
+            <div class="strategy-card" id="protective-put">
+                <h3>🛡️ Protective Put</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bullish">Bullish with Protection</span>
+                    <span class="strategy-tag tag-intermediate">Intermediate</span>
+                </div>
+                <p>Buy a put on stock you own as insurance against a decline. Keeps unlimited upside while defining your maximum loss.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Own 100 shares + Buy 1 put (typically OTM)</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Unlimited (above breakeven)</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red"><span class="formula">Stock Cost − Put Strike + Premium Paid</span></dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Stock Cost + Premium Paid</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Long-term bullish but worried about a short-term drop; before earnings or uncertain events; portfolio insurance</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Net delta: reduced positive · Net theta: negative (paying for insurance over time)</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>You own 100 shares of XYZ at $100. You buy a $90 put for $2.00 (cost: $200).</p>
+                    <p>Max loss = ($100 − $90) + $2 = $12/share = <span class="red">$1,200</span>. No matter how far the stock falls, you can sell at $90.</p>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_16.html">📖 Full lesson: Protective Puts &amp; Collars →</a></p>
+            </div>
+
+            <!-- ==================== COLLAR ==================== -->
+            <div class="strategy-card" id="collar">
+                <h3>🔒 Collar</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-neutral">Neutral</span>
+                    <span class="strategy-tag tag-intermediate">Intermediate</span>
+                </div>
+                <p>Combines a covered call and a protective put. Limits both upside and downside — sometimes at zero net cost (costless collar).</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Own 100 shares + Buy 1 OTM put + Sell 1 OTM call</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green"><span class="formula">Call Strike − Stock Cost + Net Credit (or − Net Debit)</span></dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red"><span class="formula">Stock Cost − Put Strike + Net Debit (or − Net Credit)</span></dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Stock Cost + Net Debit (or − Net Credit)</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Want to protect gains on stock you own while minimizing the cost of protection; willing to cap upside</dd>
+
+                        <dt>Costless Collar</dt>
+                        <dd>When the call premium received equals the put premium paid. Zero net cost but tight profit range.</dd>
+                    </dl>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_16.html">📖 Full lesson: Protective Puts &amp; Collars →</a></p>
+            </div>
+
+            <!-- ==================== CASH-SECURED PUT ==================== -->
+            <div class="strategy-card" id="cash-secured-put">
+                <h3>💵 Cash-Secured Put</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bullish">Bullish / Neutral</span>
+                    <span class="strategy-tag tag-intermediate">Intermediate</span>
+                </div>
+                <p>Sell a put while keeping enough cash to buy the stock if assigned. Collect premium while waiting to buy a stock at a lower price.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Sell 1 put + Hold cash = Strike × 100 in account</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Premium received</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red"><span class="formula">(Strike − Premium) × 100</span> (stock → $0)</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Strike − Premium Received</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>You'd be happy to own the stock at the strike price; want to generate income while waiting; high IV = bigger premiums</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Delta: positive (short put) · Theta: positive (time decay works for you)</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>XYZ is at $100. You sell a $95 put for $2.00 (receive $200). You hold $9,500 in cash.</p>
+                    <p>If XYZ stays above $95: keep the $200 premium. If XYZ drops below $95: you buy 100 shares at $95, but your effective cost basis is $93 ($95 − $2 premium).</p>
+                </div>
+                <div class="tip-box">💡 This is the <strong>first half of the Wheel Strategy</strong>. If assigned, you transition to selling covered calls.</div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_19.html">📖 Full lesson: The Wheel Strategy →</a></p>
+            </div>
+
+            <!-- ==================== BULL CALL SPREAD ==================== -->
+            <div class="strategy-card" id="bull-call-spread">
+                <h3>📈 Bull Call Spread</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bullish">Moderately Bullish</span>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>A defined-risk, defined-reward vertical spread. Cheaper than a straight long call because you sell a higher-strike call to offset cost.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Buy 1 call (lower strike) + Sell 1 call (higher strike), same expiration</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green"><span class="formula">(High Strike − Low Strike) − Net Debit</span></dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red">Net debit paid</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Long Strike + Net Debit</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Moderately bullish — expecting the stock to reach the short strike but not much higher; want to reduce cost vs. a naked long call</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Net delta: positive (but lower than long call alone) · Net theta: depends on position relative to strikes</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>XYZ at $100. Buy $100 call for $5, sell $110 call for $2. Net debit: $3.00 ($300).</p>
+                    <table class="payoff-table">
+                        <tr><th>Stock at Expiration</th><th>Spread Value</th><th>P/L</th></tr>
+                        <tr><td>$100 or below</td><td>$0</td><td class="red">−$300 (max loss)</td></tr>
+                        <tr><td>$103</td><td>$300</td><td>$0 (breakeven)</td></tr>
+                        <tr><td>$107</td><td>$700</td><td class="green">+$400</td></tr>
+                        <tr><td>$110+</td><td>$1,000</td><td class="green">+$700 (max profit)</td></tr>
+                    </table>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_17.html">📖 Full lesson: Vertical Spreads →</a></p>
+            </div>
+
+            <!-- ==================== BEAR PUT SPREAD ==================== -->
+            <div class="strategy-card" id="bear-put-spread">
+                <h3>📉 Bear Put Spread</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bearish">Moderately Bearish</span>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>A defined-risk bearish vertical spread. Buy a higher-strike put and sell a lower-strike put to reduce cost.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Buy 1 put (higher strike) + Sell 1 put (lower strike), same expiration</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green"><span class="formula">(High Strike − Low Strike) − Net Debit</span></dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red">Net debit paid</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd><span class="formula">Long Strike − Net Debit</span></dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Moderately bearish — expecting the stock to fall to the short strike; want cheaper entry than a naked long put</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>XYZ at $100. Buy $100 put for $5, sell $90 put for $2. Net debit: $3.00 ($300).</p>
+                    <p>Max profit: $700 (if stock ≤ $90). Max loss: $300 (if stock ≥ $100). Breakeven: $97.</p>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_17.html">📖 Full lesson: Vertical Spreads →</a></p>
+            </div>
+
+            <!-- ==================== IRON CONDOR ==================== -->
+            <div class="strategy-card" id="iron-condor">
+                <h3>🦅 Iron Condor</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-neutral">Neutral (Range-Bound)</span>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>A four-leg strategy that profits when the stock stays within a range. Combines a bull put spread and a bear call spread. Defined risk on both sides.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Sell 1 OTM put + Buy 1 further OTM put (lower) + Sell 1 OTM call + Buy 1 further OTM call (higher)</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Net credit received (all 4 options expire worthless)</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red"><span class="formula">Width of wider spread − Net Credit</span></dd>
+
+                        <dt>Breakeven</dt>
+                        <dd>Upper: Short call strike + Net credit<br>Lower: Short put strike − Net credit</dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Expecting low volatility; stock staying in a range; high IV when entering (options are expensive = bigger credit)</dd>
+
+                        <dt>Key Greeks</dt>
+                        <dd>Net delta: near zero · Net theta: positive · Net vega: negative</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>XYZ at $100. Sell $95 put / Buy $90 put / Sell $105 call / Buy $110 call. Net credit: $1.50 ($150).</p>
+                    <p>Profit zone: $93.50 to $106.50. Max profit: $150. Max loss: $350 ($5 width − $1.50 credit = $3.50 × 100).</p>
+                </div>
+                <div class="tip-box">💡 <strong>Probability focus:</strong> Wider short strikes = higher probability of profit but smaller max profit. Many traders target 70-80% POP.</div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_18.html">📖 Full lesson: Iron Condors &amp; Strangles →</a></p>
+            </div>
+
+            <!-- ==================== SHORT STRANGLE ==================== -->
+            <div class="strategy-card" id="short-strangle">
+                <h3>🎯 Short Strangle</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-neutral">Neutral (Range-Bound)</span>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>Sell both an OTM call and an OTM put. Higher premium than an iron condor but <strong>undefined risk</strong> — requires careful management.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup</dt>
+                        <dd>Sell 1 OTM call + Sell 1 OTM put (no protective wings)</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Net credit received</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red">Unlimited (on the upside); Substantial (on the downside, to $0)</dd>
+
+                        <dt>Breakeven</dt>
+                        <dd>Upper: Call strike + Net credit<br>Lower: Put strike − Net credit</dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>High IV environment (options overpriced); confident the stock will stay range-bound; larger account to handle margin</dd>
+
+                        <dt>Risk Note</dt>
+                        <dd>⚠️ Undefined risk means a large unexpected move can cause significant losses. Always have an exit plan and manage at 50% of max profit or 2× credit received as a stop.</dd>
+                    </dl>
+                </div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_18.html">📖 Full lesson: Iron Condors &amp; Strangles →</a></p>
+            </div>
+
+            <!-- ==================== WHEEL STRATEGY ==================== -->
+            <div class="strategy-card" id="wheel">
+                <h3>🎡 The Wheel Strategy</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bullish">Bullish / Neutral</span>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>A systematic income strategy that cycles between selling cash-secured puts and covered calls on the same stock. Generate premium income whether you own the shares or not.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>The Cycle</dt>
+                        <dd>
+                            <strong>Phase 1:</strong> Sell cash-secured puts → collect premium<br>
+                            <strong>If assigned:</strong> You now own 100 shares at a reduced cost basis<br>
+                            <strong>Phase 2:</strong> Sell covered calls on your shares → collect more premium<br>
+                            <strong>If called away:</strong> Shares sold at strike + premium. Return to Phase 1.
+                        </dd>
+
+                        <dt>Best Underlying Stocks</dt>
+                        <dd>Stocks you'd be happy to own long-term; stable companies with decent premiums; liquid options markets; moderate volatility</dd>
+
+                        <dt>Capital Required</dt>
+                        <dd>Enough cash to buy 100 shares at the put strike (e.g., $95 strike = $9,500 cash needed)</dd>
+
+                        <dt>Income Sources</dt>
+                        <dd>Put premiums + Call premiums + Dividends (while holding shares) + Capital appreciation</dd>
+                    </dl>
+                </div>
+
+                <div class="tip-box">💡 <strong>Key to success:</strong> Only wheel stocks you'd genuinely want to own. Don't chase high premiums on volatile, low-quality companies.</div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_19.html">📖 Full lesson: The Wheel Strategy →</a></p>
+            </div>
+
+            <!-- ==================== LEAPS ==================== -->
+            <div class="strategy-card" id="leaps">
+                <h3>📅 LEAPS (Long-Term Options)</h3>
+                <div class="strategy-header">
+                    <span class="strategy-tag tag-bullish">Bullish (Long-Term)</span>
+                    <span class="strategy-tag tag-advanced">Advanced</span>
+                </div>
+                <p>Options with expirations 1+ years out. Deep ITM LEAPS calls can act as a stock replacement with built-in leverage at a fraction of the cost of owning shares outright.</p>
+
+                <div class="strategy-details">
+                    <dl>
+                        <dt>Setup (Stock Replacement)</dt>
+                        <dd>Buy 1 deep ITM LEAPS call (delta ≥ 0.80) with 1+ year to expiration</dd>
+
+                        <dt>Max Profit</dt>
+                        <dd class="green">Unlimited (acts like owning stock but at a discount)</dd>
+
+                        <dt>Max Loss</dt>
+                        <dd class="red">Premium paid (still limited, unlike owning stock)</dd>
+
+                        <dt>Why Deep ITM?</dt>
+                        <dd>High delta means the LEAPS moves nearly 1:1 with the stock. Minimal extrinsic value means less lost to time decay.</dd>
+
+                        <dt>Ideal Conditions</dt>
+                        <dd>Long-term bullish conviction; want leverage with defined risk; can't afford or don't want to tie up capital for 100 shares</dd>
+
+                        <dt>Key Consideration</dt>
+                        <dd>LEAPS held &gt; 1 year may qualify for long-term capital gains tax rates. No dividends received (unlike owning shares).</dd>
+                    </dl>
+                </div>
+
+                <div class="strategy-example">
+                    <h4>💡 Example</h4>
+                    <p>XYZ at $150. Instead of spending $15,000 for 100 shares, buy a $100 strike LEAPS call expiring in 18 months for $55 ($5,500).</p>
+                    <p>Delta ≈ 0.85. If XYZ rises $10, your LEAPS gains ≈ $8.50/share ($850). You control 100 shares for ~37% of the cost.</p>
+                </div>
+                <div class="tip-box">💡 <strong>Roll before expiration:</strong> Don't let LEAPS expire. Roll to a new expiration when 60–90 days remain to avoid accelerating time decay.</div>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;"><a href="lesson_20.html">📖 Full lesson: LEAPS &amp; Long-Term Options →</a></p>
+            </div>
+
+            <!-- ==================== COMPARISON TABLE ==================== -->
+            <h2>⚖️ Strategy Comparison Matrix</h2>
+            <div class="card" style="overflow-x: auto;">
+                <table class="payoff-table" style="min-width: 700px;">
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Outlook</th>
+                            <th>Risk</th>
+                            <th>Reward</th>
+                            <th>Capital Needed</th>
+                            <th>Complexity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Long Call</td><td>Bullish</td><td>Limited</td><td>Unlimited</td><td>Low</td><td>Low</td></tr>
+                        <tr><td>Long Put</td><td>Bearish</td><td>Limited</td><td>High</td><td>Low</td><td>Low</td></tr>
+                        <tr><td>Covered Call</td><td>Neutral+</td><td>Substantial</td><td>Limited</td><td>High</td><td>Medium</td></tr>
+                        <tr><td>Protective Put</td><td>Bullish</td><td>Limited</td><td>Unlimited</td><td>High</td><td>Medium</td></tr>
+                        <tr><td>Collar</td><td>Neutral</td><td>Limited</td><td>Limited</td><td>High</td><td>Medium</td></tr>
+                        <tr><td>Cash-Secured Put</td><td>Neutral+</td><td>Substantial</td><td>Limited</td><td>High</td><td>Medium</td></tr>
+                        <tr><td>Bull Call Spread</td><td>Mod. Bullish</td><td>Limited</td><td>Limited</td><td>Low</td><td>High</td></tr>
+                        <tr><td>Bear Put Spread</td><td>Mod. Bearish</td><td>Limited</td><td>Limited</td><td>Low</td><td>High</td></tr>
+                        <tr><td>Iron Condor</td><td>Neutral</td><td>Limited</td><td>Limited</td><td>Medium</td><td>High</td></tr>
+                        <tr><td>Short Strangle</td><td>Neutral</td><td>Unlimited</td><td>Limited</td><td>High</td><td>High</td></tr>
+                        <tr><td>Wheel</td><td>Neutral+</td><td>Substantial</td><td>Limited</td><td>High</td><td>High</td></tr>
+                        <tr><td>LEAPS</td><td>Bullish</td><td>Limited</td><td>Unlimited</td><td>Medium</td><td>Medium</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 2rem;" class="card">
+                <h3>📚 Related Resources</h3>
+                <ul>
+                    <li><a href="glossary.html">Glossary</a> — Full A-Z definitions of all investing and options terms</li>
+                    <li><a href="cheatsheet.html">Cheat Sheet</a> — Key formulas, rules of thumb, and quick-reference tables</li>
+                    <li><a href="index.html">Course Home</a> — Back to the full lesson list</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+</body>
+</html>

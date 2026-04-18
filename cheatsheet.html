@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A quick-reference cheat sheet for investing fundamentals and options trading — key formulas, rules of thumb, account types, Greeks, and more.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Cheat Sheet | Investing &amp; Stock Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .cheat-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 768px) {
+            .cheat-grid { grid-template-columns: 1fr 1fr; }
+            .cheat-grid .full-width { grid-column: 1 / -1; }
+        }
+        .cheat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border-top: 3px solid #10b981;
+        }
+        .cheat-card h3 {
+            margin-top: 0;
+            color: #10b981;
+            font-size: 1.1rem;
+        }
+        .cheat-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+        }
+        .cheat-card th {
+            background: var(--bg);
+            text-align: left;
+            padding: 0.5rem 0.6rem;
+            font-weight: 600;
+            border-bottom: 2px solid #10b981;
+            white-space: nowrap;
+        }
+        .cheat-card td {
+            padding: 0.5rem 0.6rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .cheat-card tr:last-child td { border-bottom: none; }
+        .formula {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.88rem;
+            display: inline-block;
+        }
+        .cheat-card ul {
+            margin: 0.5rem 0 0 1.2rem;
+            padding: 0;
+        }
+        .cheat-card li {
+            margin-bottom: 0.4rem;
+            line-height: 1.5;
+        }
+        .rule-of-thumb {
+            background: var(--bg);
+            border-left: 3px solid #14b8a6;
+            padding: 0.6rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0 0.375rem 0.375rem 0;
+            font-size: 0.9rem;
+        }
+        .green { color: #10b981; font-weight: 600; }
+        .red { color: #ef4444; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="cheatsheet.html" class="active">Cheat Sheet</a>
+                <a href="strategy-reference.html">Strategy Guide</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Cheat Sheet</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <h1>📋 Investing &amp; Options Cheat Sheet</h1>
+                <p class="lead">All the key formulas, rules of thumb, account comparisons, and quick references you need — on a single page. Bookmark this and come back often.</p>
+            </header>
+
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <!-- Section 1: Core Formulas -->
+            <h2>🧮 Core Formulas</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card">
+                    <h3>Compound Growth</h3>
+                    <p class="formula">A = P × (1 + r)ⁿ</p>
+                    <ul>
+                        <li><strong>A</strong> = Future value</li>
+                        <li><strong>P</strong> = Principal (starting amount)</li>
+                        <li><strong>r</strong> = Annual return rate (as decimal)</li>
+                        <li><strong>n</strong> = Number of years</li>
+                    </ul>
+                    <div class="rule-of-thumb">💡 <strong>Rule of 72:</strong> Divide 72 by your annual return rate to estimate years to double. 72 ÷ 8% = 9 years to double.</div>
+                </div>
+
+                <div class="cheat-card">
+                    <h3>Key Valuation Metrics</h3>
+                    <table>
+                        <tr><td><strong>P/E Ratio</strong></td><td><span class="formula">Price ÷ EPS</span></td></tr>
+                        <tr><td><strong>EPS</strong></td><td><span class="formula">Net Income ÷ Shares Outstanding</span></td></tr>
+                        <tr><td><strong>Market Cap</strong></td><td><span class="formula">Share Price × Shares Outstanding</span></td></tr>
+                        <tr><td><strong>Dividend Yield</strong></td><td><span class="formula">Annual Dividend ÷ Stock Price</span></td></tr>
+                        <tr><td><strong>P/B Ratio</strong></td><td><span class="formula">Price ÷ Book Value per Share</span></td></tr>
+                        <tr><td><strong>Debt-to-Equity</strong></td><td><span class="formula">Total Liabilities ÷ Shareholders' Equity</span></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 2: Account Types -->
+            <h2>🏦 Account Types at a Glance</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card full-width">
+                    <h3>Investment Account Comparison</h3>
+                    <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Tax on Contributions</th>
+                                <th>Tax on Growth</th>
+                                <th>Tax on Withdrawals</th>
+                                <th>Contribution Limit (2025)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Brokerage</strong></td>
+                                <td>After-tax</td>
+                                <td>Taxed (capital gains)</td>
+                                <td>Taxed</td>
+                                <td>None</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Traditional IRA</strong></td>
+                                <td>Pre-tax (deductible)</td>
+                                <td>Tax-deferred</td>
+                                <td>Taxed as income</td>
+                                <td>$7,000 ($8,000 if 50+)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Roth IRA</strong></td>
+                                <td>After-tax</td>
+                                <td>Tax-free</td>
+                                <td>Tax-free*</td>
+                                <td>$7,000 ($8,000 if 50+)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>401(k)</strong></td>
+                                <td>Pre-tax</td>
+                                <td>Tax-deferred</td>
+                                <td>Taxed as income</td>
+                                <td>$23,500 ($31,000 if 50+)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HSA</strong></td>
+                                <td>Pre-tax</td>
+                                <td>Tax-free</td>
+                                <td>Tax-free (medical)</td>
+                                <td>$4,300 ind / $8,550 family</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--text-light);">* Roth withdrawals are tax-free if the account is at least 5 years old and you're 59½+. Limits subject to change — verify with IRS.gov.</p>
+                </div>
+            </div>
+
+            <!-- Section 3: Order Types -->
+            <h2>📝 Order Types</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card full-width">
+                    <h3>Common Order Types</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Order Type</th><th>How It Works</th><th>Best For</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Market</strong></td>
+                                <td>Buy/sell immediately at best available price</td>
+                                <td>Speed; highly liquid stocks</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Limit</strong></td>
+                                <td>Buy/sell only at your specified price or better</td>
+                                <td>Price control; less liquid stocks</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stop</strong></td>
+                                <td>Triggers a market order when price hits your stop level</td>
+                                <td>Limiting losses; protecting gains</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stop-Limit</strong></td>
+                                <td>Triggers a limit order when price hits your stop level</td>
+                                <td>Loss limits with price control</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trailing Stop</strong></td>
+                                <td>Stop price moves with the stock (trails by $ or %)</td>
+                                <td>Locking in gains while letting winners run</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 4: Technical Analysis Quick Ref -->
+            <h2>📊 Technical Analysis Quick Reference</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card">
+                    <h3>Key Indicators</h3>
+                    <table>
+                        <tr>
+                            <td><strong>SMA</strong></td>
+                            <td>Average of closing prices over N periods (equal weight)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>EMA</strong></td>
+                            <td>Weighted average emphasizing recent prices</td>
+                        </tr>
+                        <tr>
+                            <td><strong>RSI</strong></td>
+                            <td>Momentum oscillator (0–100). >70 overbought, <30 oversold</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MACD</strong></td>
+                            <td>12-day EMA − 26-day EMA. Signal line = 9-day EMA of MACD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>Confirms trends — rising price + rising volume = strong move</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="cheat-card">
+                    <h3>Support &amp; Resistance Rules of Thumb</h3>
+                    <ul>
+                        <li><strong>Support</strong> = price floor where buyers step in</li>
+                        <li><strong>Resistance</strong> = price ceiling where sellers step in</li>
+                        <li>Broken support often becomes new resistance (and vice versa)</li>
+                        <li>More "touches" at a level = stronger support/resistance</li>
+                        <li>Round numbers often act as psychological support/resistance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5: The Greeks -->
+            <h2>🏛️ The Greeks — Options Sensitivity Measures</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card full-width">
+                    <h3>Greeks at a Glance</h3>
+                    <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Greek</th><th>Measures</th><th>Range</th><th>Key Insight</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Delta (Δ)</strong></td>
+                                <td>Price change per $1 stock move</td>
+                                <td>Calls: 0 to 1<br>Puts: −1 to 0</td>
+                                <td>≈ probability of expiring ITM. ATM ≈ 0.50</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gamma (Γ)</strong></td>
+                                <td>Rate of change of delta per $1 stock move</td>
+                                <td>Always positive</td>
+                                <td>Highest for ATM options near expiration</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Theta (Θ)</strong></td>
+                                <td>Daily time decay ($ lost per day)</td>
+                                <td>Negative for buyers<br>Positive for sellers</td>
+                                <td>Accelerates in last 30–45 days. Sellers benefit.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vega (ν)</strong></td>
+                                <td>Price change per 1% IV change</td>
+                                <td>Always positive</td>
+                                <td>Highest for ATM, longer-dated options</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rho (ρ)</strong></td>
+                                <td>Price change per 1% interest rate change</td>
+                                <td>Calls: positive<br>Puts: negative</td>
+                                <td>Usually minor impact; matters more for LEAPS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Options Formulas -->
+            <h2>💰 Options Key Formulas</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card">
+                    <h3>Intrinsic &amp; Extrinsic Value</h3>
+                    <p><strong>Call Intrinsic:</strong> <span class="formula">max(Stock − Strike, 0)</span></p>
+                    <p><strong>Put Intrinsic:</strong> <span class="formula">max(Strike − Stock, 0)</span></p>
+                    <p><strong>Extrinsic:</strong> <span class="formula">Premium − Intrinsic Value</span></p>
+                    <div class="rule-of-thumb">💡 At-the-money options have the most extrinsic value and therefore the fastest time decay in dollar terms.</div>
+                </div>
+
+                <div class="cheat-card">
+                    <h3>Breakeven Points</h3>
+                    <table>
+                        <tr><td><strong>Long Call</strong></td><td><span class="formula">Strike + Premium Paid</span></td></tr>
+                        <tr><td><strong>Long Put</strong></td><td><span class="formula">Strike − Premium Paid</span></td></tr>
+                        <tr><td><strong>Covered Call</strong></td><td><span class="formula">Stock Cost − Premium Received</span></td></tr>
+                        <tr><td><strong>Cash-Secured Put</strong></td><td><span class="formula">Strike − Premium Received</span></td></tr>
+                        <tr><td><strong>Bull Call Spread</strong></td><td><span class="formula">Long Strike + Net Debit</span></td></tr>
+                        <tr><td><strong>Bear Put Spread</strong></td><td><span class="formula">Long Strike − Net Debit</span></td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 7: Max Profit / Max Loss -->
+            <h2>📈📉 Max Profit &amp; Max Loss Quick Reference</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card full-width">
+                    <h3>All Basic Strategies</h3>
+                    <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Strategy</th><th>Max Profit</th><th>Max Loss</th><th>Outlook</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Long Call</strong></td>
+                                <td class="green">Unlimited</td>
+                                <td class="red">Premium paid</td>
+                                <td>Bullish</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Long Put</strong></td>
+                                <td class="green">Strike − Premium (stock → $0)</td>
+                                <td class="red">Premium paid</td>
+                                <td>Bearish</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Covered Call</strong></td>
+                                <td class="green">Premium + (Strike − Stock Cost)</td>
+                                <td class="red">Stock Cost − Premium (stock → $0)</td>
+                                <td>Neutral / Mildly Bullish</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Protective Put</strong></td>
+                                <td class="green">Unlimited (above breakeven)</td>
+                                <td class="red">Stock Cost − Strike + Premium</td>
+                                <td>Bullish with protection</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bull Call Spread</strong></td>
+                                <td class="green">Strike Width − Net Debit</td>
+                                <td class="red">Net Debit paid</td>
+                                <td>Moderately Bullish</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bear Put Spread</strong></td>
+                                <td class="green">Strike Width − Net Debit</td>
+                                <td class="red">Net Debit paid</td>
+                                <td>Moderately Bearish</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Iron Condor</strong></td>
+                                <td class="green">Net Credit received</td>
+                                <td class="red">Width of wider spread − Net Credit</td>
+                                <td>Neutral (low volatility)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Short Strangle</strong></td>
+                                <td class="green">Net Credit received</td>
+                                <td class="red">Unlimited</td>
+                                <td>Neutral (low volatility)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Risk Management -->
+            <h2>🛡️ Risk Management Rules of Thumb</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card">
+                    <h3>Position Sizing Rules</h3>
+                    <ul>
+                        <li><strong>1-2% Rule:</strong> Never risk more than 1-2% of your total portfolio on any single trade</li>
+                        <li><strong>5% Rule:</strong> No single position should exceed 5% of your portfolio</li>
+                        <li><strong>10% Options Rule:</strong> Consider limiting total options exposure to 10% or less of your portfolio</li>
+                        <li><strong>Cash Reserve:</strong> Keep 5-20% cash for opportunities and emergencies</li>
+                    </ul>
+                </div>
+
+                <div class="cheat-card">
+                    <h3>Common Risk-Reward Ratios</h3>
+                    <ul>
+                        <li><strong>1:2 minimum</strong> — Risk $1 to potentially make $2</li>
+                        <li><strong>1:3 ideal</strong> — Risk $1 to potentially make $3</li>
+                        <li>You can be wrong 50% of the time and still be profitable with a 1:2 ratio</li>
+                        <li>Options sellers often accept lower ratios with higher probability of profit</li>
+                    </ul>
+                    <div class="rule-of-thumb">💡 <strong>Win Rate × Avg Win</strong> must be greater than <strong>Loss Rate × Avg Loss</strong> for long-term profitability.</div>
+                </div>
+            </div>
+
+            <!-- Section 9: Trading Psychology -->
+            <h2>🧠 Trading Psychology Pitfalls</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card full-width">
+                    <h3>Know Your Biases</h3>
+                    <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Bias</th><th>What It Is</th><th>How to Combat It</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>FOMO</strong></td>
+                                <td>Fear of missing out on profits</td>
+                                <td>Stick to your trading plan; there's always another trade</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Loss Aversion</strong></td>
+                                <td>Feeling losses more than equivalent gains</td>
+                                <td>Use predefined stop-losses; accept losses as part of the process</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Confirmation Bias</strong></td>
+                                <td>Seeking only information that confirms your view</td>
+                                <td>Actively seek opposing viewpoints; play devil's advocate</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Revenge Trading</strong></td>
+                                <td>Aggressive trades to recover losses</td>
+                                <td>Walk away after a loss; review your journal before re-entering</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Overtrading</strong></td>
+                                <td>Too many trades from boredom or excitement</td>
+                                <td>Set daily/weekly trade limits; quality over quantity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 10: Tax Quick Ref -->
+            <h2>💼 Tax Quick Reference</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card">
+                    <h3>Capital Gains Taxes</h3>
+                    <table>
+                        <tr><td><strong>Short-term</strong> (held &lt; 1 year)</td><td>Taxed as ordinary income (10–37%)</td></tr>
+                        <tr><td><strong>Long-term</strong> (held ≥ 1 year)</td><td>Preferential rates (0%, 15%, or 20%)</td></tr>
+                    </table>
+                    <div class="rule-of-thumb">💡 Options held &lt; 1 year always generate short-term gains/losses. LEAPS held >1 year may qualify for long-term treatment.</div>
+                </div>
+
+                <div class="cheat-card">
+                    <h3>Key Tax Rules</h3>
+                    <ul>
+                        <li><strong>Wash Sale Rule:</strong> Cannot claim a loss if you buy a substantially identical security within 30 days before or after the sale</li>
+                        <li><strong>Expired options:</strong> Premium paid is a capital loss; premium received is a short-term gain</li>
+                        <li><strong>Assigned options:</strong> Adjust cost basis of the stock</li>
+                        <li><strong>Capital loss deduction:</strong> Up to $3,000/year against ordinary income; excess carries forward</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 11: Market Cap Categories -->
+            <h2>📏 Market Cap Categories</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card full-width">
+                    <table>
+                        <thead>
+                            <tr><th>Category</th><th>Market Cap Range</th><th>Characteristics</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Mega Cap</strong></td><td>$200B+</td><td>Industry titans (Apple, Microsoft). Most stable, lowest risk.</td></tr>
+                            <tr><td><strong>Large Cap</strong></td><td>$10B – $200B</td><td>Well-established companies. Generally stable with moderate growth.</td></tr>
+                            <tr><td><strong>Mid Cap</strong></td><td>$2B – $10B</td><td>Growth potential with moderate risk. Sweet spot for many investors.</td></tr>
+                            <tr><td><strong>Small Cap</strong></td><td>$300M – $2B</td><td>Higher growth potential, higher volatility. Less analyst coverage.</td></tr>
+                            <tr><td><strong>Micro Cap</strong></td><td>&lt; $300M</td><td>Highest risk, potentially highest reward. Low liquidity, limited info.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section 12: Asset Allocation by Age -->
+            <h2>🎯 Asset Allocation Rules of Thumb</h2>
+            <div class="cheat-grid">
+                <div class="cheat-card">
+                    <h3>Age-Based Stock Allocation</h3>
+                    <div class="rule-of-thumb">💡 <strong>Classic rule:</strong> Stock % = 110 − Your Age<br>
+                    Age 25 → 85% stocks, 15% bonds<br>
+                    Age 40 → 70% stocks, 30% bonds<br>
+                    Age 60 → 50% stocks, 50% bonds</div>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">This is a starting point — adjust based on your risk tolerance, goals, and other income sources.</p>
+                </div>
+
+                <div class="cheat-card">
+                    <h3>Diversification Targets</h3>
+                    <ul>
+                        <li><strong>Sectors:</strong> Spread across at least 4–5 sectors</li>
+                        <li><strong>Geography:</strong> Include international exposure (10–30%)</li>
+                        <li><strong>Asset types:</strong> Stocks, bonds, REITs, cash equivalents</li>
+                        <li><strong>Rebalance:</strong> Check quarterly, rebalance when allocations drift 5%+ from targets</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;" class="card">
+                <h3>📚 Related Resources</h3>
+                <ul>
+                    <li><a href="glossary.html">Glossary</a> — Full A-Z definitions of all investing and options terms</li>
+                    <li><a href="strategy-reference.html">Strategy Quick-Reference</a> — Every options strategy at a glance</li>
+                    <li><a href="index.html">Course Home</a> — Back to the full lesson list</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+</body>
+</html>

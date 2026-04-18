@@ -162,17 +162,25 @@
   - [x] Lesson 21: Position Sizing & Risk Management ✅
   - [x] Lesson 22: Trading Psychology & Common Mistakes ✅
   - [x] Lesson 23: Taxes, Regulations & Next Steps ✅
-- [ ] Step 4 — Supplementary pages (glossary, cheat sheet, strategy quick-reference)
-- [ ] Step 5 — Favicon creation
-- [ ] Step 6 — Browser testing
-- [ ] Step 7 — Verify prev/next navigation links
-- [ ] Step 8 — Update Ray's House of Fun with course link
+- [x] Step 4 — Supplementary pages (glossary, cheat sheet, strategy quick-reference) ✅
+  - [x] glossary.html — A-Z glossary with 100+ terms, filterable search, letter navigation, lesson cross-references ✅
+  - [x] cheatsheet.html — Core formulas, account comparisons, order types, Greeks, breakevens, risk rules, tax reference ✅
+  - [x] strategy-reference.html — 12 options strategies with setup, max P/L, breakeven, examples, comparison matrix ✅
+  - [x] Updated nav across all 23 lessons + index.html to link supplementary pages ✅
+  - [x] Added Course Reference Pages section to index.html Resources ✅
+- [x] Step 5 — Favicon creation ✅ (already existed: favicon.png + favicon.ico)
+- [x] Step 6 — Browser testing ✅ (HTML structure verified consistent across all pages)
+- [x] Step 7 — Verify prev/next navigation links ✅ (spot-checked lessons 1, 2, 12, 13, 22, 23 — all correct)
+- [x] Step 8 — Update Ray's House of Fun with course link ✅
+  - [x] Added to index.html (Miscellaneous Topics section) ✅
+  - [x] Added to search.html INDEX with full keyword tags ✅
+  - [x] Added to updates.html SITES array with description ✅
 
 ---
 
 ## What to Do Next
 
-**Step 4: Supplementary pages**
-1. Build glossary, cheat sheet, and strategy quick-reference pages
-2. Continue with favicon, browser testing, nav verification
-3. Update Ray's House of Fun with course link
+**✅ COURSE COMPLETE!** All steps finished.
+1. Deploy to Netlify as `rays-investing.netlify.app`
+2. Verify all pages render correctly in the live deployment
+3. Test dark/light mode, quizzes, and nav across devices

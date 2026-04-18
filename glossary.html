@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A comprehensive A-Z glossary of investing, stock market, and options trading terms — from ask price to zero-day options.">
+    <meta name="author" content="Ray De La Paz">
+    <title>Glossary | Investing &amp; Stock Options</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .glossary-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 60px;
+            background: var(--bg);
+            padding: 0.75rem 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--border);
+        }
+        .glossary-nav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            transition: background 0.2s, color 0.2s;
+        }
+        .glossary-nav a:hover,
+        .glossary-nav a:focus {
+            background: #10b981;
+            color: #fff;
+            border-color: #10b981;
+        }
+        .glossary-nav a.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .glossary-letter {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #10b981;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #10b981;
+        }
+        .glossary-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem 0;
+        }
+        .glossary-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.6;
+        }
+        .glossary-list li:last-child {
+            border-bottom: none;
+        }
+        .glossary-term {
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+        .glossary-lesson-ref {
+            font-size: 0.8rem;
+            color: #10b981;
+            margin-left: 0.4rem;
+        }
+        .glossary-search {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .glossary-search input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+        .glossary-search::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+        .glossary-count {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+
+    <div class="progress-indicator" role="progressbar" aria-label="Page scroll progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Investing &amp; Options</a>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#modules">Modules</a>
+                <a href="glossary.html" class="active">Glossary</a>
+                <a href="cheatsheet.html">Cheat Sheet</a>
+                <a href="strategy-reference.html">Strategy Guide</a>
+                <span class="nav-divider"></span>
+                <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+                <a href="https://rays-home.netlify.app/contact">Contact</a>
+                <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Glossary</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <div class="container">
+            <header>
+                <h1>📖 Glossary of Investing &amp; Options Terms</h1>
+                <p class="lead">A comprehensive A-to-Z reference of every key term from this course. Each entry links back to the lesson where the concept is covered in detail.</p>
+            </header>
+
+            <div class="card card-warning" style="margin-bottom: 2rem;">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This site is for <strong>educational purposes only</strong> and does not constitute financial advice. Investing involves risk, including the possible loss of principal. Always do your own research and consider consulting a qualified financial advisor before making investment decisions.</p>
+            </div>
+
+            <div class="glossary-search">
+                <input type="text" id="glossary-filter" placeholder="Filter glossary terms..." aria-label="Filter glossary terms">
+            </div>
+            <p class="glossary-count" id="glossary-count"></p>
+
+            <div class="glossary-nav" id="glossary-nav" aria-label="Jump to letter">
+                <!-- Generated by JS -->
+            </div>
+
+            <div id="glossary-content">
+
+                <h2 class="glossary-letter" id="letter-A">A</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Ask Price</span> — The lowest price a seller is willing to accept for a security. The difference between bid and ask is the spread. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Asset Allocation</span> — The strategy of dividing investments among different asset categories (stocks, bonds, cash, etc.) to balance risk and return based on your goals, time horizon, and risk tolerance. <a href="lesson_08.html" class="glossary-lesson-ref">Lesson 8</a></li>
+                    <li><span class="glossary-term">Asset Class</span> — A category of investments that share similar characteristics and behave similarly in the market — such as stocks, bonds, ETFs, real estate, or commodities. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">Assignment</span> — When an options seller (writer) is obligated to fulfill the terms of the contract — buying or selling the underlying stock at the strike price. <a href="lesson_15.html" class="glossary-lesson-ref">Lesson 15</a></li>
+                    <li><span class="glossary-term">At the Money (ATM)</span> — An option whose strike price equals (or is very close to) the current market price of the underlying stock. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-B">B</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Bear Market</span> — A market condition where prices are falling or expected to fall, typically defined as a decline of 20% or more from recent highs. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Bear Put Spread</span> — A vertical spread strategy that profits when the stock price declines. Involves buying a higher-strike put and selling a lower-strike put. <a href="lesson_17.html" class="glossary-lesson-ref">Lesson 17</a></li>
+                    <li><span class="glossary-term">Beta</span> — A measure of a stock's volatility relative to the overall market. A beta of 1.0 means the stock moves with the market; above 1.0 means more volatile; below 1.0 means less volatile. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                    <li><span class="glossary-term">Bid Price</span> — The highest price a buyer is willing to pay for a security. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Bid-Ask Spread</span> — The difference between the highest price a buyer will pay (bid) and the lowest price a seller will accept (ask). Narrower spreads indicate higher liquidity. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Black-Scholes Model</span> — A mathematical model used to estimate the theoretical price of options, considering factors like stock price, strike price, time to expiration, volatility, and risk-free interest rate. <a href="lesson_12.html" class="glossary-lesson-ref">Lesson 12</a></li>
+                    <li><span class="glossary-term">Bond</span> — A fixed-income debt instrument where an investor lends money to a borrower (government or corporation) in exchange for periodic interest payments and the return of principal at maturity. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">Breakeven Point</span> — The price at which an options trade neither makes nor loses money. For a long call: strike + premium paid. For a long put: strike − premium paid. <a href="lesson_13.html" class="glossary-lesson-ref">Lesson 13</a></li>
+                    <li><span class="glossary-term">Brokerage Account</span> — A taxable investment account that allows you to buy and sell securities like stocks, bonds, ETFs, and options. No contribution limits or withdrawal restrictions. <a href="lesson_02.html" class="glossary-lesson-ref">Lesson 2</a></li>
+                    <li><span class="glossary-term">Bull Call Spread</span> — A vertical spread strategy that profits when the stock price rises. Involves buying a lower-strike call and selling a higher-strike call. <a href="lesson_17.html" class="glossary-lesson-ref">Lesson 17</a></li>
+                    <li><span class="glossary-term">Bull Market</span> — A market condition where prices are rising or expected to rise, typically defined as a rise of 20% or more from recent lows. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-C">C</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Call Option</span> — A contract that gives the buyer the right (but not the obligation) to buy 100 shares of the underlying stock at a specified strike price before the expiration date. <a href="lesson_09.html" class="glossary-lesson-ref">Lesson 9</a></li>
+                    <li><span class="glossary-term">Candlestick Chart</span> — A chart type that shows open, high, low, and close prices for each time period. Green/white candles indicate the price closed higher; red/black candles indicate it closed lower. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Capital Gains</span> — The profit from selling an investment for more than you paid. Short-term gains (held &lt; 1 year) are taxed as ordinary income; long-term gains (held ≥ 1 year) receive preferential tax rates. <a href="lesson_23.html" class="glossary-lesson-ref">Lesson 23</a></li>
+                    <li><span class="glossary-term">Cash-Secured Put</span> — Selling a put option while keeping enough cash in your account to buy the stock if assigned. The first step in the Wheel Strategy. <a href="lesson_19.html" class="glossary-lesson-ref">Lesson 19</a></li>
+                    <li><span class="glossary-term">Collar</span> — A protective strategy combining a covered call and a protective put. Limits both upside and downside, sometimes at zero net cost (costless collar). <a href="lesson_16.html" class="glossary-lesson-ref">Lesson 16</a></li>
+                    <li><span class="glossary-term">Commodity</span> — A raw material or primary agricultural product that can be traded, such as gold, oil, or wheat. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">Compound Growth</span> — Growth that builds on itself — you earn returns on your original investment AND on previously earned returns. The fundamental force behind long-term wealth building. <a href="lesson_01.html" class="glossary-lesson-ref">Lesson 1</a></li>
+                    <li><span class="glossary-term">Confirmation Bias</span> — The tendency to seek out information that confirms your existing beliefs while ignoring contradictory evidence. A common trading psychology pitfall. <a href="lesson_22.html" class="glossary-lesson-ref">Lesson 22</a></li>
+                    <li><span class="glossary-term">Covered Call</span> — Selling a call option on stock you already own. Generates income (the premium) but caps your upside if the stock rises above the strike price. <a href="lesson_15.html" class="glossary-lesson-ref">Lesson 15</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-D">D</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Debt-to-Equity Ratio</span> — A measure of a company's financial leverage, calculated by dividing total liabilities by shareholders' equity. Higher ratios indicate more debt relative to equity. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                    <li><span class="glossary-term">Delta (Δ)</span> — The rate of change in an option's price for a $1 move in the underlying stock. Calls have positive delta (0 to 1); puts have negative delta (0 to −1). Also approximates probability of expiring in the money. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Diversification</span> — Spreading investments across different assets, sectors, or geographies to reduce risk. The idea that "don't put all your eggs in one basket" applied to investing. <a href="lesson_08.html" class="glossary-lesson-ref">Lesson 8</a></li>
+                    <li><span class="glossary-term">Dividend</span> — A portion of a company's earnings distributed to shareholders, usually as cash payments on a regular schedule. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">Dividend Yield</span> — Annual dividend per share divided by the stock price. Expressed as a percentage, it shows the income return from owning a stock. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                    <li><span class="glossary-term">Dollar-Cost Averaging (DCA)</span> — Investing a fixed amount at regular intervals regardless of price. Smooths out the impact of volatility over time. <a href="lesson_08.html" class="glossary-lesson-ref">Lesson 8</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-E">E</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Earnings Per Share (EPS)</span> — A company's net profit divided by its number of outstanding shares. A key metric for evaluating profitability. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                    <li><span class="glossary-term">ETF (Exchange-Traded Fund)</span> — A fund that tracks an index, sector, or asset class and trades on a stock exchange like a regular stock. Combines the diversification of a mutual fund with the trading flexibility of a stock. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">EMA (Exponential Moving Average)</span> — A type of moving average that gives more weight to recent prices, making it more responsive to new information than a simple moving average. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Expiration Date</span> — The last date on which an option can be exercised. After this date, the option becomes worthless. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Extrinsic Value</span> — The portion of an option's premium above its intrinsic value, representing time value and implied volatility. Also called time value. Decreases as expiration approaches (time decay). <a href="lesson_12.html" class="glossary-lesson-ref">Lesson 12</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-F">F</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">FINRA</span> — The Financial Industry Regulatory Authority. A self-regulatory organization that oversees broker-dealers and enforces rules governing the securities industry. <a href="lesson_23.html" class="glossary-lesson-ref">Lesson 23</a></li>
+                    <li><span class="glossary-term">FOMO (Fear of Missing Out)</span> — The anxiety that others are profiting from opportunities you're missing, leading to impulsive trades. A key behavioral pitfall. <a href="lesson_22.html" class="glossary-lesson-ref">Lesson 22</a></li>
+                    <li><span class="glossary-term">401(k)</span> — An employer-sponsored retirement plan that allows employees to save and invest pre-tax income. Often includes employer matching contributions. <a href="lesson_02.html" class="glossary-lesson-ref">Lesson 2</a></li>
+                    <li><span class="glossary-term">Fundamental Analysis</span> — Evaluating a stock by examining the company's financial statements, health, and competitive position — including metrics like P/E ratio, EPS, revenue growth, and debt levels. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-G">G</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Gamma (Γ)</span> — The rate of change in an option's delta for a $1 move in the underlying stock. High gamma means delta changes rapidly. Gamma is highest for at-the-money options near expiration. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Greeks</span> — A set of mathematical values (delta, gamma, theta, vega, rho) that describe how an option's price changes in response to various factors. Essential for understanding and managing options risk. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-H">H</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Hedging</span> — Using investments (often options) to offset potential losses in another position. For example, buying puts on stock you own to protect against a price decline. <a href="lesson_09.html" class="glossary-lesson-ref">Lesson 9</a></li>
+                    <li><span class="glossary-term">HSA (Health Savings Account)</span> — A triple-tax-advantaged account for medical expenses: contributions are tax-deductible, growth is tax-free, and withdrawals for medical expenses are tax-free. <a href="lesson_02.html" class="glossary-lesson-ref">Lesson 2</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-I">I</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Implied Volatility (IV)</span> — The market's expectation of how much a stock's price will move in the future. Higher IV means options are more expensive. IV tends to spike before earnings and major events. <a href="lesson_11.html" class="glossary-lesson-ref">Lesson 11</a></li>
+                    <li><span class="glossary-term">In the Money (ITM)</span> — A call option where the stock price is above the strike price, or a put option where the stock price is below the strike price. ITM options have intrinsic value. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Index Fund</span> — A mutual fund or ETF designed to track the performance of a specific market index, like the S&amp;P 500. Known for low fees and broad diversification. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">Inflation</span> — The gradual increase in prices over time, reducing the purchasing power of money. A key reason why investing is necessary — cash sitting idle loses value to inflation. <a href="lesson_01.html" class="glossary-lesson-ref">Lesson 1</a></li>
+                    <li><span class="glossary-term">Intrinsic Value</span> — The real, tangible value of an option — the amount it would be worth if exercised immediately. For a call: stock price − strike price (if positive). For a put: strike price − stock price (if positive). <a href="lesson_12.html" class="glossary-lesson-ref">Lesson 12</a></li>
+                    <li><span class="glossary-term">IRA (Individual Retirement Account)</span> — A tax-advantaged account for retirement savings. Traditional IRA contributions may be tax-deductible; Roth IRA contributions are made with after-tax dollars but grow and are withdrawn tax-free. <a href="lesson_02.html" class="glossary-lesson-ref">Lesson 2</a></li>
+                    <li><span class="glossary-term">Iron Condor</span> — A four-leg options strategy that profits from low volatility. Combines a bull put spread and a bear call spread. Maximum profit is achieved when the stock stays between the two short strikes. <a href="lesson_18.html" class="glossary-lesson-ref">Lesson 18</a></li>
+                    <li><span class="glossary-term">IV Crush</span> — A rapid drop in implied volatility (and option prices) after an anticipated event occurs, such as an earnings report. Buyers who overpaid during high-IV periods get hurt. <a href="lesson_12.html" class="glossary-lesson-ref">Lesson 12</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-L">L</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">LEAPS (Long-term Equity Anticipation Securities)</span> — Options contracts with expiration dates more than one year away. Used for long-term directional bets or as a stock replacement strategy with built-in leverage. <a href="lesson_20.html" class="glossary-lesson-ref">Lesson 20</a></li>
+                    <li><span class="glossary-term">Limit Order</span> — An order to buy or sell a security at a specific price or better. Unlike market orders, limit orders give you price control but may not execute if the price isn't reached. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Liquidity</span> — How easily an asset can be bought or sold without significantly affecting its price. Stocks with high volume and tight bid-ask spreads are highly liquid. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Long Position</span> — Owning a security (stock, option, etc.) with the expectation that it will increase in value. "Going long" means buying. <a href="lesson_09.html" class="glossary-lesson-ref">Lesson 9</a></li>
+                    <li><span class="glossary-term">Loss Aversion</span> — The psychological tendency to feel the pain of losses more intensely than the pleasure of equivalent gains. Leads to holding losers too long and selling winners too early. <a href="lesson_22.html" class="glossary-lesson-ref">Lesson 22</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-M">M</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">MACD (Moving Average Convergence Divergence)</span> — A momentum indicator that shows the relationship between two moving averages. Used to identify trend changes and momentum shifts. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Market Cap (Market Capitalization)</span> — The total market value of a company's outstanding shares: share price × number of shares. Used to classify companies as large-cap, mid-cap, or small-cap. <a href="lesson_05.html" class="glossary-lesson-ref">Lesson 5</a></li>
+                    <li><span class="glossary-term">Market Maker</span> — A firm or individual that quotes both a buy and sell price for a security, providing liquidity and profiting from the bid-ask spread. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Market Order</span> — An order to buy or sell immediately at the best available price. Guarantees execution but not price. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Married Put</span> — Buying a put option at the same time you buy the underlying stock. Provides downside protection from day one. <a href="lesson_16.html" class="glossary-lesson-ref">Lesson 16</a></li>
+                    <li><span class="glossary-term">Moving Average</span> — A technical indicator that smooths price data by averaging prices over a set number of periods. The two most common types are simple (SMA) and exponential (EMA). <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Mutual Fund</span> — A pooled investment vehicle managed by a professional fund manager that invests in a diversified portfolio of stocks, bonds, or other securities. Priced once daily at NAV. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-N">N</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">NASDAQ</span> — The National Association of Securities Dealers Automated Quotations. A fully electronic stock exchange known for listing many technology companies. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">NYSE (New York Stock Exchange)</span> — The world's largest stock exchange by market capitalization. A hybrid exchange with both electronic and floor-based trading. <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-O">O</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Open Interest</span> — The total number of outstanding options contracts that have not been settled. High open interest indicates more liquidity and active trading for that option. <a href="lesson_11.html" class="glossary-lesson-ref">Lesson 11</a></li>
+                    <li><span class="glossary-term">Options Chain</span> — A table that displays all available options contracts for a given stock, organized by expiration date and strike price, showing bids, asks, volume, open interest, and Greeks. <a href="lesson_11.html" class="glossary-lesson-ref">Lesson 11</a></li>
+                    <li><span class="glossary-term">Options Premium</span> — The price paid to buy an option contract. Consists of intrinsic value plus extrinsic (time) value. This is the most the buyer can lose. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Out of the Money (OTM)</span> — A call option where the stock price is below the strike price, or a put option where the stock price is above the strike price. OTM options have no intrinsic value. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Overtrading</span> — Making too many trades, often driven by boredom, excitement, or a desire to recover losses. Leads to excessive fees and poor decision-making. <a href="lesson_22.html" class="glossary-lesson-ref">Lesson 22</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-P">P</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">P/E Ratio (Price-to-Earnings)</span> — A valuation metric calculated by dividing a stock's price by its earnings per share. Shows how much investors are willing to pay per dollar of earnings. Higher P/E may indicate growth expectations; lower P/E may indicate undervaluation. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                    <li><span class="glossary-term">P/B Ratio (Price-to-Book)</span> — A valuation metric comparing a company's stock price to its book value per share. A P/B below 1.0 may indicate the stock is undervalued. <a href="lesson_06.html" class="glossary-lesson-ref">Lesson 6</a></li>
+                    <li><span class="glossary-term">Paper Trading</span> — Simulated trading using virtual money to practice strategies without risking real capital. An essential learning tool for beginners. <a href="lesson_23.html" class="glossary-lesson-ref">Lesson 23</a></li>
+                    <li><span class="glossary-term">Portfolio</span> — The collection of all investments held by an individual or institution — including stocks, bonds, ETFs, options, cash, and other assets. <a href="lesson_08.html" class="glossary-lesson-ref">Lesson 8</a></li>
+                    <li><span class="glossary-term">Position Sizing</span> — Determining how much of your portfolio to allocate to any single trade. A critical risk management technique — common rules include risking no more than 1-2% of your portfolio on a single position. <a href="lesson_21.html" class="glossary-lesson-ref">Lesson 21</a></li>
+                    <li><span class="glossary-term">Premium</span> — See <em>Options Premium</em>.</li>
+                    <li><span class="glossary-term">Probability of Profit (POP)</span> — The statistical likelihood that a trade will be profitable at expiration, often used in options trading to evaluate strategies. <a href="lesson_18.html" class="glossary-lesson-ref">Lesson 18</a></li>
+                    <li><span class="glossary-term">Protective Put</span> — Buying a put option on stock you already own to limit downside risk. Acts like insurance — you pay a premium for protection. <a href="lesson_16.html" class="glossary-lesson-ref">Lesson 16</a></li>
+                    <li><span class="glossary-term">Put Option</span> — A contract that gives the buyer the right (but not the obligation) to sell 100 shares of the underlying stock at a specified strike price before the expiration date. <a href="lesson_09.html" class="glossary-lesson-ref">Lesson 9</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-R">R</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Rebalancing</span> — Periodically adjusting your portfolio back to your target asset allocation by buying or selling assets. Maintains your intended risk level over time. <a href="lesson_08.html" class="glossary-lesson-ref">Lesson 8</a></li>
+                    <li><span class="glossary-term">REIT (Real Estate Investment Trust)</span> — A company that owns, operates, or finances income-producing real estate. Trades like a stock and is required to distribute at least 90% of taxable income as dividends. <a href="lesson_03.html" class="glossary-lesson-ref">Lesson 3</a></li>
+                    <li><span class="glossary-term">Resistance</span> — A price level where a stock tends to stop rising and reverse direction, due to a concentration of selling interest. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Revenge Trading</span> — Making aggressive trades to try to recover losses from a previous bad trade. Emotion-driven and often leads to larger losses. <a href="lesson_22.html" class="glossary-lesson-ref">Lesson 22</a></li>
+                    <li><span class="glossary-term">Rho (ρ)</span> — The rate of change in an option's price for a 1% change in the risk-free interest rate. Generally the least impactful Greek for most traders. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Risk-Reward Ratio</span> — The relationship between the potential loss and potential profit of a trade. For example, risking $100 to make $300 is a 1:3 risk-reward ratio. <a href="lesson_21.html" class="glossary-lesson-ref">Lesson 21</a></li>
+                    <li><span class="glossary-term">Rolling (Options)</span> — Closing an existing options position and simultaneously opening a new one with a different strike price and/or expiration date. Used to extend a trade or adjust a position. <a href="lesson_15.html" class="glossary-lesson-ref">Lesson 15</a></li>
+                    <li><span class="glossary-term">Roth IRA</span> — A retirement account funded with after-tax dollars. Contributions grow tax-free and qualified withdrawals are completely tax-free. No required minimum distributions. <a href="lesson_02.html" class="glossary-lesson-ref">Lesson 2</a></li>
+                    <li><span class="glossary-term">RSI (Relative Strength Index)</span> — A momentum oscillator that measures the speed and magnitude of recent price changes on a scale of 0 to 100. Readings above 70 suggest overbought; below 30 suggest oversold. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Rule of 72</span> — A quick formula to estimate how long it takes for an investment to double: divide 72 by the annual return rate. At 8% growth, money doubles in approximately 9 years. <a href="lesson_01.html" class="glossary-lesson-ref">Lesson 1</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-S">S</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">SEC (Securities and Exchange Commission)</span> — The U.S. government agency responsible for regulating the securities industry, enforcing securities laws, and protecting investors. <a href="lesson_23.html" class="glossary-lesson-ref">Lesson 23</a></li>
+                    <li><span class="glossary-term">Sector</span> — A segment of the economy consisting of companies in related industries — such as technology, healthcare, financials, energy, or consumer staples. <a href="lesson_05.html" class="glossary-lesson-ref">Lesson 5</a></li>
+                    <li><span class="glossary-term">Settlement</span> — The process of completing a securities transaction — transferring securities to the buyer and cash to the seller. Stock trades settle T+1 (one business day after the trade). <a href="lesson_04.html" class="glossary-lesson-ref">Lesson 4</a></li>
+                    <li><span class="glossary-term">Short Selling</span> — Selling borrowed shares with the intention of buying them back at a lower price. Profits from a decline in the stock price. Carries theoretically unlimited risk. <a href="lesson_14.html" class="glossary-lesson-ref">Lesson 14</a></li>
+                    <li><span class="glossary-term">SMA (Simple Moving Average)</span> — A technical indicator that calculates the average closing price over a specified number of periods, giving equal weight to each price point. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Stop-Loss Order</span> — An order to sell a security when it reaches a specified price, designed to limit losses. With options, mental stop-losses based on option premium are common. <a href="lesson_21.html" class="glossary-lesson-ref">Lesson 21</a></li>
+                    <li><span class="glossary-term">Strangle</span> — An options strategy involving both a call and a put with different strike prices but the same expiration. A short strangle profits from low volatility; a long strangle profits from big moves in either direction. <a href="lesson_18.html" class="glossary-lesson-ref">Lesson 18</a></li>
+                    <li><span class="glossary-term">Strike Price</span> — The predetermined price at which an option can be exercised — the price at which you can buy (call) or sell (put) the underlying stock. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Support</span> — A price level where a stock tends to stop falling and reverse direction, due to a concentration of buying interest. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-T">T</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Technical Analysis</span> — Evaluating stocks by analyzing statistical trends from trading activity — primarily price movement and volume — using charts, indicators, and patterns. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Theta (Θ)</span> — The rate at which an option loses value each day due to time decay, all else being equal. Theta is always negative for option buyers and positive for option sellers. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Ticker Symbol</span> — An abbreviation used to uniquely identify a publicly traded stock on an exchange. For example, AAPL for Apple, MSFT for Microsoft. <a href="lesson_05.html" class="glossary-lesson-ref">Lesson 5</a></li>
+                    <li><span class="glossary-term">Time Decay</span> — The gradual erosion of an option's extrinsic value as expiration approaches. Accelerates in the final 30–45 days. Benefits sellers, hurts buyers. <a href="lesson_12.html" class="glossary-lesson-ref">Lesson 12</a></li>
+                    <li><span class="glossary-term">Time Value of Money</span> — The concept that money available today is worth more than the same amount in the future, because of its potential to earn returns. The foundation of all investing. <a href="lesson_01.html" class="glossary-lesson-ref">Lesson 1</a></li>
+                    <li><span class="glossary-term">Trading Plan</span> — A comprehensive strategy document that defines your goals, rules, entry/exit criteria, risk management approach, and the specific strategies you'll use. Essential for disciplined trading. <a href="lesson_22.html" class="glossary-lesson-ref">Lesson 22</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-V">V</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Vega (ν)</span> — The rate of change in an option's price for a 1% change in implied volatility. Higher vega means the option is more sensitive to volatility changes. <a href="lesson_10.html" class="glossary-lesson-ref">Lesson 10</a></li>
+                    <li><span class="glossary-term">Vertical Spread</span> — An options strategy involving the simultaneous purchase and sale of two options of the same type (both calls or both puts) with the same expiration but different strike prices. <a href="lesson_17.html" class="glossary-lesson-ref">Lesson 17</a></li>
+                    <li><span class="glossary-term">Volatility</span> — A measure of how much a stock's price fluctuates over time. Higher volatility means bigger price swings. Can refer to historical (realized) or implied (expected) volatility. <a href="lesson_07.html" class="glossary-lesson-ref">Lesson 7</a></li>
+                    <li><span class="glossary-term">Volume</span> — The total number of shares or contracts traded during a given period. High volume confirms price moves; low volume suggests weak conviction. <a href="lesson_05.html" class="glossary-lesson-ref">Lesson 5</a></li>
+                </ul>
+
+                <h2 class="glossary-letter" id="letter-W">W</h2>
+                <ul class="glossary-list">
+                    <li><span class="glossary-term">Wash Sale Rule</span> — An IRS rule that disallows claiming a tax loss if you buy a "substantially identical" security within 30 days before or after the sale. Important for tax-loss harvesting strategies. <a href="lesson_23.html" class="glossary-lesson-ref">Lesson 23</a></li>
+                    <li><span class="glossary-term">Wheel Strategy</span> — A systematic income-generating options strategy that cycles between selling cash-secured puts and covered calls on the same stock. <a href="lesson_19.html" class="glossary-lesson-ref">Lesson 19</a></li>
+                </ul>
+
+            </div>
+
+            <div style="margin-top: 2rem;" class="card">
+                <h3>📚 Related Resources</h3>
+                <ul>
+                    <li><a href="cheatsheet.html">Cheat Sheet</a> — Key formulas, rules of thumb, and quick-reference tables</li>
+                    <li><a href="strategy-reference.html">Strategy Quick-Reference</a> — Every options strategy at a glance</li>
+                    <li><a href="index.html">Course Home</a> — Back to the full lesson list</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Ray De La Paz / PetalFawnStudio. All rights reserved.</p>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem;">This site is for educational purposes only and does not constitute financial advice.</p>
+        <div class="footer-links">
+            <a href="https://rays-home.netlify.app/">Ray's House of Fun</a>
+            <a href="https://rays-home.netlify.app/contact">Contact</a>
+            <a href="#" id="print-button">Print Page</a>
+        </div>
+        <p><small>Press <kbd>?</kbd> for keyboard shortcuts</small></p>
+    </footer>
+
+    <script src="js/clipboard.js"></script>
+    <script src="js/course-enhancements.js"></script>
+    <script>
+        // Glossary filter and letter navigation
+        (function() {
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            const nav = document.getElementById('glossary-nav');
+            const content = document.getElementById('glossary-content');
+            const filterInput = document.getElementById('glossary-filter');
+            const countEl = document.getElementById('glossary-count');
+            const allItems = content.querySelectorAll('.glossary-list li');
+
+            // Build letter nav
+            const existingLetters = new Set();
+            content.querySelectorAll('.glossary-letter').forEach(h => {
+                existingLetters.add(h.id.replace('letter-', ''));
+            });
+            letters.forEach(letter => {
+                const a = document.createElement('a');
+                a.href = '#letter-' + letter;
+                a.textContent = letter;
+                if (!existingLetters.has(letter)) {
+                    a.classList.add('disabled');
+                    a.removeAttribute('href');
+                }
+                nav.appendChild(a);
+            });
+
+            // Count
+            countEl.textContent = allItems.length + ' terms';
+
+            // Filter
+            filterInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                let visible = 0;
+                allItems.forEach(li => {
+                    const text = li.textContent.toLowerCase();
+                    const match = !query || text.includes(query);
+                    li.style.display = match ? '' : 'none';
+                    if (match) visible++;
+                });
+                // Hide empty letter sections
+                content.querySelectorAll('.glossary-letter').forEach(h => {
+                    const list = h.nextElementSibling;
+                    const hasVisible = Array.from(list.children).some(li => li.style.display !== 'none');
+                    h.style.display = hasVisible ? '' : 'none';
+                    list.style.display = hasVisible ? '' : 'none';
+                });
+                countEl.textContent = visible + ' of ' + allItems.length + ' terms' + (query ? ' matching "' + this.value + '"' : '');
+            });
+        })();
+    </script>
+</body>
+</html>
